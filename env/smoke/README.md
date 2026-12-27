@@ -15,3 +15,5 @@ bash smoke.sh 1
 ```
 
 行主序 FP32 的 A、B 分别为 7×3、3×5，C 有非零初值。用 4×4 线程块故意留下不完整边界，用 α=0.5、β=3 检查朴素 CUDA kernel 和 cuBLAS 对原 C 的处理。输入为小整数，结果为半整数，可精确核对全部 35 项。实际测量见 [smoke.log](smoke.log)，最后一行是 Compute Sanitizer 的 memcheck 结果。本测试只验证环境和小例子，未测优化核的性能或 Nsight Compute 性能计数器权限。
+
+在 `env/smoke/` 执行 `sha256sum -c SHA256SUMS` 可校验源码、脚本和自检记录。通用启动方式与后续独立的性能计数器检查见[环境说明](../README.md)。
