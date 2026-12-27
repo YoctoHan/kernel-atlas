@@ -1,0 +1,39 @@
+kernel,LDG,LDG.64,LDG.128,STG,STG.64,STG.128,LDS,LDS.64,LDS.128,STS,STS.64,STS.128,LDGSTS,LDL,STL,FFMA,BAR
+k01_naive,59,0,0,1,0,0,0,0,0,0,0,0,0,0,0,30,0
+k02_coalesce<(int)32>,59,0,0,1,0,0,0,0,0,0,0,0,0,0,0,30,0
+"k03_shared<(int)32, fast>",3,0,0,1,0,0,32,0,8,2,0,0,0,0,0,33,2
+"k03_shared<(int)32, edge>",3,0,0,1,0,0,32,0,8,2,0,0,0,0,0,33,2
+"k04_tile1d<(int)64, (int)64, (int)8, (int)8, fast>",10,0,0,16,0,0,8,0,16,2,0,0,0,0,0,72,2
+"k04_tile1d<(int)64, (int)64, (int)8, (int)8, edge>",10,0,0,16,0,0,8,0,16,2,0,0,0,0,0,72,2
+"k05_tile2d<(int)128, (int)128, (int)8, (int)8, (int)8, fast>",78,0,0,128,0,0,8,0,2,14,0,0,0,0,0,128,2
+"k05_tile2d<(int)128, (int)128, (int)8, (int)8, (int)8, edge>",78,0,0,128,0,0,8,0,2,14,0,0,0,0,0,128,2
+"k06_vectorize<(int)128, (int)128, (int)8, (int)8, (int)8, (bool)0, (bool)0, (bool)0, fast>",78,0,0,128,0,0,8,0,2,14,0,0,0,0,0,128,2
+"k06_vectorize<(int)128, (int)128, (int)8, (int)8, (int)8, (bool)0, (bool)0, (bool)0, edge>",78,0,0,128,0,0,8,0,2,14,0,0,0,0,0,128,2
+"k06_vectorize<(int)128, (int)128, (int)8, (int)8, (int)8, (bool)0, (bool)1, (bool)0, fast>",64,0,2,128,0,0,8,0,2,0,0,2,0,0,0,128,2
+"k06_vectorize<(int)128, (int)128, (int)8, (int)8, (int)8, (bool)0, (bool)1, (bool)0, edge>",72,0,0,128,0,0,8,0,2,0,0,2,0,0,0,128,2
+"k06_vectorize<(int)128, (int)128, (int)8, (int)8, (int)8, (bool)1, (bool)0, (bool)0, fast>",78,0,0,128,0,0,0,0,4,14,0,0,0,0,0,128,2
+"k06_vectorize<(int)128, (int)128, (int)8, (int)8, (int)8, (bool)1, (bool)0, (bool)0, edge>",78,0,0,128,0,0,0,0,4,14,0,0,0,0,0,128,2
+"k06_vectorize<(int)128, (int)128, (int)8, (int)8, (int)8, (bool)1, (bool)1, (bool)0, fast>",64,0,2,128,0,0,0,0,4,4,0,1,0,0,0,128,2
+"k06_vectorize<(int)128, (int)128, (int)8, (int)8, (int)8, (bool)1, (bool)1, (bool)0, edge>",72,0,0,128,0,0,0,0,4,4,0,1,0,0,0,128,2
+"k06_vectorize<(int)128, (int)128, (int)8, (int)8, (int)8, (bool)1, (bool)1, (bool)1, fast>",0,0,18,0,0,32,0,0,4,4,0,1,0,0,0,128,2
+"k06_vectorize<(int)128, (int)128, (int)8, (int)8, (int)8, (bool)1, (bool)1, (bool)1, edge>",72,0,0,128,0,0,0,0,4,4,0,1,0,0,0,128,2
+"k07_k08_banks<LayoutExtraCols, (int)128, (int)128, (int)8, (int)8, (int)8, fast>",0,0,18,0,0,32,8,0,2,8,0,0,0,0,0,128,2
+"k07_k08_banks<LayoutExtraCols, (int)128, (int)128, (int)8, (int)8, (int)8, edge>",72,0,0,128,0,0,8,0,2,8,0,0,0,0,0,128,2
+"k07_k08_banks<LayoutLinearize, (int)128, (int)128, (int)8, (int)8, (int)8, fast>",0,0,18,0,0,32,8,0,2,8,0,0,0,0,0,128,2
+"k07_k08_banks<LayoutLinearize, (int)128, (int)128, (int)8, (int)8, (int)8, edge>",72,0,0,128,0,0,8,0,2,8,0,0,0,0,0,128,2
+"k09_tuned<(int)128, (int)128, (int)16, (int)8, (int)8, fast>",0,0,30,0,0,32,0,0,4,28,0,7,0,0,0,128,2
+"k09_tuned<(int)128, (int)128, (int)16, (int)8, (int)8, edge>",120,0,0,128,0,0,0,0,4,28,0,7,0,0,0,128,2
+"k09_tuned<(int)64, (int)64, (int)16, (int)4, (int)4, fast>",0,0,6,0,0,8,0,0,16,4,0,1,0,0,0,144,2
+"k09_tuned<(int)64, (int)64, (int)16, (int)4, (int)4, edge>",24,0,0,32,0,0,0,0,32,4,0,1,0,0,0,272,2
+k10_reduce<(int)256>,30,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0
+"k10_splitk<WarpTile<(int)64, (int)64, (int)16, (int)32, (int)32, (int)1, (int)4, (int)4, (int)128>, fast>",0,0,38,0,0,8,0,0,18,124,0,7,0,0,0,192,2
+"k10_splitk<WarpTile<(int)64, (int)64, (int)16, (int)32, (int)32, (int)1, (int)4, (int)4, (int)128>, edge>",56,0,0,32,0,0,0,0,18,28,0,7,0,0,0,192,2
+"k10_swizzle<WarpTile<(int)64, (int)64, (int)16, (int)32, (int)32, (int)1, (int)4, (int)4, (int)128>, fast>",0,0,46,0,0,16,0,0,18,124,0,7,0,0,0,224,2
+"k10_swizzle<WarpTile<(int)64, (int)64, (int)16, (int)32, (int)32, (int)1, (int)4, (int)4, (int)128>, edge>",88,0,0,64,0,0,0,0,18,28,0,7,0,0,0,224,2
+"k10_warptile<WarpTile<(int)128, (int)128, (int)16, (int)64, (int)64, (int)4, (int)8, (int)4, (int)128>, fast>",0,0,70,0,0,64,0,0,6,124,0,7,0,0,0,256,2
+"k10_warptile<WarpTile<(int)128, (int)128, (int)16, (int)64, (int)64, (int)4, (int)8, (int)4, (int)128>, edge>",88,0,0,160,0,0,0,0,6,28,0,7,0,192,64,160,2
+"k10_warptile<WarpTile<(int)64, (int)64, (int)16, (int)32, (int)32, (int)1, (int)4, (int)4, (int)128>, fast>",0,0,46,0,0,16,0,0,18,124,0,7,0,0,0,224,2
+"k10_warptile<WarpTile<(int)64, (int)64, (int)16, (int)32, (int)32, (int)1, (int)4, (int)4, (int)128>, edge>",88,0,0,64,0,0,0,0,18,28,0,7,0,0,0,224,2
+"k11_double_buffer<WarpTile<(int)64, (int)128, (int)16, (int)32, (int)32, (int)2, (int)4, (int)4, (int)256>, fast>",0,0,35,0,0,16,0,10,67,44,0,16,0,0,0,800,4
+"k11_double_buffer<WarpTile<(int)64, (int)128, (int)16, (int)32, (int)32, (int)2, (int)4, (int)4, (int)256>, edge>",140,0,0,64,0,0,0,10,67,44,0,16,0,0,0,800,4
+"k12_double_buffer_async<WarpTile<(int)64, (int)64, (int)16, (int)32, (int)32, (int)1, (int)4, (int)4, (int)128>>",0,0,8,0,0,16,24,0,18,0,0,0,60,0,0,224,2

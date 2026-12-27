@@ -1,0 +1,37 @@
+PASS 命令行检查 全部被拒绝
+PASS 命令行检查 空变体测试
+PASS 命令行检查 空变体评测
+PASS 命令行检查 重复变体
+PASS 命令行检查 没有Edge路径
+PASS 命令行检查 基线不重复
+PASS warp_ids threads=128 不符=0/8192
+PASS warp_ids threads=256 不符=0/16384
+PASS 通过=1640 失败=0 Fast 被显式拒绝=616 未测试（隔离）=k12
+阶段 test 返回 0
+PASS warp_ids threads=128 不符=0/8192
+PASS warp_ids threads=256 不符=0/16384
+PASS 通过=2508 失败=0 Fast 被显式拒绝=792 未测试（隔离）=k12
+阶段 test-full 返回 0
+PASS warp_ids threads=128 不符=0/8192
+PASS warp_ids threads=256 不符=0/16384
+PASS 通过=288 失败=0 Fast 被显式拒绝=88 未测试（隔离）=k12
+PASS warp_ids threads=128 不符=0/8192
+PASS warp_ids threads=256 不符=0/16384
+PASS 通过=288 失败=0 Fast 被显式拒绝=88 未测试（隔离）=k12
+PASS warp_ids threads=128 不符=0/8192
+PASS warp_ids threads=256 不符=0/16384
+PASS 通过=288 失败=0 Fast 被显式拒绝=88 未测试（隔离）=k12
+阶段 sanitize 返回 0
+PASS warp_ids threads=128 不符=0/8192
+PASS warp_ids threads=256 不符=0/16384
+PASS 通过=12 失败=0 Fast 被显式拒绝=0 未测试（隔离）=无
+PASS warp_ids threads=128 不符=0/8192
+PASS warp_ids threads=256 不符=0/16384
+PASS 通过=12 失败=0 Fast 被显式拒绝=0 未测试（隔离）=无
+PASS warp_ids threads=128 不符=0/8192
+PASS warp_ids threads=256 不符=0/16384
+PASS 通过=12 失败=0 Fast 被显式拒绝=0 未测试（隔离）=无
+阶段 sanitize-k12 返回 0
+阶段 build 返回 0
+阶段 bench 返回 0
+阶段 bench-extra 返回 0

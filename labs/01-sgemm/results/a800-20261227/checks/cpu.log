@@ -1,0 +1,56 @@
+test_bank_model (__main__.Tools.test_bank_model) ... ok
+test_candidates_are_current (__main__.Tools.test_candidates_are_current) ... ok
+test_fast_math_is_refused (__main__.Tools.test_fast_math_is_refused) ... ok
+test_quantiles_and_ratio (__main__.Tools.test_quantiles_and_ratio) ... ok
+test_sass_parser (__main__.Tools.test_sass_parser) ... ok
+test_selection_uses_retest_and_drops_failures (__main__.Tools.test_selection_uses_retest_and_drops_failures) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.999s
+
+OK
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found Python3: /usr/bin/python3.12 (found version "3.12.12") found components: Interpreter
+-- Configuring done (0.5s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/cuda-lab/labs/01-sgemm/build
+[ 20%] Building CXX object CMakeFiles/host_unit.dir/tests/host_unit.cpp.o
+[ 60%] Building CXX object CMakeFiles/hostsim_test.dir/hostsim/test_main.cpp.o
+[ 60%] Building CXX object CMakeFiles/hostsim_test.dir/hostsim/registry.cpp.o
+[ 80%] Linking CXX executable host_unit
+[ 80%] Built target host_unit
+[100%] Linking CXX executable hostsim_test
+[100%] Built target hostsim_test
+Test project /tmp/cuda-lab/labs/01-sgemm/build
+      Start  1: hostsim_a_reverse0
+      Start  2: hostsim_a_reverse1
+      Start  3: hostsim_b_reverse0
+ 1/10 Test  #3: hostsim_b_reverse0 ...............   Passed    7.91 sec
+      Start  4: hostsim_b_reverse1
+ 2/10 Test  #1: hostsim_a_reverse0 ...............   Passed   14.46 sec
+      Start  5: hostsim_c_reverse0
+ 3/10 Test  #2: hostsim_a_reverse1 ...............   Passed   14.47 sec
+      Start  6: hostsim_c_reverse1
+ 4/10 Test  #4: hostsim_b_reverse1 ...............   Passed    7.88 sec
+      Start  7: hostsim_d_reverse0
+ 5/10 Test  #5: hostsim_c_reverse0 ...............   Passed    5.46 sec
+      Start  8: hostsim_d_reverse1
+ 6/10 Test  #6: hostsim_c_reverse1 ...............   Passed    5.48 sec
+      Start  9: host_unit
+ 7/10 Test  #9: host_unit ........................   Passed    0.01 sec
+      Start 10: tools_unit
+ 8/10 Test #10: tools_unit .......................   Passed    2.09 sec
+ 9/10 Test  #7: hostsim_d_reverse0 ...............   Passed   10.15 sec
+10/10 Test  #8: hostsim_d_reverse1 ...............   Passed   10.50 sec
+
+100% tests passed, 0 tests failed out of 10
+
+Label Time Summary:
+host    =  78.41 sec*proc (10 tests)
+
+Total Test time (real) =  30.43 sec

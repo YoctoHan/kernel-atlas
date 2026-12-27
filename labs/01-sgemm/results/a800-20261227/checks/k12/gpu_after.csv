@@ -1,0 +1,2 @@
+name, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W], clocks_event_reasons.active
+NVIDIA A800 80GB PCIe, 1410 MHz, 1512 MHz, 48, 106.69 W, 0x0000000000000000
