@@ -1,0 +1,70 @@
+# 01 合并全局访问（K1 到 K2）
+
+## 假设
+
+> K1 慢，主要因为一个 warp 每次读 A 时，32 个线程落在 32 个不同的内存段。只改线程编号方式、不改算式，就会明显变快。
+
+## K1：最直接的写法
+
+每个线程算 C 的一个元素，自己走完整个 K。线程块取 32×32，线程坐标直接当作行列：
+
+```cpp
+const uint x = blockIdx.x * blockDim.x + threadIdx.x;  // 行
+const uint y = blockIdx.y * blockDim.y + threadIdx.y;  // 列
+float acc = 0.f;
+for (int i = 0; i < K; ++i) acc += A[x * K + i] * B[i * N + y];
+```
+
+线程不写同一个元素，所以没有竞争，也不需要同步。它是对的。
+
+## 问题藏在第一行
+
+线程块内的线程按 `threadIdx.x` 变化最快的次序编号，每 32 个连续编号组成一个 warp。K1 让 `threadIdx.x` 对应**行**，于是同一个 warp 的 32 个线程在第 i 步读取：
+
+- `A[(x0+0)*K+i]`、`A[(x0+1)*K+i]`……两两相隔 K 个 float；
+- `B[i*N+y]`，全部是同一个地址。
+
+全局内存以 32 字节为一段访问（【来源】[CUDA 编程指南](https://docs.nvidia.com/cuda/archive/13.1.1/cuda-programming-guide/02-basics/writing-cuda-kernels.html)）。【推导】当 K ≥ 8 时，这 32 次对 A 的读取落在 32 个不同的段，传输 1024 字节，只用到 128 字节，利用率 12.5%。
+
+![K1 与 K2 的访问地址](figures/coalescing.svg)
+
+## K2：只换编号
+
+```diff
+-const uint x = blockIdx.x * blockDim.x + threadIdx.x;
+-const uint y = blockIdx.y * blockDim.y + threadIdx.y;
++const uint row = blockIdx.x * BLOCK + threadIdx.x / BLOCK;
++const uint col = blockIdx.y * BLOCK + threadIdx.x % BLOCK;
+```
+
+线程块改为一维的 `BLOCK*BLOCK` 个线程。现在同一个 warp 共享行号，列号连续：
+
+| | 读 A | 读 B |
+|---|---|---|
+| K1 | 32 个段 | 1 个地址，广播 |
+| K2 | 1 个地址，广播 | 128 字节连续，对齐时 4 个段 |
+
+【推导】每个 warp 每步触及的段数从 33 降到 5。浮点运算数一点没变。
+
+## 不要过度解读
+
+段数少了约 6.6 倍，不等于时间也少 6.6 倍。相邻 warp、相邻步之间还有缓存命中：K1 的一个线程沿 K 走时，连续 8 步其实都在同一个 32 字节段里，只要这一段还留在缓存里就不必重新取。所以"利用率 12.5%"描述的是单次 warp 访问，不是整个内核从显存搬了多少数据。
+
+【来源】上游仓库在 A6000 上记录的 4096 方阵结果是 K1 309.0、K2 1986.5 GFLOP/s（[上游 README](https://github.com/siboehm/SGEMM_CUDA/tree/5a7dcc513d951ba764d51bc9d587b3163f3a894d)）。这是另一块卡上的历史数字。
+
+## 该测什么
+
+| 量 | 若假设成立 | 若假设不成立 |
+|---|---|---|
+| K1、K2 的中位数 | K2 明显更快 | 差距在 p10 到 p90 的波动内 |
+| K1 交换 x 与 y 后的中位数 | 接近 K2 | 仍接近 K1，说明变快另有原因 |
+
+第二行是关键的对照：它不改线程块形状，只改编号。没有硬件计数器，所以"少读了多少段"始终是推导，时间只能说明与它相符或不相符。
+
+【实测】待回填，见 [09](09-results.md)。
+
+## 剩下的问题
+
+K2 每算 1 次乘加仍要从全局内存拿 2 个 float，即每字节 0.25 次运算。即使访问完美合并，这个比值也远低于平衡点。下一步要减少的是搬运次数。
+
+练习见 [第 1 组](../exercises/README.md#第-1-组合并访问)。
