@@ -16,7 +16,7 @@
 | [#2](https://github.com/YoctoHan/CUDA-Lab/issues/2) 环境 | 固定镜像、启动脚本与自检 | [PR #8](https://github.com/YoctoHan/CUDA-Lab/pull/8)，`f384e5e` | 无 | 已在 A800 上通过，待 review |
 | [#3](https://github.com/YoctoHan/CUDA-Lab/issues/3) 代码 | K0 到 K10、测试、评测、调参与出图 | [PR #10](https://github.com/YoctoHan/CUDA-Lab/pull/10)，`2fa8029` | #2 | 已冻结，数值检查与三项 Sanitizer 检查通过，待 review |
 | [#4](https://github.com/YoctoHan/CUDA-Lab/issues/4) 实验 | A800 实测、图表与离线核验 | [PR #11](https://github.com/YoctoHan/CUDA-Lab/pull/11)，`e6eff64` | #2、#3 | 主榜与复跑已完成，待 review |
-| [#5](https://github.com/YoctoHan/CUDA-Lab/issues/5) 教学 | 原创教程、图解、练习与答案 | [PR #9](https://github.com/YoctoHan/CUDA-Lab/pull/9) | #4 | 正文已写完，正在回填实测，待 review |
+| [#5](https://github.com/YoctoHan/CUDA-Lab/issues/5) 教学 | 原创教程、图解、练习与答案 | [PR #9](https://github.com/YoctoHan/CUDA-Lab/pull/9)，`566ac6c` | #4 | 正文、练习和实测回填已完成，待 review |
 | [#6](https://github.com/YoctoHan/CUDA-Lab/issues/6) 冻结 | 复现、最终 review 与冻结 | 全仓库 | #1 至 #5 | 进行中，见[发布前检查](#发布前检查) |
 
 ```mermaid
@@ -66,21 +66,22 @@ flowchart LR
 - [x] 从原始样本重算汇总，与[核验表](https://github.com/YoctoHan/CUDA-Lab/blob/e6eff6446fa486eb0f941ef7109825a61fceb735/labs/01-sgemm/results/a800-20261227/核验.md)一致，69 个文件的校验和全部匹配。
 - [x] 五个分支在本地临时合并没有冲突；合并后的 CPU 模拟、工具测试、练习检查和图表重画都能运行。
 - [x] 按关键字检查了各分支的提交历史，没有发现内网地址、用户目录、GPU UUID、凭证、译稿或位图图片。
+- [x] 教材各章已按 `e6eff64` 回填实测。
 - [x] 上游 MIT 代码附有版权声明、许可全文和改动说明。
 
 合入前：
 
-- [ ] 教材各章完成实测回填，并与 `2fa8029` 的代码核对。
 - [ ] YoctoHan 审阅五个 PR。
 - [ ] YoctoHan 审阅私有译稿，并决定公开范围。
 
 合入时：
 
-- [ ] **使用普通合并（Create a merge commit），不用 squash 或 rebase。** 复现脚本要读取 `ec7c6f4`、`2fa8029` 和 `f384e5e`，压缩历史并删除分支后，这些提交可能取不到。建议顺序为 #8、#10、#11、#9、#7。
+- [ ] **使用普通合并（Create a merge commit），不用 squash 或 rebase。** 复现脚本和文档链接依赖 `f384e5e`、`b0ce338`、`ec7c6f4`、`2fa8029` 和 `e6eff64`。压缩历史并删除分支后，这些提交可能取不到。建议顺序为 #8、#10、#11、#9、#7。
 
 合入后、冻结前：
 
-- [ ] 首卷 README 中指向教材分支的链接改为相对链接，并检查全部链接。
+- [ ] 确认上述五个提交都在 `main` 的历史中。检查命令见教材的[发布前检查](https://github.com/YoctoHan/CUDA-Lab/blob/docs/sgemm-course/labs/01-sgemm/docs/release-checklist.md)。
+- [ ] 首卷 README 和本文中指向教材分支的链接改为相对链接，并检查全部链接。
 - [ ] 从 `main` 的全新完整克隆开始，按首卷 README 走一遍离线核验和 CPU 模拟，并在 A800 上完整运行一次 `run-all.sh`。
 - [ ] 汇总源码、教程、练习、环境、原始结果和勘误，生成整卷校验和。
 - [ ] YoctoHan 批准后，才打 `v1.0.0` 标签和发布。是否公开仓库另行决定。
