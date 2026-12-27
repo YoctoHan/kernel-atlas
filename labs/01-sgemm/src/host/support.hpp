@@ -164,20 +164,37 @@ inline Shape parseShape(const std::string &t) {
   std::fprintf(stderr, "尺寸写法应为 N 或 MxNxK：%s\n", t.c_str());
   std::exit(2);
 }
+// 被隔离的变体不会混进 all；跳过时逐条说明，不静默略去。
 inline std::vector<Variant> selectVariants(const std::vector<Variant> &all, const std::string &csv) {
-  if (csv == "all") return all;
   std::vector<Variant> out;
-  for (const auto &id : split(csv, ',')) {
-    auto it = std::find_if(all.begin(), all.end(), [&](const Variant &v) { return v.id == id; });
-    if (it == all.end()) { std::fprintf(stderr, "没有这个变体：%s（用 --list 查看）\n", id.c_str()); std::exit(2); }
-    out.push_back(*it);
+  if (csv == "all") {
+    for (const auto &v : all) {
+      if (v.quarantine.empty()) out.push_back(v);
+      else std::fprintf(stderr, "EXCLUDED %s：%s\n", v.id.c_str(), v.quarantine.c_str());
+    }
+  } else {
+    for (const auto &id : split(csv, ',')) {
+      auto same = [&](const Variant &v) { return v.id == id; };
+      auto it = std::find_if(all.begin(), all.end(), same);
+      if (it == all.end()) { std::fprintf(stderr, "没有这个变体：%s（用 --list 查看）\n", id.c_str()); std::exit(2); }
+      if (std::any_of(out.begin(), out.end(), same)) { std::fprintf(stderr, "变体重复：%s\n", id.c_str()); std::exit(2); }
+      if (!it->quarantine.empty()) std::fprintf(stderr, "WARNING 显式运行被隔离的 %s：%s\n", id.c_str(), it->quarantine.c_str());
+      out.push_back(*it);
+    }
   }
+  if (out.empty()) { std::fprintf(stderr, "--variants 没有选中任何变体\n"); std::exit(2); }
+  return out;
+}
+inline std::vector<std::string> shapeList(const std::string &csv) {
+  auto out = split(csv, ',');
+  if (out.empty()) { std::fprintf(stderr, "--shapes 没有给出任何尺寸\n"); std::exit(2); }
   return out;
 }
 inline void listVariants(const std::vector<Variant> &all) {
   for (const auto &v : all)
     std::printf("%-12s %-28s 路径=%s 整除要求=%dx%dx%d  %s\n", v.id.c_str(), v.title.c_str(),
-                v.hasEdge ? "fast,edge" : "fast", v.bm, v.bn, v.bk, v.params.c_str());
+                v.hasEdge ? "fast,edge" : "fast", v.bm, v.bn, v.bk,
+                (v.params + (v.quarantine.empty() ? "" : "  [隔离] " + v.quarantine)).c_str());
 }
 inline void requireFp32Env() {
   const char *t = std::getenv("NVIDIA_TF32_OVERRIDE");

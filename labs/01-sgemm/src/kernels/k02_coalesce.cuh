@@ -1,5 +1,5 @@
 // K2 合并访问：算法不变，只改线程到元素的映射。
-// 改写自 siboehm/SGEMM_CUDA src/kernels/2_kernel_global_mem_coalesce.cuh（MIT，Copyright (c) 2023 Simon Boehm）。
+// 改写自 siboehm/SGEMM_CUDA src/kernels/2_kernel_global_mem_coalesce.cuh（MIT，Copyright (c) 2023 Simon Boehm，全文见 LICENSE.SGEMM_CUDA）。
 #pragma once
 #include "../common.cuh"
 

@@ -27,3 +27,7 @@ file(CONFIGURE OUTPUT ${OUT} @ONLY CONTENT [[#pragma once
 #define BUILD_NVCC_VERSION "@NVCC@"
 #define BUILD_TYPE "@BUILD@"
 ]])
+
+# nvcc 会在构建时读取这两个环境变量，所以这里再查一次。
+include(${CMAKE_CURRENT_LIST_DIR}/../cmake/forbid_fast_math.cmake)
+forbid_fast_math("${FLAGS} $ENV{NVCC_APPEND_FLAGS} $ENV{NVCC_PREPEND_FLAGS}")

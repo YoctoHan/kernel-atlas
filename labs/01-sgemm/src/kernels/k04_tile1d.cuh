@@ -1,5 +1,5 @@
 // K4 一维寄存器分块：每个线程沿 M 方向算 TM 个结果，B 的一个元素读一次用 TM 次。
-// 改写自 siboehm/SGEMM_CUDA src/kernels/4_kernel_1D_blocktiling.cuh（MIT，Copyright (c) 2023 Simon Boehm）。
+// 改写自 siboehm/SGEMM_CUDA src/kernels/4_kernel_1D_blocktiling.cuh（MIT，Copyright (c) 2023 Simon Boehm，全文见 LICENSE.SGEMM_CUDA）。
 #pragma once
 #include "../common.cuh"
 

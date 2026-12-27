@@ -1,6 +1,6 @@
 // K9 可调参内核：线程数固定 256，BM、BN、BK、TM、TN 由调参选择。
 // 一个线程块按 (16*TM) x (16*TN) 的子块循环，所以 BM、BN 不再被线程数绑死。
-// 改写自 siboehm/SGEMM_CUDA src/kernels/9_kernel_autotuned.cuh（MIT，Copyright (c) 2023 Simon Boehm）。
+// 改写自 siboehm/SGEMM_CUDA src/kernels/9_kernel_autotuned.cuh（MIT，Copyright (c) 2023 Simon Boehm，全文见 LICENSE.SGEMM_CUDA）。
 #pragma once
 #include "../common.cuh"
 

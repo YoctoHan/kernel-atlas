@@ -1,5 +1,5 @@
 // K1 朴素实现：每个线程算 C 的一个元素。
-// 改写自 siboehm/SGEMM_CUDA src/kernels/1_naive.cuh（MIT，Copyright (c) 2023 Simon Boehm）。
+// 改写自 siboehm/SGEMM_CUDA src/kernels/1_naive.cuh（MIT，Copyright (c) 2023 Simon Boehm，全文见 LICENSE.SGEMM_CUDA）。
 #pragma once
 #include "../common.cuh"
 

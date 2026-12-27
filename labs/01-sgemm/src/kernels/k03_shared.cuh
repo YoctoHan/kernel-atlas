@@ -1,5 +1,5 @@
 // K3 共享内存分块：把 A、B 的一小块搬进共享内存，块内线程复用。
-// 改写自 siboehm/SGEMM_CUDA src/kernels/3_kernel_shared_mem_blocking.cuh（MIT，Copyright (c) 2023 Simon Boehm）。
+// 改写自 siboehm/SGEMM_CUDA src/kernels/3_kernel_shared_mem_blocking.cuh（MIT，Copyright (c) 2023 Simon Boehm，全文见 LICENSE.SGEMM_CUDA）。
 #pragma once
 #include "../common.cuh"
 

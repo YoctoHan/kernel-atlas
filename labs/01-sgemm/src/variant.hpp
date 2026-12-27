@@ -24,6 +24,7 @@ struct Variant {
   std::function<void(const RunArgs &, Path)> run;
   std::function<const void *(Path)> entry;  // 主内核的入口，用于查询寄存器数和占用率上限
   int threads = 0;
+  std::string quarantine;  // 非空表示有未解决的问题：all 不包含它，只能显式点名运行
   std::function<size_t(Shape)> workspaceFloats = [](Shape) { return size_t(0); };
 
   // 空串表示 Fast 可用，否则是拒绝原因。
@@ -38,7 +39,10 @@ struct Variant {
   }
 };
 
+// 评测与测试输出里的 path 列。cuBLAS 没有本项目的 Fast/Edge 之分，单独标记。
 inline const char *pathName(Path p) { return p == Path::Fast ? "fast" : "edge"; }
+
+inline const char *pathLabel(const Variant &v, Path p) { return v.id == "k00" ? "cublas" : pathName(p); }
 
 // 主程序链接 registry.cu，调参程序链接 tune_registry*.cu。
 std::vector<Variant> allVariants();

@@ -16,22 +16,23 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 enable_testing()
 
+include(cmake/forbid_fast_math.cmake)
+string(TOUPPER "${CMAKE_BUILD_TYPE}" CONFIG_UPPER)
 if(NOT SGEMM_HOST_ONLY)
+  # 启用 CUDA 前先查，CUDAFLAGS 会成为 CMAKE_CUDA_FLAGS 的初值。
+  forbid_fast_math("${CMAKE_CUDA_FLAGS} ${CMAKE_CUDA_FLAGS_${CONFIG_UPPER}} $ENV{CUDAFLAGS} $ENV{NVCC_APPEND_FLAGS} $ENV{NVCC_PREPEND_FLAGS}")
   enable_language(CUDA)
   set(CMAKE_CUDA_STANDARD 17)
   set(CMAKE_CUDA_STANDARD_REQUIRED ON)
   # 显式固定优化级别，不启用 fast math。编译参数会原样写进评测元数据。
   set(CMAKE_CUDA_FLAGS_RELEASE "-O3 -DNDEBUG")
-  if("${CMAKE_CUDA_FLAGS} $ENV{NVCC_APPEND_FLAGS} $ENV{NVCC_PREPEND_FLAGS}" MATCHES "fast-math|ffast-math|Ofast")
-    message(FATAL_ERROR "本实验禁止 fast math")
-  endif()
   find_package(CUDAToolkit REQUIRED)
 
   # 每次构建都重新读取提交号，避免 CSV 记录过期的 SHA。
   set(GEN ${CMAKE_CURRENT_BINARY_DIR}/generated)
   add_custom_target(build_info ALL
     COMMAND ${CMAKE_COMMAND} -DOUT=${GEN}/build_info.hpp -DSRC=${CMAKE_CURRENT_SOURCE_DIR}
-            "-DFLAGS=${CMAKE_CUDA_FLAGS} ${CMAKE_CUDA_FLAGS_RELEASE} -std=c++17 sm_${CMAKE_CUDA_ARCHITECTURES}"
+            "-DFLAGS=${CMAKE_CUDA_FLAGS} ${CMAKE_CUDA_FLAGS_${CONFIG_UPPER}} -std=c++17 sm_${CMAKE_CUDA_ARCHITECTURES}"
             -DNVCC=${CMAKE_CUDA_COMPILER_VERSION} -DBUILD=${CMAKE_BUILD_TYPE}
             -P ${CMAKE_CURRENT_SOURCE_DIR}/tools/build_info.cmake
     BYPRODUCTS ${GEN}/build_info.hpp VERBATIM)

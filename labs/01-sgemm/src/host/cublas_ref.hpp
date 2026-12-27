@@ -15,13 +15,19 @@
 
 struct Cublas {
   cublasHandle_t h;
+  cudaStream_t stream = nullptr;  // cuBLAS 新建句柄时使用默认 stream
   Cublas() {
     CUBLAS_CHECK(cublasCreate(&h));
     CUBLAS_CHECK(cublasSetMathMode(h, CUBLAS_DEFAULT_MATH));
   }
   ~Cublas() { cublasDestroy(h); }
+  // 只在换 stream 时调用一次，不放进计时循环。
+  void setStream(cudaStream_t s) {
+    CUBLAS_CHECK(cublasSetStream(h, s));
+    stream = s;
+  }
   void gemm(const RunArgs &a) const {
-    CUBLAS_CHECK(cublasSetStream(h, a.stream));
+    if (a.stream != stream) { std::fprintf(stderr, "cuBLAS 句柄与调用使用了不同的 stream\n"); std::exit(2); }
     CUBLAS_CHECK(cublasGemmEx(h, CUBLAS_OP_N, CUBLAS_OP_N, a.s.n, a.s.m, a.s.k, &a.alpha, a.B,
                               CUDA_R_32F, a.s.n, a.A, CUDA_R_32F, a.s.k, &a.beta, a.C, CUDA_R_32F,
                               a.s.n, CUBLAS_COMPUTE_32F, CUBLAS_GEMM_DEFAULT));
@@ -39,7 +45,7 @@ struct Cublas {
                     const std::vector<float> &c) {
       GuardedBuffer da(a.size()), db(b.size()), dc(c.size());
       da.upload(a); db.upload(b); dc.upload(c);
-      gemm({s, al, be, da.data(), db.data(), dc.data(), nullptr, nullptr});
+      gemm({s, al, be, da.data(), db.data(), dc.data(), nullptr, stream});
       CUDA_CHECK(cudaDeviceSynchronize());
       const auto h32 = dc.download();
       return std::vector<double>(h32.begin(), h32.end());

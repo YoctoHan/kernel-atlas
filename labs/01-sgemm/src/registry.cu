@@ -143,7 +143,10 @@ std::vector<Variant> allVariants() {
 
   v.push_back(wt<K11>("k11", "K11 双缓冲（扩展）", k11_double_buffer<K11, F>, k11_double_buffer<K11, E>));
 #ifndef SGEMM_HOSTSIM
-  v.push_back(wt<K10>("k12", "K12 异步双缓冲（扩展）", k12_double_buffer_async<K10>, nullptr));
+  Variant k12 = wt<K10>("k12", "K12 异步双缓冲（扩展）", k12_double_buffer_async<K10>, nullptr);
+  // 复测通过 memcheck、racecheck、synccheck 之后才能清空这一行。
+  k12.quarantine = "b0ce338 的 K12 在 A800 上被 synccheck 报 Missing wait；同步方式已改写，尚未在 GPU 上复测";
+  v.push_back(k12);
 #endif
   return v;
 }

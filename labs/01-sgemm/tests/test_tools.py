@@ -67,6 +67,15 @@ class Tools(unittest.TestCase):
         tool(LAB / "tools/tune_select.py", "apply", self.dir / "t.json", "--header", self.dir / "p.hpp")
         self.assertIn("#define K10_SELECTED", (self.dir / "p.hpp").read_text(encoding="utf-8"))
 
+    def test_fast_math_is_refused(self):
+        script = LAB / "cmake/forbid_fast_math.cmake"
+        run = lambda f: subprocess.run(["cmake", f"-DCHECK_FLAGS={f}", "-P", str(script)], capture_output=True).returncode
+        for bad in ("--use_fast_math", "-use_fast_math", "-O3 -ffast-math", "-Ofast", "--ftz=true", "-ftz true",
+                    "--prec-div=false", "-prec-sqrt=false", "-funsafe-math-optimizations"):
+            self.assertNotEqual(run(bad), 0, bad)
+        for good in ("-O3 -DNDEBUG", "--ftz=false", "--prec-div=true", ""):
+            self.assertEqual(run(good), 0, good)
+
     def test_bank_model(self):
         self.assertEqual(bank_model.passes(bank_model.LAYOUTS["K6 原始"], 1), (4, 1))
         self.assertEqual(bank_model.passes(bank_model.LAYOUTS["K7 线性化"], 1), (1, 1))

@@ -1,5 +1,5 @@
 // K5 二维寄存器分块：每个线程算 TM x TN 个结果，每步读 TM+TN 个数，做 TM*TN 次乘加。
-// 改写自 siboehm/SGEMM_CUDA src/kernels/5_kernel_2D_blocktiling.cuh（MIT，Copyright (c) 2023 Simon Boehm）。
+// 改写自 siboehm/SGEMM_CUDA src/kernels/5_kernel_2D_blocktiling.cuh（MIT，Copyright (c) 2023 Simon Boehm，全文见 LICENSE.SGEMM_CUDA）。
 #pragma once
 #include "../common.cuh"
 

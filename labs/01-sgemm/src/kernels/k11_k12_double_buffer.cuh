@@ -1,8 +1,8 @@
 // K11、K12 双缓冲（扩展内容，不属于首卷主线）。
 //   K11 一半线程搬下一块，另一半先计算，随后交换；所有线程最终都算完每一块。
-//   K12 用 cuda::memcpy_async 异步搬运，前后两块缓冲各配一个 barrier。
+//   K12 用 cp.async 异步搬运下一块，同时计算当前块。
 // 改写自 siboehm/SGEMM_CUDA src/kernels/11_kernel_double_buffering.cuh 与
-// 12_kernel_double_buffering.cuh（MIT，Copyright (c) 2023 Simon Boehm）。
+// 12_kernel_double_buffering.cuh（MIT，Copyright (c) 2023 Simon Boehm，全文见 LICENSE.SGEMM_CUDA）。
 #pragma once
 #include "k10_warptile.cuh"
 
@@ -46,13 +46,27 @@ __global__ void __launch_bounds__(T::THREADS)
   store_tile<T, P>(C, M, N, row0, col0, alpha, beta, w, acc);
 }
 
-#ifndef SGEMM_HOSTSIM  // CPU 模拟器不支持 cuda::barrier
-#include <cuda/barrier>
+#ifndef SGEMM_HOSTSIM  // CPU 模拟器不支持 cp.async
 
-template <class T, class Barrier>
+// sm_80 的异步搬运指令。每个线程的搬运按 commit 分组，wait<N> 等到最多剩 N 组未完成。
+__device__ __forceinline__ uint shared_addr(const void *p) {
+  return static_cast<uint>(__cvta_generic_to_shared(p));
+}
+__device__ __forceinline__ void copy_async_4(float *shared, const float *global) {
+  asm volatile("cp.async.ca.shared.global [%0], [%1], 4;" ::"r"(shared_addr(shared)), "l"(global) : "memory");
+}
+__device__ __forceinline__ void copy_async_16(float *shared, const float *global) {
+  asm volatile("cp.async.cg.shared.global [%0], [%1], 16;" ::"r"(shared_addr(shared)), "l"(global) : "memory");
+}
+__device__ __forceinline__ void copy_async_commit() { asm volatile("cp.async.commit_group;" ::: "memory"); }
+template <int N> __device__ __forceinline__ void copy_async_wait() {
+  asm volatile("cp.async.wait_group %0;" ::"n"(N) : "memory");
+}
+
+template <class T>
 __device__ __forceinline__ void load_tile_async(const float *A, const float *B, int N, int K,
                                                 int row0, int col0, int k0, int tid, float *As,
-                                                float *Bs, Barrier &barrier) {
+                                                float *Bs) {
   constexpr int stepA = T::THREADS * 4 / T::BK, stepB = T::THREADS * 4 / T::BN;
   static_assert(T::THREADS * 4 % T::BK == 0 && T::THREADS * 4 % T::BN == 0, "每轮搬运必须是整行");
   static_assert(T::BM % stepA == 0 && T::BK % stepB == 0, "搬运轮数必须是整数");
@@ -60,43 +74,39 @@ __device__ __forceinline__ void load_tile_async(const float *A, const float *B, 
   const int rowB = tid / (T::BN / 4), colB = tid % (T::BN / 4) * 4;
   for (int r = rowA; r < T::BM; r += stepA)
     for (int i = 0; i < 4; ++i)
-      cuda::memcpy_async(&As[(colA + i) * T::BM + r], &A[(row0 + r) * K + k0 + colA + i],
-                         cuda::aligned_size_t<alignof(float)>(sizeof(float)), barrier);
+      copy_async_4(&As[(colA + i) * T::BM + r], &A[(row0 + r) * K + k0 + colA + i]);
   for (int r = rowB; r < T::BK; r += stepB)
-    cuda::memcpy_async(&Bs[r * T::BN + colB], &B[(k0 + r) * N + col0 + colB],
-                       cuda::aligned_size_t<alignof(float4)>(sizeof(float4)), barrier);
+    copy_async_16(&Bs[r * T::BN + colB], &B[(k0 + r) * N + col0 + colB]);
+  copy_async_commit();
 }
 
-// 只有 Fast 路径：memcpy_async 不能逐元素做边界判断，非整除尺寸会被显式拒绝。
+// 只有 Fast 路径：异步搬运不能逐元素做边界判断，非整除尺寸会被显式拒绝。
+// 上游用 cuda::barrier + memcpy_async。该写法在 A800 上被 synccheck 报 Missing wait，
+// 这里改为“先等自己的搬运完成，再 __syncthreads()”，只依赖线程块同步。
 template <class T>
 __global__ void __launch_bounds__(T::THREADS)
     k12_double_buffer_async(int M, int N, int K, float alpha, const float *A, const float *B,
                             float beta, float *C) {
-  using Barrier = cuda::barrier<cuda::thread_scope_block>;
   constexpr int SA = T::BM * T::BK, SB = T::BK * T::BN, BK = T::BK;
-  __shared__ __align__(alignof(Barrier)) char barrierStorage[2 * sizeof(Barrier)];
-  Barrier *barriers = reinterpret_cast<Barrier *>(barrierStorage);
-  __shared__ float As[2 * SA];
   __shared__ __align__(16) float Bs[2 * SB];
-  if (threadIdx.x == 0) {
-    new (&barriers[0]) Barrier(T::THREADS);
-    new (&barriers[1]) Barrier(T::THREADS);
-  }
-  __syncthreads();
-
+  __shared__ float As[2 * SA];
   const int row0 = blockIdx.y * T::BM, col0 = blockIdx.x * T::BN;
   const WarpPos<T> w(threadIdx.x);
   float acc[T::ITM * T::TM * T::ITN * T::TN] = {};
   float a[T::ITM * T::TM], b[T::ITN * T::TN];
 
-  load_tile_async<T>(A, B, N, K, row0, col0, 0, threadIdx.x, As, Bs, barriers[0]);
+  load_tile_async<T>(A, B, N, K, row0, col0, 0, threadIdx.x, As, Bs);
   int cur = 0;
   for (int k0 = 0; k0 < K; k0 += BK, cur ^= 1) {
     const int next = cur ^ 1;
-    if (k0 + BK < K)
+    if (k0 + BK < K) {
       load_tile_async<T>(A, B, N, K, row0, col0, k0 + BK, threadIdx.x, As + next * SA,
-                         Bs + next * SB, barriers[next]);
-    barriers[cur].arrive_and_wait();  // 等当前缓冲的异步搬运完成
+                         Bs + next * SB);
+      copy_async_wait<1>();  // 当前块已到，下一块可以还在路上
+    } else {
+      copy_async_wait<0>();
+    }
+    __syncthreads();  // 上面只等了本线程的搬运，这里再等其他线程的
     compute_tile<T>(As + cur * SA, Bs + cur * SB, w, a, b, acc);
     __syncthreads();  // 所有线程读完当前缓冲，下一轮才能覆盖
   }

@@ -63,7 +63,7 @@ int main(int argc, char **argv) {
     shapes.insert(shapes.end(), {"512", "1024", "2048", "4096", "256x2048x1024", "2048x256x128",
                                  "128x128x4096", "1023x1025x1021", "4095x130x67"});
 #endif
-  if (opt.has("--shapes")) shapes = split(opt.str("--shapes", ""), ',');
+  if (opt.has("--shapes")) shapes = shapeList(opt.str("--shapes", ""));
 
   const std::vector<Scenario> scenarios = {
       {Data::Int, 1.0f, 0.0f, true},    // 主榜配置；C 预填 NaN，确认 beta=0 不读旧值
@@ -78,8 +78,16 @@ int main(int argc, char **argv) {
     std::fprintf(csv, "variant,path,m,n,k,data,alpha,beta,reference,status,max_abs_err,max_err_ratio,limit_ratio,non_finite,bad_elements,note\n");
   }
 
+  std::string excluded;  // all 模式下被隔离的变体，写进 CSV 和结尾一行
+  if (opt.str("--variants", "all") == "all")
+    for (const auto &v : all)
+      if (!v.quarantine.empty()) {
+        excluded += " " + v.id;
+        if (csv) std::fprintf(csv, "%s,,,,,,,,,EXCLUDED,,,,,,%s\n", v.id.c_str(), v.quarantine.c_str());
+      }
+
   int pass = 0, fail = 0, rejected = 0;
-  std::map<std::string, std::map<std::string, int>> covered;
+  std::map<std::string, std::map<std::string, int>> covered, ran;
 #ifndef SGEMM_HOSTSIM
   if (!checkWarpIds()) ++fail;
 #endif
@@ -132,13 +140,14 @@ int main(int argc, char **argv) {
           Verdict r = compare(dC.download(), ref, sc.data, s.k);
           const bool guard = dC.guardsIntact() && ws.guardsIntact();
           const bool ok = r.ok && guard;
+          ++ran[v.id][pathName(p)];
           ok ? ++pass : ++fail;
           if (ok) ++covered[v.id][pathName(p)];
           else
             std::printf("FAIL %s path=%s %dx%dx%d %s a=%g b=%g 坏元素=%zu 首个=(%zu,%zu) 非有限=%zu 误差比=%.3g 上限=%.3g 哨兵=%s\n",
                         v.id.c_str(), pathName(p), s.m, s.n, s.k, dataName(sc.data), sc.alpha, sc.beta,
                         r.bad, r.firstBad / s.n, r.firstBad % s.n, r.nonFinite, r.maxRatio, r.limit, guard ? "完好" : "被改写");
-          if (csv) std::fprintf(csv, "%s,%s,%d,%d,%d,%s,%g,%g,%s,%s,%.6g,%.6g,%.6g,%zu,%zu,%s\n", v.id.c_str(), pathName(p),
+          if (csv) std::fprintf(csv, "%s,%s,%d,%d,%d,%s,%g,%g,%s,%s,%.6g,%.6g,%.6g,%zu,%zu,%s\n", v.id.c_str(), pathLabel(v, p),
                                 s.m, s.n, s.k, dataName(sc.data), sc.alpha, sc.beta, refName, ok ? "PASS" : "FAIL",
                                 r.maxAbs, r.maxRatio, r.limit, r.nonFinite, r.bad, guard ? "" : "guard_overwritten");
         }
@@ -148,6 +157,12 @@ int main(int argc, char **argv) {
     std::fflush(stdout);
   }
 
+  // 每个选中的变体都必须真正运行过，全部被拒绝不算通过。
+  for (const auto &v : variants) {
+    int runs = 0;
+    for (const auto &c : ran[v.id]) runs += c.second;
+    if (runs == 0) { std::printf("FAIL %s 在给定尺寸上一次也没有运行\n", v.id.c_str()); ++fail; }
+  }
   // 覆盖检查：只在使用默认尺寸时要求每个变体的 Fast（以及已有的 Edge）都真正跑过。
   if (!opt.has("--shapes"))
     for (const auto &v : variants)
@@ -156,6 +171,7 @@ int main(int argc, char **argv) {
         if (covered[v.id][p] == 0) { std::printf("FAIL 覆盖缺失 %s path=%s\n", v.id.c_str(), p); ++fail; }
       }
   if (csv) std::fclose(csv);
-  std::printf("%s 通过=%d 失败=%d Fast 被显式拒绝=%d\n", fail ? "FAIL" : "PASS", pass, fail, rejected);
+  std::printf("%s 通过=%d 失败=%d Fast 被显式拒绝=%d 未测试（隔离）=%s\n", fail ? "FAIL" : "PASS", pass, fail, rejected,
+              excluded.empty() ? "无" : excluded.c_str() + 1);
   return fail ? 1 : 0;
 }

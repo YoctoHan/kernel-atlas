@@ -4,7 +4,7 @@
 //                  但同一 warp 同一时刻读的是同一行，见 tools/bank_model.py 的推算
 // 代价：两种布局都不能再用一条 float4 写入 Bs。是否更快由实测决定。
 // 改写自 siboehm/SGEMM_CUDA src/kernels/7_kernel_resolve_bank_conflicts.cuh 与
-// 8_kernel_bank_extra_col.cuh（MIT，Copyright (c) 2023 Simon Boehm）。
+// 8_kernel_bank_extra_col.cuh（MIT，Copyright (c) 2023 Simon Boehm，全文见 LICENSE.SGEMM_CUDA）。
 #pragma once
 #include "../common.cuh"
 

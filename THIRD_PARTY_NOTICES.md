@@ -3,7 +3,7 @@
 ## siboehm/SGEMM_CUDA
 
 - 来源：https://github.com/siboehm/SGEMM_CUDA/tree/5a7dcc513d951ba764d51bc9d587b3163f3a894d
-- 作者：Simon Boehm，MIT 许可，全文见本节末尾
+- 作者：Simon Boehm，MIT 许可，全文见本节末尾，并随代码保留在 `labs/01-sgemm/src/kernels/LICENSE.SGEMM_CUDA`
 - 使用范围：`labs/01-sgemm/src/kernels/` 中 K1 到 K12 的算法结构，逐文件的上游路径写在各文件头部
 
 本项目对内核的修改：
@@ -17,7 +17,7 @@
 | K7 | 布局常数按 BN=128、TN=8 写死 | 改成由 BN、TN 推导 |
 | K3 | 设置共享内存划分偏好 | 不设置，减少混杂因素 |
 | K10 | 单一内核 | 抽出公共主体，供新增的 swizzle 与 split-K 变体复用 |
-| K12 | `cooperative_groups` 与直接声明的 barrier | 改用 `cuda::barrier` 与共享内存中的显式构造 |
+| K12 | `cuda::barrier` 与 `cuda::memcpy_async` | 直接使用 `cp.async` 分组等待加 `__syncthreads()` |
 
 swizzle、split-K、测试、评测、CPU 模拟器和调参工具由本项目编写，不来自上游。
 

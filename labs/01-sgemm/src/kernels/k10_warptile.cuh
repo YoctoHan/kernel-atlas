@@ -1,6 +1,6 @@
 // K10 warp 分块：线程块和线程之间多一层。每个 warp 负责输出块里连续的 WM x WN，
 // 再切成 ITM x ITN 个子块依次计算，让一个 warp 反复使用自己读进寄存器的 a、b。
-// 改写自 siboehm/SGEMM_CUDA src/kernels/10_kernel_warptiling.cuh（MIT，Copyright (c) 2023 Simon Boehm）。
+// 改写自 siboehm/SGEMM_CUDA src/kernels/10_kernel_warptiling.cuh（MIT，Copyright (c) 2023 Simon Boehm，全文见 LICENSE.SGEMM_CUDA）。
 // swizzle 与 split-K 两个变体是本项目新增，复用同一个 warp_tile_body。
 #pragma once
 #include "../common.cuh"

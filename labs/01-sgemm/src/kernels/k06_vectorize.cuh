@@ -3,7 +3,7 @@
 //   VEC_LOAD     全局内存到共享内存每次搬 float4
 //   VEC_STORE    写回 C 每次写 float4
 // 三个开关全关等价于 K5，全开对应上游的 K6。
-// 改写自 siboehm/SGEMM_CUDA src/kernels/6_kernel_vectorize.cuh（MIT，Copyright (c) 2023 Simon Boehm）。
+// 改写自 siboehm/SGEMM_CUDA src/kernels/6_kernel_vectorize.cuh（MIT，Copyright (c) 2023 Simon Boehm，全文见 LICENSE.SGEMM_CUDA）。
 #pragma once
 #include "../common.cuh"
 

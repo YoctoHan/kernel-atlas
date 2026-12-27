@@ -57,14 +57,18 @@ int main(int argc, char **argv) {
   const Options opt(argc, argv, {"--out", "--meta", "--variants", "--shapes", "--rounds", "--samples", "--warmup",
                                  "--min-us", "--seed", "--path", "--kernel-info", "--list"});
   requireFp32Env();
-  const Cublas blas;
+  Cublas blas;
   std::vector<Variant> all = allVariants();
   all.insert(all.begin(), blas.variant());
   if (opt.has("--list")) { listVariants(all); return 0; }
   auto variants = selectVariants(all, opt.str("--variants", "all"));
   if (opt.has("--kernel-info")) { writeKernelInfo(variants, opt.str("--kernel-info", "")); return 0; }
   if (!opt.has("--out") || !opt.has("--meta")) { std::fprintf(stderr, "需要 --out 和 --meta\n"); return 2; }
-  if (variants.front().id != "k00") variants.insert(variants.begin(), blas.variant());  // 总是带基线
+  // 基线总是存在且只有一份，放在最前。
+  variants.erase(std::remove_if(variants.begin(), variants.end(), [](const Variant &v) { return v.id == "k00"; }), variants.end());
+  if (variants.empty()) std::fprintf(stderr, "只评测 cuBLAS 基线\n");
+  const size_t requested = variants.size();
+  variants.insert(variants.begin(), blas.variant());
 
   const long seed = opt.num("--seed", 20221), rounds = opt.num("--rounds", 3), samples = opt.num("--samples", 20);
   const long warmup = opt.num("--warmup", 5);
@@ -80,12 +84,14 @@ int main(int argc, char **argv) {
   cudaStream_t stream;
   cudaEvent_t beg, end;
   CUDA_CHECK(cudaStreamCreate(&stream));
+  blas.setStream(stream);
   CUDA_CHECK(cudaEventCreate(&beg));
   CUDA_CHECK(cudaEventCreate(&end));
   std::mt19937_64 rng(seed);
   int failures = 0;
+  size_t timed = 0;  // 除基线外真正计时的组合数
 
-  for (const auto &text : split(opt.str("--shapes", "128,256,512,1024,2048,4096"), ',')) {
+  for (const auto &text : shapeList(opt.str("--shapes", "128,256,512,1024,2048,4096"))) {
     const Shape s = parseShape(text);
     if (s.m < 1 || s.n < 1 || s.k < 1) { std::fprintf(stderr, "尺寸必须为正\n"); return 2; }
     const size_t mn = size_t(s.m) * s.n, mk = size_t(s.m) * s.k, kn = size_t(s.k) * s.n;
@@ -116,8 +122,13 @@ int main(int argc, char **argv) {
     // 第一步：选路径并核对。
     for (const auto &v : variants) {
       const std::string why = v.rejectFast(s);
-      Path p = pathOpt == "edge" && v.hasEdge ? Path::Edge : Path::Fast;
+      const bool baseline = v.id == "k00";
+      Path p = pathOpt == "edge" && !baseline ? Path::Edge : Path::Fast;
       std::string note;
+      if (p == Path::Edge && !v.hasEdge) {  // 不改走 Fast，明确拒绝
+        std::fprintf(out, "%s,edge,%d,%d,%d,REJECTED,,,,,,,,没有 Edge 路径\n", v.id.c_str(), s.m, s.n, s.k);
+        continue;
+      }
       if (p == Path::Fast && !why.empty()) {
         if (pathOpt == "auto" && v.hasEdge) { p = Path::Edge; note = "Fast 被拒绝: " + why; }
         else {
@@ -131,10 +142,11 @@ int main(int argc, char **argv) {
       CUDA_CHECK(cudaDeviceSynchronize());
       const Verdict r = compare(dC.download(), ref, Data::Real, s.k);
       const bool ok = r.ok && dC.guardsIntact() && ws.guardsIntact();
-      std::fprintf(out, "%s,%s,%d,%d,%d,%s,,,,,,,%.6g,%s\n", v.id.c_str(), pathName(p), s.m, s.n, s.k,
+      std::fprintf(out, "%s,%s,%d,%d,%d,%s,,,,,,,%.6g,%s\n", v.id.c_str(), pathLabel(v, p), s.m, s.n, s.k,
                    ok ? "VERIFIED" : "FAILED", r.maxRatio, note.c_str());
       if (!ok) { std::fprintf(stderr, "FAIL %s %s %s：核对未通过，不计时\n", v.id.c_str(), pathName(p), text.c_str()); ++failures; continue; }
       jobs.push_back({&v, p, r.maxRatio, 1});
+      timed += !baseline;
     }
 
     // 第二步：预热，并确定每个样本连续启动几次，使单个样本不短于 min-us。
@@ -154,7 +166,7 @@ int main(int argc, char **argv) {
         time(j, j.launches);  // 换变体后先跑一个不计入的样本
         for (long i = 0; i < samples; ++i) {
           const double ms = time(j, j.launches);
-          std::fprintf(out, "%s,%s,%d,%d,%d,SAMPLE,%ld,%zu,%ld,%d,%.6f,%.3f,,\n", j.v->id.c_str(), pathName(j.path), s.m,
+          std::fprintf(out, "%s,%s,%d,%d,%d,SAMPLE,%ld,%zu,%ld,%d,%.6f,%.3f,,\n", j.v->id.c_str(), pathLabel(*j.v, j.path), s.m,
                        s.n, s.k, r, o, i, j.launches, ms, 2.0 * s.m * s.n * s.k / (ms * 1e6));
         }
         CUDA_CHECK(cudaGetLastError());
@@ -166,6 +178,8 @@ int main(int argc, char **argv) {
   std::fclose(out);
   CUDA_CHECK(cudaEventDestroy(beg));
   CUDA_CHECK(cudaEventDestroy(end));
+  blas.setStream(nullptr);
   CUDA_CHECK(cudaStreamDestroy(stream));
+  if (requested && !timed) { std::fprintf(stderr, "FAIL 除基线外没有任何变体被计时\n"); return 1; }
   return failures ? 1 : 0;
 }
