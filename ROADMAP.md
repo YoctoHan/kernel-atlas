@@ -10,7 +10,7 @@
 
 | Issue | 内容 | 路径 | 依赖 | 状态 |
 |---|---|---|---|---|
-| [#1](https://github.com/YoctoHan/CUDA-Lab/issues/1) 翻译授权 | 完成私有完整译稿与校订；另行核查公开转载授权 | 不进仓库 | 无 | 译稿进行中；初步核查未找到文章和图片的许可声明，暂不公开 |
+| [#1](https://github.com/YoctoHan/CUDA-Lab/issues/1) 翻译授权 | 完成私有完整译稿与校订；另行核查公开转载授权 | 不进仓库 | 无 | 译稿与校订初稿已完成，待 YoctoHan 审阅；文章和图片未找到许可声明，暂不公开 |
 | [#2](https://github.com/YoctoHan/CUDA-Lab/issues/2) 环境 | 可复用镜像、通用启动脚本与 A800 自检 | `env/` | 无 | 自检已通过，[PR #8](https://github.com/YoctoHan/CUDA-Lab/pull/8) 待 review；硬件计数器不可用，列为已知限制 |
 | [#3](https://github.com/YoctoHan/CUDA-Lab/issues/3) 代码 | K0 到 K10、测试、评测、调参与出图 | `labs/01-sgemm/` | GPU 验收依赖 #2 | [PR #10](https://github.com/YoctoHan/CUDA-Lab/pull/10) 已开；CPU 模拟和 sm_80 编译通过，GPU 正确性和性能尚未验证；调参与出图待补 |
 | [#4](https://github.com/YoctoHan/CUDA-Lab/issues/4) 实验 | A800 实测与原始数据 | `labs/01-sgemm/` | #2、#3 | 等 Codex 用 PR #10 实测 |
@@ -31,7 +31,7 @@ flowchart LR
 ## 译稿：交付与公开是两件事
 
 - **私有交付，首版必须完成。** 完整中文译稿（含旁注、图注、公式、术语表和逐节校订记录）是首版的学习目标，放在项目私有文件区，由 YoctoHan 审阅。它没有完成，首卷就不冻结。
-- **公开转载，单独决定。** 原文和图片的授权另行核查。授权未核实之前，译稿和原文图片不进入仓库的任何分支。公开范围由 YoctoHan review 后决定，不影响私有交付。
+- **公开转载，单独决定。** 原文和图片的授权另行核查。目前没有找到文章的许可声明，另有两张图出自第三方，需要单独取得许可。授权未核实之前，译稿和原文图片不进入仓库的任何分支。公开范围由 YoctoHan review 后决定，不影响私有交付。
 
 ## 环境与运行方式
 
