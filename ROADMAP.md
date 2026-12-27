@@ -16,7 +16,7 @@
 | [#2](https://github.com/YoctoHan/CUDA-Lab/issues/2) 环境 | 固定镜像、启动脚本与自检 | [PR #8](https://github.com/YoctoHan/CUDA-Lab/pull/8)，`f384e5e` | 无 | 已在 A800 上通过，待 review |
 | [#3](https://github.com/YoctoHan/CUDA-Lab/issues/3) 代码 | K0 到 K10、测试、评测、调参与出图 | [PR #10](https://github.com/YoctoHan/CUDA-Lab/pull/10)，`2fa8029` | #2 | 已冻结，数值检查与三项 Sanitizer 检查通过，待 review |
 | [#4](https://github.com/YoctoHan/CUDA-Lab/issues/4) 实验 | A800 实测、图表与离线核验 | [PR #11](https://github.com/YoctoHan/CUDA-Lab/pull/11)，`e6eff64` | #2、#3 | 主榜与复跑已完成，待 review |
-| [#5](https://github.com/YoctoHan/CUDA-Lab/issues/5) 教学 | 原创教程、图解、练习与答案 | [PR #9](https://github.com/YoctoHan/CUDA-Lab/pull/9)，`566ac6c` | #4 | 正文、练习和实测回填已完成，待 review |
+| [#5](https://github.com/YoctoHan/CUDA-Lab/issues/5) 教学 | 原创教程、图解、练习与答案 | [PR #9](https://github.com/YoctoHan/CUDA-Lab/pull/9) | #4 | 教材已回填实测，待审阅 |
 | [#6](https://github.com/YoctoHan/CUDA-Lab/issues/6) 冻结 | 复现、最终 review 与冻结 | 全仓库 | #1 至 #5 | 进行中，见[发布前检查](#发布前检查) |
 
 ```mermaid
@@ -66,7 +66,7 @@ flowchart LR
 - [x] 从原始样本重算汇总，与[核验表](https://github.com/YoctoHan/CUDA-Lab/blob/e6eff6446fa486eb0f941ef7109825a61fceb735/labs/01-sgemm/results/a800-20261227/核验.md)一致，69 个文件的校验和全部匹配。
 - [x] 五个分支在本地临时合并没有冲突；合并后的 CPU 模拟、工具测试、练习检查和图表重画都能运行。
 - [x] 按关键字检查了各分支的提交历史，没有发现内网地址、用户目录、GPU UUID、凭证、译稿或位图图片。
-- [x] 教材各章已按 `e6eff64` 回填实测。
+- [x] 教材各章已回填实测，14 张表按 `e6eff64` 核对通过。
 - [x] 上游 MIT 代码附有版权声明、许可全文和改动说明。
 
 合入前：
