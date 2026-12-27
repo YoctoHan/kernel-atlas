@@ -1,0 +1,445 @@
+id,kernel,BM,BN,BK,WM,WN,ITN,TM,TN,threads,smem_bytes,min_registers,status,reason
+k09_bm64_bn64_bk8_tm4_tn4,k09,64,64,8,,,,4,4,256,4096,24,rejected_static,BM=64 不能被每轮搬运的 128 行整除；BK=8 不能被每轮搬运的 16 行整除
+k09_bm64_bn64_bk8_tm4_tn8,k09,64,64,8,,,,4,8,256,4096,28,rejected_static,BM=64 不能被每轮搬运的 128 行整除；BK=8 不能被每轮搬运的 16 行整除；BN=64 不是 16*TN=128 的倍数
+k09_bm64_bn64_bk8_tm8_tn4,k09,64,64,8,,,,8,4,256,4096,28,rejected_static,BM=64 不能被每轮搬运的 128 行整除；BK=8 不能被每轮搬运的 16 行整除；BM=64 不是 16*TM=128 的倍数
+k09_bm64_bn64_bk8_tm8_tn8,k09,64,64,8,,,,8,8,256,4096,32,rejected_static,BM=64 不能被每轮搬运的 128 行整除；BK=8 不能被每轮搬运的 16 行整除；BM=64 不是 16*TM=128 的倍数；BN=64 不是 16*TN=128 的倍数
+k09_bm64_bn64_bk16_tm4_tn4,k09,64,64,16,,,,4,4,256,8192,24,candidate,
+k09_bm64_bn64_bk16_tm4_tn8,k09,64,64,16,,,,4,8,256,8192,28,rejected_static,BN=64 不是 16*TN=128 的倍数
+k09_bm64_bn64_bk16_tm8_tn4,k09,64,64,16,,,,8,4,256,8192,28,rejected_static,BM=64 不是 16*TM=128 的倍数
+k09_bm64_bn64_bk16_tm8_tn8,k09,64,64,16,,,,8,8,256,8192,32,rejected_static,BM=64 不是 16*TM=128 的倍数；BN=64 不是 16*TN=128 的倍数
+k09_bm64_bn64_bk32_tm4_tn4,k09,64,64,32,,,,4,4,256,16384,24,candidate,
+k09_bm64_bn64_bk32_tm4_tn8,k09,64,64,32,,,,4,8,256,16384,28,rejected_static,BN=64 不是 16*TN=128 的倍数
+k09_bm64_bn64_bk32_tm8_tn4,k09,64,64,32,,,,8,4,256,16384,28,rejected_static,BM=64 不是 16*TM=128 的倍数
+k09_bm64_bn64_bk32_tm8_tn8,k09,64,64,32,,,,8,8,256,16384,32,rejected_static,BM=64 不是 16*TM=128 的倍数；BN=64 不是 16*TN=128 的倍数
+k09_bm64_bn128_bk8_tm4_tn4,k09,64,128,8,,,,4,4,256,6144,40,rejected_static,BM=64 不能被每轮搬运的 128 行整除
+k09_bm64_bn128_bk8_tm4_tn8,k09,64,128,8,,,,4,8,256,6144,44,rejected_static,BM=64 不能被每轮搬运的 128 行整除
+k09_bm64_bn128_bk8_tm8_tn4,k09,64,128,8,,,,8,4,256,6144,44,rejected_static,BM=64 不能被每轮搬运的 128 行整除；BM=64 不是 16*TM=128 的倍数
+k09_bm64_bn128_bk8_tm8_tn8,k09,64,128,8,,,,8,8,256,6144,48,rejected_static,BM=64 不能被每轮搬运的 128 行整除；BM=64 不是 16*TM=128 的倍数
+k09_bm64_bn128_bk16_tm4_tn4,k09,64,128,16,,,,4,4,256,12288,40,candidate,
+k09_bm64_bn128_bk16_tm4_tn8,k09,64,128,16,,,,4,8,256,12288,44,candidate,
+k09_bm64_bn128_bk16_tm8_tn4,k09,64,128,16,,,,8,4,256,12288,44,rejected_static,BM=64 不是 16*TM=128 的倍数
+k09_bm64_bn128_bk16_tm8_tn8,k09,64,128,16,,,,8,8,256,12288,48,rejected_static,BM=64 不是 16*TM=128 的倍数
+k09_bm64_bn128_bk32_tm4_tn4,k09,64,128,32,,,,4,4,256,24576,40,candidate,
+k09_bm64_bn128_bk32_tm4_tn8,k09,64,128,32,,,,4,8,256,24576,44,candidate,
+k09_bm64_bn128_bk32_tm8_tn4,k09,64,128,32,,,,8,4,256,24576,44,rejected_static,BM=64 不是 16*TM=128 的倍数
+k09_bm64_bn128_bk32_tm8_tn8,k09,64,128,32,,,,8,8,256,24576,48,rejected_static,BM=64 不是 16*TM=128 的倍数
+k09_bm64_bn256_bk8_tm4_tn4,k09,64,256,8,,,,4,4,256,10240,72,rejected_static,BM=64 不能被每轮搬运的 128 行整除
+k09_bm64_bn256_bk8_tm4_tn8,k09,64,256,8,,,,4,8,256,10240,76,rejected_static,BM=64 不能被每轮搬运的 128 行整除
+k09_bm64_bn256_bk8_tm8_tn4,k09,64,256,8,,,,8,4,256,10240,76,rejected_static,BM=64 不能被每轮搬运的 128 行整除；BM=64 不是 16*TM=128 的倍数
+k09_bm64_bn256_bk8_tm8_tn8,k09,64,256,8,,,,8,8,256,10240,80,rejected_static,BM=64 不能被每轮搬运的 128 行整除；BM=64 不是 16*TM=128 的倍数
+k09_bm64_bn256_bk16_tm4_tn4,k09,64,256,16,,,,4,4,256,20480,72,candidate,
+k09_bm64_bn256_bk16_tm4_tn8,k09,64,256,16,,,,4,8,256,20480,76,candidate,
+k09_bm64_bn256_bk16_tm8_tn4,k09,64,256,16,,,,8,4,256,20480,76,rejected_static,BM=64 不是 16*TM=128 的倍数
+k09_bm64_bn256_bk16_tm8_tn8,k09,64,256,16,,,,8,8,256,20480,80,rejected_static,BM=64 不是 16*TM=128 的倍数
+k09_bm64_bn256_bk32_tm4_tn4,k09,64,256,32,,,,4,4,256,40960,72,candidate,
+k09_bm64_bn256_bk32_tm4_tn8,k09,64,256,32,,,,4,8,256,40960,76,candidate,
+k09_bm64_bn256_bk32_tm8_tn4,k09,64,256,32,,,,8,4,256,40960,76,rejected_static,BM=64 不是 16*TM=128 的倍数
+k09_bm64_bn256_bk32_tm8_tn8,k09,64,256,32,,,,8,8,256,40960,80,rejected_static,BM=64 不是 16*TM=128 的倍数
+k09_bm128_bn64_bk8_tm4_tn4,k09,128,64,8,,,,4,4,256,6144,40,rejected_static,BK=8 不能被每轮搬运的 16 行整除
+k09_bm128_bn64_bk8_tm4_tn8,k09,128,64,8,,,,4,8,256,6144,44,rejected_static,BK=8 不能被每轮搬运的 16 行整除；BN=64 不是 16*TN=128 的倍数
+k09_bm128_bn64_bk8_tm8_tn4,k09,128,64,8,,,,8,4,256,6144,44,rejected_static,BK=8 不能被每轮搬运的 16 行整除
+k09_bm128_bn64_bk8_tm8_tn8,k09,128,64,8,,,,8,8,256,6144,48,rejected_static,BK=8 不能被每轮搬运的 16 行整除；BN=64 不是 16*TN=128 的倍数
+k09_bm128_bn64_bk16_tm4_tn4,k09,128,64,16,,,,4,4,256,12288,40,candidate,
+k09_bm128_bn64_bk16_tm4_tn8,k09,128,64,16,,,,4,8,256,12288,44,rejected_static,BN=64 不是 16*TN=128 的倍数
+k09_bm128_bn64_bk16_tm8_tn4,k09,128,64,16,,,,8,4,256,12288,44,candidate,
+k09_bm128_bn64_bk16_tm8_tn8,k09,128,64,16,,,,8,8,256,12288,48,rejected_static,BN=64 不是 16*TN=128 的倍数
+k09_bm128_bn64_bk32_tm4_tn4,k09,128,64,32,,,,4,4,256,24576,40,candidate,
+k09_bm128_bn64_bk32_tm4_tn8,k09,128,64,32,,,,4,8,256,24576,44,rejected_static,BN=64 不是 16*TN=128 的倍数
+k09_bm128_bn64_bk32_tm8_tn4,k09,128,64,32,,,,8,4,256,24576,44,candidate,
+k09_bm128_bn64_bk32_tm8_tn8,k09,128,64,32,,,,8,8,256,24576,48,rejected_static,BN=64 不是 16*TN=128 的倍数
+k09_bm128_bn128_bk8_tm4_tn4,k09,128,128,8,,,,4,4,256,8192,72,candidate,
+k09_bm128_bn128_bk8_tm4_tn8,k09,128,128,8,,,,4,8,256,8192,76,candidate,
+k09_bm128_bn128_bk8_tm8_tn4,k09,128,128,8,,,,8,4,256,8192,76,candidate,
+k09_bm128_bn128_bk8_tm8_tn8,k09,128,128,8,,,,8,8,256,8192,80,candidate,
+k09_bm128_bn128_bk16_tm4_tn4,k09,128,128,16,,,,4,4,256,16384,72,candidate,
+k09_bm128_bn128_bk16_tm4_tn8,k09,128,128,16,,,,4,8,256,16384,76,candidate,
+k09_bm128_bn128_bk16_tm8_tn4,k09,128,128,16,,,,8,4,256,16384,76,candidate,
+k09_bm128_bn128_bk16_tm8_tn8,k09,128,128,16,,,,8,8,256,16384,80,candidate,
+k09_bm128_bn128_bk32_tm4_tn4,k09,128,128,32,,,,4,4,256,32768,72,candidate,
+k09_bm128_bn128_bk32_tm4_tn8,k09,128,128,32,,,,4,8,256,32768,76,candidate,
+k09_bm128_bn128_bk32_tm8_tn4,k09,128,128,32,,,,8,4,256,32768,76,candidate,
+k09_bm128_bn128_bk32_tm8_tn8,k09,128,128,32,,,,8,8,256,32768,80,candidate,
+k09_bm128_bn256_bk8_tm4_tn4,k09,128,256,8,,,,4,4,256,12288,136,candidate,
+k09_bm128_bn256_bk8_tm4_tn8,k09,128,256,8,,,,4,8,256,12288,140,candidate,
+k09_bm128_bn256_bk8_tm8_tn4,k09,128,256,8,,,,8,4,256,12288,140,candidate,
+k09_bm128_bn256_bk8_tm8_tn8,k09,128,256,8,,,,8,8,256,12288,144,candidate,
+k09_bm128_bn256_bk16_tm4_tn4,k09,128,256,16,,,,4,4,256,24576,136,candidate,
+k09_bm128_bn256_bk16_tm4_tn8,k09,128,256,16,,,,4,8,256,24576,140,candidate,
+k09_bm128_bn256_bk16_tm8_tn4,k09,128,256,16,,,,8,4,256,24576,140,candidate,
+k09_bm128_bn256_bk16_tm8_tn8,k09,128,256,16,,,,8,8,256,24576,144,candidate,
+k09_bm128_bn256_bk32_tm4_tn4,k09,128,256,32,,,,4,4,256,49152,136,candidate,
+k09_bm128_bn256_bk32_tm4_tn8,k09,128,256,32,,,,4,8,256,49152,140,candidate,
+k09_bm128_bn256_bk32_tm8_tn4,k09,128,256,32,,,,8,4,256,49152,140,candidate,
+k09_bm128_bn256_bk32_tm8_tn8,k09,128,256,32,,,,8,8,256,49152,144,candidate,
+k09_bm256_bn64_bk8_tm4_tn4,k09,256,64,8,,,,4,4,256,10240,72,rejected_static,BK=8 不能被每轮搬运的 16 行整除
+k09_bm256_bn64_bk8_tm4_tn8,k09,256,64,8,,,,4,8,256,10240,76,rejected_static,BK=8 不能被每轮搬运的 16 行整除；BN=64 不是 16*TN=128 的倍数
+k09_bm256_bn64_bk8_tm8_tn4,k09,256,64,8,,,,8,4,256,10240,76,rejected_static,BK=8 不能被每轮搬运的 16 行整除
+k09_bm256_bn64_bk8_tm8_tn8,k09,256,64,8,,,,8,8,256,10240,80,rejected_static,BK=8 不能被每轮搬运的 16 行整除；BN=64 不是 16*TN=128 的倍数
+k09_bm256_bn64_bk16_tm4_tn4,k09,256,64,16,,,,4,4,256,20480,72,candidate,
+k09_bm256_bn64_bk16_tm4_tn8,k09,256,64,16,,,,4,8,256,20480,76,rejected_static,BN=64 不是 16*TN=128 的倍数
+k09_bm256_bn64_bk16_tm8_tn4,k09,256,64,16,,,,8,4,256,20480,76,candidate,
+k09_bm256_bn64_bk16_tm8_tn8,k09,256,64,16,,,,8,8,256,20480,80,rejected_static,BN=64 不是 16*TN=128 的倍数
+k09_bm256_bn64_bk32_tm4_tn4,k09,256,64,32,,,,4,4,256,40960,72,candidate,
+k09_bm256_bn64_bk32_tm4_tn8,k09,256,64,32,,,,4,8,256,40960,76,rejected_static,BN=64 不是 16*TN=128 的倍数
+k09_bm256_bn64_bk32_tm8_tn4,k09,256,64,32,,,,8,4,256,40960,76,candidate,
+k09_bm256_bn64_bk32_tm8_tn8,k09,256,64,32,,,,8,8,256,40960,80,rejected_static,BN=64 不是 16*TN=128 的倍数
+k09_bm256_bn128_bk8_tm4_tn4,k09,256,128,8,,,,4,4,256,12288,136,candidate,
+k09_bm256_bn128_bk8_tm4_tn8,k09,256,128,8,,,,4,8,256,12288,140,candidate,
+k09_bm256_bn128_bk8_tm8_tn4,k09,256,128,8,,,,8,4,256,12288,140,candidate,
+k09_bm256_bn128_bk8_tm8_tn8,k09,256,128,8,,,,8,8,256,12288,144,candidate,
+k09_bm256_bn128_bk16_tm4_tn4,k09,256,128,16,,,,4,4,256,24576,136,candidate,
+k09_bm256_bn128_bk16_tm4_tn8,k09,256,128,16,,,,4,8,256,24576,140,candidate,
+k09_bm256_bn128_bk16_tm8_tn4,k09,256,128,16,,,,8,4,256,24576,140,candidate,
+k09_bm256_bn128_bk16_tm8_tn8,k09,256,128,16,,,,8,8,256,24576,144,candidate,
+k09_bm256_bn128_bk32_tm4_tn4,k09,256,128,32,,,,4,4,256,49152,136,candidate,
+k09_bm256_bn128_bk32_tm4_tn8,k09,256,128,32,,,,4,8,256,49152,140,candidate,
+k09_bm256_bn128_bk32_tm8_tn4,k09,256,128,32,,,,8,4,256,49152,140,candidate,
+k09_bm256_bn128_bk32_tm8_tn8,k09,256,128,32,,,,8,8,256,49152,144,candidate,
+k09_bm256_bn256_bk8_tm4_tn4,k09,256,256,8,,,,4,4,256,16384,264,rejected_static,至少需要 264 个寄存器，超过 255，必然溢出到显存
+k09_bm256_bn256_bk8_tm4_tn8,k09,256,256,8,,,,4,8,256,16384,268,rejected_static,至少需要 268 个寄存器，超过 255，必然溢出到显存
+k09_bm256_bn256_bk8_tm8_tn4,k09,256,256,8,,,,8,4,256,16384,268,rejected_static,至少需要 268 个寄存器，超过 255，必然溢出到显存
+k09_bm256_bn256_bk8_tm8_tn8,k09,256,256,8,,,,8,8,256,16384,272,rejected_static,至少需要 272 个寄存器，超过 255，必然溢出到显存
+k09_bm256_bn256_bk16_tm4_tn4,k09,256,256,16,,,,4,4,256,32768,264,rejected_static,至少需要 264 个寄存器，超过 255，必然溢出到显存
+k09_bm256_bn256_bk16_tm4_tn8,k09,256,256,16,,,,4,8,256,32768,268,rejected_static,至少需要 268 个寄存器，超过 255，必然溢出到显存
+k09_bm256_bn256_bk16_tm8_tn4,k09,256,256,16,,,,8,4,256,32768,268,rejected_static,至少需要 268 个寄存器，超过 255，必然溢出到显存
+k09_bm256_bn256_bk16_tm8_tn8,k09,256,256,16,,,,8,8,256,32768,272,rejected_static,至少需要 272 个寄存器，超过 255，必然溢出到显存
+k09_bm256_bn256_bk32_tm4_tn4,k09,256,256,32,,,,4,4,256,65536,264,rejected_static,共享内存 65536 字节超过 49152；至少需要 264 个寄存器，超过 255，必然溢出到显存
+k09_bm256_bn256_bk32_tm4_tn8,k09,256,256,32,,,,4,8,256,65536,268,rejected_static,共享内存 65536 字节超过 49152；至少需要 268 个寄存器，超过 255，必然溢出到显存
+k09_bm256_bn256_bk32_tm8_tn4,k09,256,256,32,,,,8,4,256,65536,268,rejected_static,共享内存 65536 字节超过 49152；至少需要 268 个寄存器，超过 255，必然溢出到显存
+k09_bm256_bn256_bk32_tm8_tn8,k09,256,256,32,,,,8,8,256,65536,272,rejected_static,共享内存 65536 字节超过 49152；至少需要 272 个寄存器，超过 255，必然溢出到显存
+k10_bm64_bn64_bk16_wm32_wn32_itn1_tm4_tn4_t128,k10,64,64,16,32,32,1,4,4,128,8192,32,candidate,
+k10_bm64_bn64_bk16_wm32_wn32_itn1_tm4_tn8_t128,k10,64,64,16,32,32,1,4,8,128,8192,32,candidate,
+k10_bm64_bn64_bk16_wm32_wn32_itn1_tm8_tn4_t128,k10,64,64,16,32,32,1,8,4,128,8192,32,candidate,
+k10_bm64_bn64_bk16_wm32_wn32_itn1_tm8_tn8_t128,k10,64,64,16,32,32,1,8,8,128,8192,32,rejected_static,WM*WN=1024 不是 32*TM*TN*ITN=2048 的倍数
+k10_bm64_bn64_bk16_wm32_wn32_itn2_tm4_tn4_t128,k10,64,64,16,32,32,2,4,4,128,8192,32,candidate,
+k10_bm64_bn64_bk16_wm32_wn32_itn2_tm4_tn8_t128,k10,64,64,16,32,32,2,4,8,128,8192,32,rejected_static,WM*WN=1024 不是 32*TM*TN*ITN=2048 的倍数
+k10_bm64_bn64_bk16_wm32_wn32_itn2_tm8_tn4_t128,k10,64,64,16,32,32,2,8,4,128,8192,32,rejected_static,WM*WN=1024 不是 32*TM*TN*ITN=2048 的倍数
+k10_bm64_bn64_bk16_wm32_wn32_itn2_tm8_tn8_t128,k10,64,64,16,32,32,2,8,8,128,8192,32,rejected_static,WM*WN=1024 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm64_bn64_bk16_wm32_wn32_itn4_tm4_tn4_t128,k10,64,64,16,32,32,4,4,4,128,8192,32,rejected_static,WM*WN=1024 不是 32*TM*TN*ITN=2048 的倍数
+k10_bm64_bn64_bk16_wm32_wn32_itn4_tm4_tn8_t128,k10,64,64,16,32,32,4,4,8,128,8192,32,rejected_static,WM*WN=1024 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm64_bn64_bk16_wm32_wn32_itn4_tm8_tn4_t128,k10,64,64,16,32,32,4,8,4,128,8192,32,rejected_static,WM*WN=1024 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm64_bn64_bk16_wm32_wn32_itn4_tm8_tn8_t128,k10,64,64,16,32,32,4,8,8,128,8192,32,rejected_static,WM*WN=1024 不是 32*TM*TN*ITN=8192 的倍数
+k10_bm64_bn64_bk32_wm32_wn32_itn1_tm4_tn4_t128,k10,64,64,32,32,32,1,4,4,128,16384,32,candidate,
+k10_bm64_bn64_bk32_wm32_wn32_itn1_tm4_tn8_t128,k10,64,64,32,32,32,1,4,8,128,16384,32,candidate,
+k10_bm64_bn64_bk32_wm32_wn32_itn1_tm8_tn4_t128,k10,64,64,32,32,32,1,8,4,128,16384,32,candidate,
+k10_bm64_bn64_bk32_wm32_wn32_itn1_tm8_tn8_t128,k10,64,64,32,32,32,1,8,8,128,16384,32,rejected_static,WM*WN=1024 不是 32*TM*TN*ITN=2048 的倍数
+k10_bm64_bn64_bk32_wm32_wn32_itn2_tm4_tn4_t128,k10,64,64,32,32,32,2,4,4,128,16384,32,candidate,
+k10_bm64_bn64_bk32_wm32_wn32_itn2_tm4_tn8_t128,k10,64,64,32,32,32,2,4,8,128,16384,32,rejected_static,WM*WN=1024 不是 32*TM*TN*ITN=2048 的倍数
+k10_bm64_bn64_bk32_wm32_wn32_itn2_tm8_tn4_t128,k10,64,64,32,32,32,2,8,4,128,16384,32,rejected_static,WM*WN=1024 不是 32*TM*TN*ITN=2048 的倍数
+k10_bm64_bn64_bk32_wm32_wn32_itn2_tm8_tn8_t128,k10,64,64,32,32,32,2,8,8,128,16384,32,rejected_static,WM*WN=1024 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm64_bn64_bk32_wm32_wn32_itn4_tm4_tn4_t128,k10,64,64,32,32,32,4,4,4,128,16384,32,rejected_static,WM*WN=1024 不是 32*TM*TN*ITN=2048 的倍数
+k10_bm64_bn64_bk32_wm32_wn32_itn4_tm4_tn8_t128,k10,64,64,32,32,32,4,4,8,128,16384,32,rejected_static,WM*WN=1024 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm64_bn64_bk32_wm32_wn32_itn4_tm8_tn4_t128,k10,64,64,32,32,32,4,8,4,128,16384,32,rejected_static,WM*WN=1024 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm64_bn64_bk32_wm32_wn32_itn4_tm8_tn8_t128,k10,64,64,32,32,32,4,8,8,128,16384,32,rejected_static,WM*WN=1024 不是 32*TM*TN*ITN=8192 的倍数
+k10_bm64_bn128_bk16_wm32_wn32_itn1_tm4_tn4_t256,k10,64,128,16,32,32,1,4,4,256,12288,32,candidate,
+k10_bm64_bn128_bk16_wm32_wn32_itn1_tm4_tn8_t256,k10,64,128,16,32,32,1,4,8,256,12288,32,candidate,
+k10_bm64_bn128_bk16_wm32_wn32_itn1_tm8_tn4_t256,k10,64,128,16,32,32,1,8,4,256,12288,32,candidate,
+k10_bm64_bn128_bk16_wm32_wn32_itn1_tm8_tn8_t256,k10,64,128,16,32,32,1,8,8,256,12288,32,rejected_static,WM*WN=1024 不是 32*TM*TN*ITN=2048 的倍数
+k10_bm64_bn128_bk16_wm32_wn32_itn2_tm4_tn4_t256,k10,64,128,16,32,32,2,4,4,256,12288,32,candidate,
+k10_bm64_bn128_bk16_wm32_wn32_itn2_tm4_tn8_t256,k10,64,128,16,32,32,2,4,8,256,12288,32,rejected_static,WM*WN=1024 不是 32*TM*TN*ITN=2048 的倍数
+k10_bm64_bn128_bk16_wm32_wn32_itn2_tm8_tn4_t256,k10,64,128,16,32,32,2,8,4,256,12288,32,rejected_static,WM*WN=1024 不是 32*TM*TN*ITN=2048 的倍数
+k10_bm64_bn128_bk16_wm32_wn32_itn2_tm8_tn8_t256,k10,64,128,16,32,32,2,8,8,256,12288,32,rejected_static,WM*WN=1024 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm64_bn128_bk16_wm32_wn32_itn4_tm4_tn4_t256,k10,64,128,16,32,32,4,4,4,256,12288,32,rejected_static,WM*WN=1024 不是 32*TM*TN*ITN=2048 的倍数
+k10_bm64_bn128_bk16_wm32_wn32_itn4_tm4_tn8_t256,k10,64,128,16,32,32,4,4,8,256,12288,32,rejected_static,WM*WN=1024 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm64_bn128_bk16_wm32_wn32_itn4_tm8_tn4_t256,k10,64,128,16,32,32,4,8,4,256,12288,32,rejected_static,WM*WN=1024 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm64_bn128_bk16_wm32_wn32_itn4_tm8_tn8_t256,k10,64,128,16,32,32,4,8,8,256,12288,32,rejected_static,WM*WN=1024 不是 32*TM*TN*ITN=8192 的倍数
+k10_bm64_bn128_bk16_wm32_wn64_itn1_tm4_tn4_t128,k10,64,128,16,32,64,1,4,4,128,12288,64,candidate,
+k10_bm64_bn128_bk16_wm32_wn64_itn1_tm4_tn8_t128,k10,64,128,16,32,64,1,4,8,128,12288,64,candidate,
+k10_bm64_bn128_bk16_wm32_wn64_itn1_tm8_tn4_t128,k10,64,128,16,32,64,1,8,4,128,12288,64,candidate,
+k10_bm64_bn128_bk16_wm32_wn64_itn1_tm8_tn8_t128,k10,64,128,16,32,64,1,8,8,128,12288,64,candidate,
+k10_bm64_bn128_bk16_wm32_wn64_itn2_tm4_tn4_t128,k10,64,128,16,32,64,2,4,4,128,12288,64,candidate,
+k10_bm64_bn128_bk16_wm32_wn64_itn2_tm4_tn8_t128,k10,64,128,16,32,64,2,4,8,128,12288,64,candidate,
+k10_bm64_bn128_bk16_wm32_wn64_itn2_tm8_tn4_t128,k10,64,128,16,32,64,2,8,4,128,12288,64,candidate,
+k10_bm64_bn128_bk16_wm32_wn64_itn2_tm8_tn8_t128,k10,64,128,16,32,64,2,8,8,128,12288,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm64_bn128_bk16_wm32_wn64_itn4_tm4_tn4_t128,k10,64,128,16,32,64,4,4,4,128,12288,64,candidate,
+k10_bm64_bn128_bk16_wm32_wn64_itn4_tm4_tn8_t128,k10,64,128,16,32,64,4,4,8,128,12288,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm64_bn128_bk16_wm32_wn64_itn4_tm8_tn4_t128,k10,64,128,16,32,64,4,8,4,128,12288,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm64_bn128_bk16_wm32_wn64_itn4_tm8_tn8_t128,k10,64,128,16,32,64,4,8,8,128,12288,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=8192 的倍数
+k10_bm64_bn128_bk16_wm64_wn32_itn1_tm4_tn4_t128,k10,64,128,16,64,32,1,4,4,128,12288,64,candidate,
+k10_bm64_bn128_bk16_wm64_wn32_itn1_tm4_tn8_t128,k10,64,128,16,64,32,1,4,8,128,12288,64,candidate,
+k10_bm64_bn128_bk16_wm64_wn32_itn1_tm8_tn4_t128,k10,64,128,16,64,32,1,8,4,128,12288,64,candidate,
+k10_bm64_bn128_bk16_wm64_wn32_itn1_tm8_tn8_t128,k10,64,128,16,64,32,1,8,8,128,12288,64,candidate,
+k10_bm64_bn128_bk16_wm64_wn32_itn2_tm4_tn4_t128,k10,64,128,16,64,32,2,4,4,128,12288,64,candidate,
+k10_bm64_bn128_bk16_wm64_wn32_itn2_tm4_tn8_t128,k10,64,128,16,64,32,2,4,8,128,12288,64,candidate,
+k10_bm64_bn128_bk16_wm64_wn32_itn2_tm8_tn4_t128,k10,64,128,16,64,32,2,8,4,128,12288,64,candidate,
+k10_bm64_bn128_bk16_wm64_wn32_itn2_tm8_tn8_t128,k10,64,128,16,64,32,2,8,8,128,12288,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm64_bn128_bk16_wm64_wn32_itn4_tm4_tn4_t128,k10,64,128,16,64,32,4,4,4,128,12288,64,candidate,
+k10_bm64_bn128_bk16_wm64_wn32_itn4_tm4_tn8_t128,k10,64,128,16,64,32,4,4,8,128,12288,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm64_bn128_bk16_wm64_wn32_itn4_tm8_tn4_t128,k10,64,128,16,64,32,4,8,4,128,12288,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm64_bn128_bk16_wm64_wn32_itn4_tm8_tn8_t128,k10,64,128,16,64,32,4,8,8,128,12288,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=8192 的倍数
+k10_bm64_bn128_bk32_wm32_wn32_itn1_tm4_tn4_t256,k10,64,128,32,32,32,1,4,4,256,24576,32,candidate,
+k10_bm64_bn128_bk32_wm32_wn32_itn1_tm4_tn8_t256,k10,64,128,32,32,32,1,4,8,256,24576,32,candidate,
+k10_bm64_bn128_bk32_wm32_wn32_itn1_tm8_tn4_t256,k10,64,128,32,32,32,1,8,4,256,24576,32,candidate,
+k10_bm64_bn128_bk32_wm32_wn32_itn1_tm8_tn8_t256,k10,64,128,32,32,32,1,8,8,256,24576,32,rejected_static,WM*WN=1024 不是 32*TM*TN*ITN=2048 的倍数
+k10_bm64_bn128_bk32_wm32_wn32_itn2_tm4_tn4_t256,k10,64,128,32,32,32,2,4,4,256,24576,32,candidate,
+k10_bm64_bn128_bk32_wm32_wn32_itn2_tm4_tn8_t256,k10,64,128,32,32,32,2,4,8,256,24576,32,rejected_static,WM*WN=1024 不是 32*TM*TN*ITN=2048 的倍数
+k10_bm64_bn128_bk32_wm32_wn32_itn2_tm8_tn4_t256,k10,64,128,32,32,32,2,8,4,256,24576,32,rejected_static,WM*WN=1024 不是 32*TM*TN*ITN=2048 的倍数
+k10_bm64_bn128_bk32_wm32_wn32_itn2_tm8_tn8_t256,k10,64,128,32,32,32,2,8,8,256,24576,32,rejected_static,WM*WN=1024 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm64_bn128_bk32_wm32_wn32_itn4_tm4_tn4_t256,k10,64,128,32,32,32,4,4,4,256,24576,32,rejected_static,WM*WN=1024 不是 32*TM*TN*ITN=2048 的倍数
+k10_bm64_bn128_bk32_wm32_wn32_itn4_tm4_tn8_t256,k10,64,128,32,32,32,4,4,8,256,24576,32,rejected_static,WM*WN=1024 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm64_bn128_bk32_wm32_wn32_itn4_tm8_tn4_t256,k10,64,128,32,32,32,4,8,4,256,24576,32,rejected_static,WM*WN=1024 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm64_bn128_bk32_wm32_wn32_itn4_tm8_tn8_t256,k10,64,128,32,32,32,4,8,8,256,24576,32,rejected_static,WM*WN=1024 不是 32*TM*TN*ITN=8192 的倍数
+k10_bm64_bn128_bk32_wm32_wn64_itn1_tm4_tn4_t128,k10,64,128,32,32,64,1,4,4,128,24576,64,candidate,
+k10_bm64_bn128_bk32_wm32_wn64_itn1_tm4_tn8_t128,k10,64,128,32,32,64,1,4,8,128,24576,64,candidate,
+k10_bm64_bn128_bk32_wm32_wn64_itn1_tm8_tn4_t128,k10,64,128,32,32,64,1,8,4,128,24576,64,candidate,
+k10_bm64_bn128_bk32_wm32_wn64_itn1_tm8_tn8_t128,k10,64,128,32,32,64,1,8,8,128,24576,64,candidate,
+k10_bm64_bn128_bk32_wm32_wn64_itn2_tm4_tn4_t128,k10,64,128,32,32,64,2,4,4,128,24576,64,candidate,
+k10_bm64_bn128_bk32_wm32_wn64_itn2_tm4_tn8_t128,k10,64,128,32,32,64,2,4,8,128,24576,64,candidate,
+k10_bm64_bn128_bk32_wm32_wn64_itn2_tm8_tn4_t128,k10,64,128,32,32,64,2,8,4,128,24576,64,candidate,
+k10_bm64_bn128_bk32_wm32_wn64_itn2_tm8_tn8_t128,k10,64,128,32,32,64,2,8,8,128,24576,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm64_bn128_bk32_wm32_wn64_itn4_tm4_tn4_t128,k10,64,128,32,32,64,4,4,4,128,24576,64,candidate,
+k10_bm64_bn128_bk32_wm32_wn64_itn4_tm4_tn8_t128,k10,64,128,32,32,64,4,4,8,128,24576,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm64_bn128_bk32_wm32_wn64_itn4_tm8_tn4_t128,k10,64,128,32,32,64,4,8,4,128,24576,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm64_bn128_bk32_wm32_wn64_itn4_tm8_tn8_t128,k10,64,128,32,32,64,4,8,8,128,24576,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=8192 的倍数
+k10_bm64_bn128_bk32_wm64_wn32_itn1_tm4_tn4_t128,k10,64,128,32,64,32,1,4,4,128,24576,64,candidate,
+k10_bm64_bn128_bk32_wm64_wn32_itn1_tm4_tn8_t128,k10,64,128,32,64,32,1,4,8,128,24576,64,candidate,
+k10_bm64_bn128_bk32_wm64_wn32_itn1_tm8_tn4_t128,k10,64,128,32,64,32,1,8,4,128,24576,64,candidate,
+k10_bm64_bn128_bk32_wm64_wn32_itn1_tm8_tn8_t128,k10,64,128,32,64,32,1,8,8,128,24576,64,candidate,
+k10_bm64_bn128_bk32_wm64_wn32_itn2_tm4_tn4_t128,k10,64,128,32,64,32,2,4,4,128,24576,64,candidate,
+k10_bm64_bn128_bk32_wm64_wn32_itn2_tm4_tn8_t128,k10,64,128,32,64,32,2,4,8,128,24576,64,candidate,
+k10_bm64_bn128_bk32_wm64_wn32_itn2_tm8_tn4_t128,k10,64,128,32,64,32,2,8,4,128,24576,64,candidate,
+k10_bm64_bn128_bk32_wm64_wn32_itn2_tm8_tn8_t128,k10,64,128,32,64,32,2,8,8,128,24576,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm64_bn128_bk32_wm64_wn32_itn4_tm4_tn4_t128,k10,64,128,32,64,32,4,4,4,128,24576,64,candidate,
+k10_bm64_bn128_bk32_wm64_wn32_itn4_tm4_tn8_t128,k10,64,128,32,64,32,4,4,8,128,24576,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm64_bn128_bk32_wm64_wn32_itn4_tm8_tn4_t128,k10,64,128,32,64,32,4,8,4,128,24576,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm64_bn128_bk32_wm64_wn32_itn4_tm8_tn8_t128,k10,64,128,32,64,32,4,8,8,128,24576,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=8192 的倍数
+k10_bm64_bn256_bk16_wm32_wn64_itn1_tm4_tn4_t256,k10,64,256,16,32,64,1,4,4,256,20480,64,candidate,
+k10_bm64_bn256_bk16_wm32_wn64_itn1_tm4_tn8_t256,k10,64,256,16,32,64,1,4,8,256,20480,64,candidate,
+k10_bm64_bn256_bk16_wm32_wn64_itn1_tm8_tn4_t256,k10,64,256,16,32,64,1,8,4,256,20480,64,candidate,
+k10_bm64_bn256_bk16_wm32_wn64_itn1_tm8_tn8_t256,k10,64,256,16,32,64,1,8,8,256,20480,64,candidate,
+k10_bm64_bn256_bk16_wm32_wn64_itn2_tm4_tn4_t256,k10,64,256,16,32,64,2,4,4,256,20480,64,candidate,
+k10_bm64_bn256_bk16_wm32_wn64_itn2_tm4_tn8_t256,k10,64,256,16,32,64,2,4,8,256,20480,64,candidate,
+k10_bm64_bn256_bk16_wm32_wn64_itn2_tm8_tn4_t256,k10,64,256,16,32,64,2,8,4,256,20480,64,candidate,
+k10_bm64_bn256_bk16_wm32_wn64_itn2_tm8_tn8_t256,k10,64,256,16,32,64,2,8,8,256,20480,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm64_bn256_bk16_wm32_wn64_itn4_tm4_tn4_t256,k10,64,256,16,32,64,4,4,4,256,20480,64,candidate,
+k10_bm64_bn256_bk16_wm32_wn64_itn4_tm4_tn8_t256,k10,64,256,16,32,64,4,4,8,256,20480,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm64_bn256_bk16_wm32_wn64_itn4_tm8_tn4_t256,k10,64,256,16,32,64,4,8,4,256,20480,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm64_bn256_bk16_wm32_wn64_itn4_tm8_tn8_t256,k10,64,256,16,32,64,4,8,8,256,20480,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=8192 的倍数
+k10_bm64_bn256_bk16_wm64_wn32_itn1_tm4_tn4_t256,k10,64,256,16,64,32,1,4,4,256,20480,64,candidate,
+k10_bm64_bn256_bk16_wm64_wn32_itn1_tm4_tn8_t256,k10,64,256,16,64,32,1,4,8,256,20480,64,candidate,
+k10_bm64_bn256_bk16_wm64_wn32_itn1_tm8_tn4_t256,k10,64,256,16,64,32,1,8,4,256,20480,64,candidate,
+k10_bm64_bn256_bk16_wm64_wn32_itn1_tm8_tn8_t256,k10,64,256,16,64,32,1,8,8,256,20480,64,candidate,
+k10_bm64_bn256_bk16_wm64_wn32_itn2_tm4_tn4_t256,k10,64,256,16,64,32,2,4,4,256,20480,64,candidate,
+k10_bm64_bn256_bk16_wm64_wn32_itn2_tm4_tn8_t256,k10,64,256,16,64,32,2,4,8,256,20480,64,candidate,
+k10_bm64_bn256_bk16_wm64_wn32_itn2_tm8_tn4_t256,k10,64,256,16,64,32,2,8,4,256,20480,64,candidate,
+k10_bm64_bn256_bk16_wm64_wn32_itn2_tm8_tn8_t256,k10,64,256,16,64,32,2,8,8,256,20480,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm64_bn256_bk16_wm64_wn32_itn4_tm4_tn4_t256,k10,64,256,16,64,32,4,4,4,256,20480,64,candidate,
+k10_bm64_bn256_bk16_wm64_wn32_itn4_tm4_tn8_t256,k10,64,256,16,64,32,4,4,8,256,20480,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm64_bn256_bk16_wm64_wn32_itn4_tm8_tn4_t256,k10,64,256,16,64,32,4,8,4,256,20480,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm64_bn256_bk16_wm64_wn32_itn4_tm8_tn8_t256,k10,64,256,16,64,32,4,8,8,256,20480,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=8192 的倍数
+k10_bm64_bn256_bk16_wm64_wn64_itn1_tm4_tn4_t128,k10,64,256,16,64,64,1,4,4,128,20480,128,candidate,
+k10_bm64_bn256_bk16_wm64_wn64_itn1_tm4_tn8_t128,k10,64,256,16,64,64,1,4,8,128,20480,128,candidate,
+k10_bm64_bn256_bk16_wm64_wn64_itn1_tm8_tn4_t128,k10,64,256,16,64,64,1,8,4,128,20480,128,candidate,
+k10_bm64_bn256_bk16_wm64_wn64_itn1_tm8_tn8_t128,k10,64,256,16,64,64,1,8,8,128,20480,128,candidate,
+k10_bm64_bn256_bk16_wm64_wn64_itn2_tm4_tn4_t128,k10,64,256,16,64,64,2,4,4,128,20480,128,candidate,
+k10_bm64_bn256_bk16_wm64_wn64_itn2_tm4_tn8_t128,k10,64,256,16,64,64,2,4,8,128,20480,128,candidate,
+k10_bm64_bn256_bk16_wm64_wn64_itn2_tm8_tn4_t128,k10,64,256,16,64,64,2,8,4,128,20480,128,candidate,
+k10_bm64_bn256_bk16_wm64_wn64_itn2_tm8_tn8_t128,k10,64,256,16,64,64,2,8,8,128,20480,128,candidate,
+k10_bm64_bn256_bk16_wm64_wn64_itn4_tm4_tn4_t128,k10,64,256,16,64,64,4,4,4,128,20480,128,candidate,
+k10_bm64_bn256_bk16_wm64_wn64_itn4_tm4_tn8_t128,k10,64,256,16,64,64,4,4,8,128,20480,128,candidate,
+k10_bm64_bn256_bk16_wm64_wn64_itn4_tm8_tn4_t128,k10,64,256,16,64,64,4,8,4,128,20480,128,candidate,
+k10_bm64_bn256_bk16_wm64_wn64_itn4_tm8_tn8_t128,k10,64,256,16,64,64,4,8,8,128,20480,128,rejected_static,WM*WN=4096 不是 32*TM*TN*ITN=8192 的倍数
+k10_bm64_bn256_bk32_wm32_wn64_itn1_tm4_tn4_t256,k10,64,256,32,32,64,1,4,4,256,40960,64,candidate,
+k10_bm64_bn256_bk32_wm32_wn64_itn1_tm4_tn8_t256,k10,64,256,32,32,64,1,4,8,256,40960,64,candidate,
+k10_bm64_bn256_bk32_wm32_wn64_itn1_tm8_tn4_t256,k10,64,256,32,32,64,1,8,4,256,40960,64,candidate,
+k10_bm64_bn256_bk32_wm32_wn64_itn1_tm8_tn8_t256,k10,64,256,32,32,64,1,8,8,256,40960,64,candidate,
+k10_bm64_bn256_bk32_wm32_wn64_itn2_tm4_tn4_t256,k10,64,256,32,32,64,2,4,4,256,40960,64,candidate,
+k10_bm64_bn256_bk32_wm32_wn64_itn2_tm4_tn8_t256,k10,64,256,32,32,64,2,4,8,256,40960,64,candidate,
+k10_bm64_bn256_bk32_wm32_wn64_itn2_tm8_tn4_t256,k10,64,256,32,32,64,2,8,4,256,40960,64,candidate,
+k10_bm64_bn256_bk32_wm32_wn64_itn2_tm8_tn8_t256,k10,64,256,32,32,64,2,8,8,256,40960,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm64_bn256_bk32_wm32_wn64_itn4_tm4_tn4_t256,k10,64,256,32,32,64,4,4,4,256,40960,64,candidate,
+k10_bm64_bn256_bk32_wm32_wn64_itn4_tm4_tn8_t256,k10,64,256,32,32,64,4,4,8,256,40960,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm64_bn256_bk32_wm32_wn64_itn4_tm8_tn4_t256,k10,64,256,32,32,64,4,8,4,256,40960,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm64_bn256_bk32_wm32_wn64_itn4_tm8_tn8_t256,k10,64,256,32,32,64,4,8,8,256,40960,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=8192 的倍数
+k10_bm64_bn256_bk32_wm64_wn32_itn1_tm4_tn4_t256,k10,64,256,32,64,32,1,4,4,256,40960,64,candidate,
+k10_bm64_bn256_bk32_wm64_wn32_itn1_tm4_tn8_t256,k10,64,256,32,64,32,1,4,8,256,40960,64,candidate,
+k10_bm64_bn256_bk32_wm64_wn32_itn1_tm8_tn4_t256,k10,64,256,32,64,32,1,8,4,256,40960,64,candidate,
+k10_bm64_bn256_bk32_wm64_wn32_itn1_tm8_tn8_t256,k10,64,256,32,64,32,1,8,8,256,40960,64,candidate,
+k10_bm64_bn256_bk32_wm64_wn32_itn2_tm4_tn4_t256,k10,64,256,32,64,32,2,4,4,256,40960,64,candidate,
+k10_bm64_bn256_bk32_wm64_wn32_itn2_tm4_tn8_t256,k10,64,256,32,64,32,2,4,8,256,40960,64,candidate,
+k10_bm64_bn256_bk32_wm64_wn32_itn2_tm8_tn4_t256,k10,64,256,32,64,32,2,8,4,256,40960,64,candidate,
+k10_bm64_bn256_bk32_wm64_wn32_itn2_tm8_tn8_t256,k10,64,256,32,64,32,2,8,8,256,40960,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm64_bn256_bk32_wm64_wn32_itn4_tm4_tn4_t256,k10,64,256,32,64,32,4,4,4,256,40960,64,candidate,
+k10_bm64_bn256_bk32_wm64_wn32_itn4_tm4_tn8_t256,k10,64,256,32,64,32,4,4,8,256,40960,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm64_bn256_bk32_wm64_wn32_itn4_tm8_tn4_t256,k10,64,256,32,64,32,4,8,4,256,40960,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm64_bn256_bk32_wm64_wn32_itn4_tm8_tn8_t256,k10,64,256,32,64,32,4,8,8,256,40960,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=8192 的倍数
+k10_bm64_bn256_bk32_wm64_wn64_itn1_tm4_tn4_t128,k10,64,256,32,64,64,1,4,4,128,40960,128,candidate,
+k10_bm64_bn256_bk32_wm64_wn64_itn1_tm4_tn8_t128,k10,64,256,32,64,64,1,4,8,128,40960,128,candidate,
+k10_bm64_bn256_bk32_wm64_wn64_itn1_tm8_tn4_t128,k10,64,256,32,64,64,1,8,4,128,40960,128,candidate,
+k10_bm64_bn256_bk32_wm64_wn64_itn1_tm8_tn8_t128,k10,64,256,32,64,64,1,8,8,128,40960,128,candidate,
+k10_bm64_bn256_bk32_wm64_wn64_itn2_tm4_tn4_t128,k10,64,256,32,64,64,2,4,4,128,40960,128,candidate,
+k10_bm64_bn256_bk32_wm64_wn64_itn2_tm4_tn8_t128,k10,64,256,32,64,64,2,4,8,128,40960,128,candidate,
+k10_bm64_bn256_bk32_wm64_wn64_itn2_tm8_tn4_t128,k10,64,256,32,64,64,2,8,4,128,40960,128,candidate,
+k10_bm64_bn256_bk32_wm64_wn64_itn2_tm8_tn8_t128,k10,64,256,32,64,64,2,8,8,128,40960,128,candidate,
+k10_bm64_bn256_bk32_wm64_wn64_itn4_tm4_tn4_t128,k10,64,256,32,64,64,4,4,4,128,40960,128,candidate,
+k10_bm64_bn256_bk32_wm64_wn64_itn4_tm4_tn8_t128,k10,64,256,32,64,64,4,4,8,128,40960,128,candidate,
+k10_bm64_bn256_bk32_wm64_wn64_itn4_tm8_tn4_t128,k10,64,256,32,64,64,4,8,4,128,40960,128,candidate,
+k10_bm64_bn256_bk32_wm64_wn64_itn4_tm8_tn8_t128,k10,64,256,32,64,64,4,8,8,128,40960,128,rejected_static,WM*WN=4096 不是 32*TM*TN*ITN=8192 的倍数
+k10_bm128_bn64_bk16_wm32_wn32_itn1_tm4_tn4_t256,k10,128,64,16,32,32,1,4,4,256,12288,32,candidate,
+k10_bm128_bn64_bk16_wm32_wn32_itn1_tm4_tn8_t256,k10,128,64,16,32,32,1,4,8,256,12288,32,candidate,
+k10_bm128_bn64_bk16_wm32_wn32_itn1_tm8_tn4_t256,k10,128,64,16,32,32,1,8,4,256,12288,32,candidate,
+k10_bm128_bn64_bk16_wm32_wn32_itn1_tm8_tn8_t256,k10,128,64,16,32,32,1,8,8,256,12288,32,rejected_static,WM*WN=1024 不是 32*TM*TN*ITN=2048 的倍数
+k10_bm128_bn64_bk16_wm32_wn32_itn2_tm4_tn4_t256,k10,128,64,16,32,32,2,4,4,256,12288,32,candidate,
+k10_bm128_bn64_bk16_wm32_wn32_itn2_tm4_tn8_t256,k10,128,64,16,32,32,2,4,8,256,12288,32,rejected_static,WM*WN=1024 不是 32*TM*TN*ITN=2048 的倍数
+k10_bm128_bn64_bk16_wm32_wn32_itn2_tm8_tn4_t256,k10,128,64,16,32,32,2,8,4,256,12288,32,rejected_static,WM*WN=1024 不是 32*TM*TN*ITN=2048 的倍数
+k10_bm128_bn64_bk16_wm32_wn32_itn2_tm8_tn8_t256,k10,128,64,16,32,32,2,8,8,256,12288,32,rejected_static,WM*WN=1024 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm128_bn64_bk16_wm32_wn32_itn4_tm4_tn4_t256,k10,128,64,16,32,32,4,4,4,256,12288,32,rejected_static,WM*WN=1024 不是 32*TM*TN*ITN=2048 的倍数
+k10_bm128_bn64_bk16_wm32_wn32_itn4_tm4_tn8_t256,k10,128,64,16,32,32,4,4,8,256,12288,32,rejected_static,WM*WN=1024 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm128_bn64_bk16_wm32_wn32_itn4_tm8_tn4_t256,k10,128,64,16,32,32,4,8,4,256,12288,32,rejected_static,WM*WN=1024 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm128_bn64_bk16_wm32_wn32_itn4_tm8_tn8_t256,k10,128,64,16,32,32,4,8,8,256,12288,32,rejected_static,WM*WN=1024 不是 32*TM*TN*ITN=8192 的倍数
+k10_bm128_bn64_bk16_wm32_wn64_itn1_tm4_tn4_t128,k10,128,64,16,32,64,1,4,4,128,12288,64,candidate,
+k10_bm128_bn64_bk16_wm32_wn64_itn1_tm4_tn8_t128,k10,128,64,16,32,64,1,4,8,128,12288,64,candidate,
+k10_bm128_bn64_bk16_wm32_wn64_itn1_tm8_tn4_t128,k10,128,64,16,32,64,1,8,4,128,12288,64,candidate,
+k10_bm128_bn64_bk16_wm32_wn64_itn1_tm8_tn8_t128,k10,128,64,16,32,64,1,8,8,128,12288,64,candidate,
+k10_bm128_bn64_bk16_wm32_wn64_itn2_tm4_tn4_t128,k10,128,64,16,32,64,2,4,4,128,12288,64,candidate,
+k10_bm128_bn64_bk16_wm32_wn64_itn2_tm4_tn8_t128,k10,128,64,16,32,64,2,4,8,128,12288,64,candidate,
+k10_bm128_bn64_bk16_wm32_wn64_itn2_tm8_tn4_t128,k10,128,64,16,32,64,2,8,4,128,12288,64,candidate,
+k10_bm128_bn64_bk16_wm32_wn64_itn2_tm8_tn8_t128,k10,128,64,16,32,64,2,8,8,128,12288,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm128_bn64_bk16_wm32_wn64_itn4_tm4_tn4_t128,k10,128,64,16,32,64,4,4,4,128,12288,64,candidate,
+k10_bm128_bn64_bk16_wm32_wn64_itn4_tm4_tn8_t128,k10,128,64,16,32,64,4,4,8,128,12288,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm128_bn64_bk16_wm32_wn64_itn4_tm8_tn4_t128,k10,128,64,16,32,64,4,8,4,128,12288,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm128_bn64_bk16_wm32_wn64_itn4_tm8_tn8_t128,k10,128,64,16,32,64,4,8,8,128,12288,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=8192 的倍数
+k10_bm128_bn64_bk16_wm64_wn32_itn1_tm4_tn4_t128,k10,128,64,16,64,32,1,4,4,128,12288,64,candidate,
+k10_bm128_bn64_bk16_wm64_wn32_itn1_tm4_tn8_t128,k10,128,64,16,64,32,1,4,8,128,12288,64,candidate,
+k10_bm128_bn64_bk16_wm64_wn32_itn1_tm8_tn4_t128,k10,128,64,16,64,32,1,8,4,128,12288,64,candidate,
+k10_bm128_bn64_bk16_wm64_wn32_itn1_tm8_tn8_t128,k10,128,64,16,64,32,1,8,8,128,12288,64,candidate,
+k10_bm128_bn64_bk16_wm64_wn32_itn2_tm4_tn4_t128,k10,128,64,16,64,32,2,4,4,128,12288,64,candidate,
+k10_bm128_bn64_bk16_wm64_wn32_itn2_tm4_tn8_t128,k10,128,64,16,64,32,2,4,8,128,12288,64,candidate,
+k10_bm128_bn64_bk16_wm64_wn32_itn2_tm8_tn4_t128,k10,128,64,16,64,32,2,8,4,128,12288,64,candidate,
+k10_bm128_bn64_bk16_wm64_wn32_itn2_tm8_tn8_t128,k10,128,64,16,64,32,2,8,8,128,12288,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm128_bn64_bk16_wm64_wn32_itn4_tm4_tn4_t128,k10,128,64,16,64,32,4,4,4,128,12288,64,candidate,
+k10_bm128_bn64_bk16_wm64_wn32_itn4_tm4_tn8_t128,k10,128,64,16,64,32,4,4,8,128,12288,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm128_bn64_bk16_wm64_wn32_itn4_tm8_tn4_t128,k10,128,64,16,64,32,4,8,4,128,12288,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm128_bn64_bk16_wm64_wn32_itn4_tm8_tn8_t128,k10,128,64,16,64,32,4,8,8,128,12288,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=8192 的倍数
+k10_bm128_bn64_bk32_wm32_wn32_itn1_tm4_tn4_t256,k10,128,64,32,32,32,1,4,4,256,24576,32,candidate,
+k10_bm128_bn64_bk32_wm32_wn32_itn1_tm4_tn8_t256,k10,128,64,32,32,32,1,4,8,256,24576,32,candidate,
+k10_bm128_bn64_bk32_wm32_wn32_itn1_tm8_tn4_t256,k10,128,64,32,32,32,1,8,4,256,24576,32,candidate,
+k10_bm128_bn64_bk32_wm32_wn32_itn1_tm8_tn8_t256,k10,128,64,32,32,32,1,8,8,256,24576,32,rejected_static,WM*WN=1024 不是 32*TM*TN*ITN=2048 的倍数
+k10_bm128_bn64_bk32_wm32_wn32_itn2_tm4_tn4_t256,k10,128,64,32,32,32,2,4,4,256,24576,32,candidate,
+k10_bm128_bn64_bk32_wm32_wn32_itn2_tm4_tn8_t256,k10,128,64,32,32,32,2,4,8,256,24576,32,rejected_static,WM*WN=1024 不是 32*TM*TN*ITN=2048 的倍数
+k10_bm128_bn64_bk32_wm32_wn32_itn2_tm8_tn4_t256,k10,128,64,32,32,32,2,8,4,256,24576,32,rejected_static,WM*WN=1024 不是 32*TM*TN*ITN=2048 的倍数
+k10_bm128_bn64_bk32_wm32_wn32_itn2_tm8_tn8_t256,k10,128,64,32,32,32,2,8,8,256,24576,32,rejected_static,WM*WN=1024 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm128_bn64_bk32_wm32_wn32_itn4_tm4_tn4_t256,k10,128,64,32,32,32,4,4,4,256,24576,32,rejected_static,WM*WN=1024 不是 32*TM*TN*ITN=2048 的倍数
+k10_bm128_bn64_bk32_wm32_wn32_itn4_tm4_tn8_t256,k10,128,64,32,32,32,4,4,8,256,24576,32,rejected_static,WM*WN=1024 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm128_bn64_bk32_wm32_wn32_itn4_tm8_tn4_t256,k10,128,64,32,32,32,4,8,4,256,24576,32,rejected_static,WM*WN=1024 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm128_bn64_bk32_wm32_wn32_itn4_tm8_tn8_t256,k10,128,64,32,32,32,4,8,8,256,24576,32,rejected_static,WM*WN=1024 不是 32*TM*TN*ITN=8192 的倍数
+k10_bm128_bn64_bk32_wm32_wn64_itn1_tm4_tn4_t128,k10,128,64,32,32,64,1,4,4,128,24576,64,candidate,
+k10_bm128_bn64_bk32_wm32_wn64_itn1_tm4_tn8_t128,k10,128,64,32,32,64,1,4,8,128,24576,64,candidate,
+k10_bm128_bn64_bk32_wm32_wn64_itn1_tm8_tn4_t128,k10,128,64,32,32,64,1,8,4,128,24576,64,candidate,
+k10_bm128_bn64_bk32_wm32_wn64_itn1_tm8_tn8_t128,k10,128,64,32,32,64,1,8,8,128,24576,64,candidate,
+k10_bm128_bn64_bk32_wm32_wn64_itn2_tm4_tn4_t128,k10,128,64,32,32,64,2,4,4,128,24576,64,candidate,
+k10_bm128_bn64_bk32_wm32_wn64_itn2_tm4_tn8_t128,k10,128,64,32,32,64,2,4,8,128,24576,64,candidate,
+k10_bm128_bn64_bk32_wm32_wn64_itn2_tm8_tn4_t128,k10,128,64,32,32,64,2,8,4,128,24576,64,candidate,
+k10_bm128_bn64_bk32_wm32_wn64_itn2_tm8_tn8_t128,k10,128,64,32,32,64,2,8,8,128,24576,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm128_bn64_bk32_wm32_wn64_itn4_tm4_tn4_t128,k10,128,64,32,32,64,4,4,4,128,24576,64,candidate,
+k10_bm128_bn64_bk32_wm32_wn64_itn4_tm4_tn8_t128,k10,128,64,32,32,64,4,4,8,128,24576,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm128_bn64_bk32_wm32_wn64_itn4_tm8_tn4_t128,k10,128,64,32,32,64,4,8,4,128,24576,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm128_bn64_bk32_wm32_wn64_itn4_tm8_tn8_t128,k10,128,64,32,32,64,4,8,8,128,24576,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=8192 的倍数
+k10_bm128_bn64_bk32_wm64_wn32_itn1_tm4_tn4_t128,k10,128,64,32,64,32,1,4,4,128,24576,64,candidate,
+k10_bm128_bn64_bk32_wm64_wn32_itn1_tm4_tn8_t128,k10,128,64,32,64,32,1,4,8,128,24576,64,candidate,
+k10_bm128_bn64_bk32_wm64_wn32_itn1_tm8_tn4_t128,k10,128,64,32,64,32,1,8,4,128,24576,64,candidate,
+k10_bm128_bn64_bk32_wm64_wn32_itn1_tm8_tn8_t128,k10,128,64,32,64,32,1,8,8,128,24576,64,candidate,
+k10_bm128_bn64_bk32_wm64_wn32_itn2_tm4_tn4_t128,k10,128,64,32,64,32,2,4,4,128,24576,64,candidate,
+k10_bm128_bn64_bk32_wm64_wn32_itn2_tm4_tn8_t128,k10,128,64,32,64,32,2,4,8,128,24576,64,candidate,
+k10_bm128_bn64_bk32_wm64_wn32_itn2_tm8_tn4_t128,k10,128,64,32,64,32,2,8,4,128,24576,64,candidate,
+k10_bm128_bn64_bk32_wm64_wn32_itn2_tm8_tn8_t128,k10,128,64,32,64,32,2,8,8,128,24576,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm128_bn64_bk32_wm64_wn32_itn4_tm4_tn4_t128,k10,128,64,32,64,32,4,4,4,128,24576,64,candidate,
+k10_bm128_bn64_bk32_wm64_wn32_itn4_tm4_tn8_t128,k10,128,64,32,64,32,4,4,8,128,24576,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm128_bn64_bk32_wm64_wn32_itn4_tm8_tn4_t128,k10,128,64,32,64,32,4,8,4,128,24576,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm128_bn64_bk32_wm64_wn32_itn4_tm8_tn8_t128,k10,128,64,32,64,32,4,8,8,128,24576,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=8192 的倍数
+k10_bm128_bn128_bk16_wm32_wn64_itn1_tm4_tn4_t256,k10,128,128,16,32,64,1,4,4,256,16384,64,candidate,
+k10_bm128_bn128_bk16_wm32_wn64_itn1_tm4_tn8_t256,k10,128,128,16,32,64,1,4,8,256,16384,64,candidate,
+k10_bm128_bn128_bk16_wm32_wn64_itn1_tm8_tn4_t256,k10,128,128,16,32,64,1,8,4,256,16384,64,candidate,
+k10_bm128_bn128_bk16_wm32_wn64_itn1_tm8_tn8_t256,k10,128,128,16,32,64,1,8,8,256,16384,64,candidate,
+k10_bm128_bn128_bk16_wm32_wn64_itn2_tm4_tn4_t256,k10,128,128,16,32,64,2,4,4,256,16384,64,candidate,
+k10_bm128_bn128_bk16_wm32_wn64_itn2_tm4_tn8_t256,k10,128,128,16,32,64,2,4,8,256,16384,64,candidate,
+k10_bm128_bn128_bk16_wm32_wn64_itn2_tm8_tn4_t256,k10,128,128,16,32,64,2,8,4,256,16384,64,candidate,
+k10_bm128_bn128_bk16_wm32_wn64_itn2_tm8_tn8_t256,k10,128,128,16,32,64,2,8,8,256,16384,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm128_bn128_bk16_wm32_wn64_itn4_tm4_tn4_t256,k10,128,128,16,32,64,4,4,4,256,16384,64,candidate,
+k10_bm128_bn128_bk16_wm32_wn64_itn4_tm4_tn8_t256,k10,128,128,16,32,64,4,4,8,256,16384,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm128_bn128_bk16_wm32_wn64_itn4_tm8_tn4_t256,k10,128,128,16,32,64,4,8,4,256,16384,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm128_bn128_bk16_wm32_wn64_itn4_tm8_tn8_t256,k10,128,128,16,32,64,4,8,8,256,16384,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=8192 的倍数
+k10_bm128_bn128_bk16_wm64_wn32_itn1_tm4_tn4_t256,k10,128,128,16,64,32,1,4,4,256,16384,64,candidate,
+k10_bm128_bn128_bk16_wm64_wn32_itn1_tm4_tn8_t256,k10,128,128,16,64,32,1,4,8,256,16384,64,candidate,
+k10_bm128_bn128_bk16_wm64_wn32_itn1_tm8_tn4_t256,k10,128,128,16,64,32,1,8,4,256,16384,64,candidate,
+k10_bm128_bn128_bk16_wm64_wn32_itn1_tm8_tn8_t256,k10,128,128,16,64,32,1,8,8,256,16384,64,candidate,
+k10_bm128_bn128_bk16_wm64_wn32_itn2_tm4_tn4_t256,k10,128,128,16,64,32,2,4,4,256,16384,64,candidate,
+k10_bm128_bn128_bk16_wm64_wn32_itn2_tm4_tn8_t256,k10,128,128,16,64,32,2,4,8,256,16384,64,candidate,
+k10_bm128_bn128_bk16_wm64_wn32_itn2_tm8_tn4_t256,k10,128,128,16,64,32,2,8,4,256,16384,64,candidate,
+k10_bm128_bn128_bk16_wm64_wn32_itn2_tm8_tn8_t256,k10,128,128,16,64,32,2,8,8,256,16384,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm128_bn128_bk16_wm64_wn32_itn4_tm4_tn4_t256,k10,128,128,16,64,32,4,4,4,256,16384,64,candidate,
+k10_bm128_bn128_bk16_wm64_wn32_itn4_tm4_tn8_t256,k10,128,128,16,64,32,4,4,8,256,16384,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm128_bn128_bk16_wm64_wn32_itn4_tm8_tn4_t256,k10,128,128,16,64,32,4,8,4,256,16384,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm128_bn128_bk16_wm64_wn32_itn4_tm8_tn8_t256,k10,128,128,16,64,32,4,8,8,256,16384,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=8192 的倍数
+k10_bm128_bn128_bk16_wm64_wn64_itn1_tm4_tn4_t128,k10,128,128,16,64,64,1,4,4,128,16384,128,candidate,
+k10_bm128_bn128_bk16_wm64_wn64_itn1_tm4_tn8_t128,k10,128,128,16,64,64,1,4,8,128,16384,128,candidate,
+k10_bm128_bn128_bk16_wm64_wn64_itn1_tm8_tn4_t128,k10,128,128,16,64,64,1,8,4,128,16384,128,candidate,
+k10_bm128_bn128_bk16_wm64_wn64_itn1_tm8_tn8_t128,k10,128,128,16,64,64,1,8,8,128,16384,128,candidate,
+k10_bm128_bn128_bk16_wm64_wn64_itn2_tm4_tn4_t128,k10,128,128,16,64,64,2,4,4,128,16384,128,candidate,
+k10_bm128_bn128_bk16_wm64_wn64_itn2_tm4_tn8_t128,k10,128,128,16,64,64,2,4,8,128,16384,128,candidate,
+k10_bm128_bn128_bk16_wm64_wn64_itn2_tm8_tn4_t128,k10,128,128,16,64,64,2,8,4,128,16384,128,candidate,
+k10_bm128_bn128_bk16_wm64_wn64_itn2_tm8_tn8_t128,k10,128,128,16,64,64,2,8,8,128,16384,128,candidate,
+k10_bm128_bn128_bk16_wm64_wn64_itn4_tm4_tn4_t128,k10,128,128,16,64,64,4,4,4,128,16384,128,candidate,
+k10_bm128_bn128_bk16_wm64_wn64_itn4_tm4_tn8_t128,k10,128,128,16,64,64,4,4,8,128,16384,128,candidate,
+k10_bm128_bn128_bk16_wm64_wn64_itn4_tm8_tn4_t128,k10,128,128,16,64,64,4,8,4,128,16384,128,candidate,
+k10_bm128_bn128_bk16_wm64_wn64_itn4_tm8_tn8_t128,k10,128,128,16,64,64,4,8,8,128,16384,128,rejected_static,WM*WN=4096 不是 32*TM*TN*ITN=8192 的倍数
+k10_bm128_bn128_bk32_wm32_wn64_itn1_tm4_tn4_t256,k10,128,128,32,32,64,1,4,4,256,32768,64,candidate,
+k10_bm128_bn128_bk32_wm32_wn64_itn1_tm4_tn8_t256,k10,128,128,32,32,64,1,4,8,256,32768,64,candidate,
+k10_bm128_bn128_bk32_wm32_wn64_itn1_tm8_tn4_t256,k10,128,128,32,32,64,1,8,4,256,32768,64,candidate,
+k10_bm128_bn128_bk32_wm32_wn64_itn1_tm8_tn8_t256,k10,128,128,32,32,64,1,8,8,256,32768,64,candidate,
+k10_bm128_bn128_bk32_wm32_wn64_itn2_tm4_tn4_t256,k10,128,128,32,32,64,2,4,4,256,32768,64,candidate,
+k10_bm128_bn128_bk32_wm32_wn64_itn2_tm4_tn8_t256,k10,128,128,32,32,64,2,4,8,256,32768,64,candidate,
+k10_bm128_bn128_bk32_wm32_wn64_itn2_tm8_tn4_t256,k10,128,128,32,32,64,2,8,4,256,32768,64,candidate,
+k10_bm128_bn128_bk32_wm32_wn64_itn2_tm8_tn8_t256,k10,128,128,32,32,64,2,8,8,256,32768,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm128_bn128_bk32_wm32_wn64_itn4_tm4_tn4_t256,k10,128,128,32,32,64,4,4,4,256,32768,64,candidate,
+k10_bm128_bn128_bk32_wm32_wn64_itn4_tm4_tn8_t256,k10,128,128,32,32,64,4,4,8,256,32768,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm128_bn128_bk32_wm32_wn64_itn4_tm8_tn4_t256,k10,128,128,32,32,64,4,8,4,256,32768,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm128_bn128_bk32_wm32_wn64_itn4_tm8_tn8_t256,k10,128,128,32,32,64,4,8,8,256,32768,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=8192 的倍数
+k10_bm128_bn128_bk32_wm64_wn32_itn1_tm4_tn4_t256,k10,128,128,32,64,32,1,4,4,256,32768,64,candidate,
+k10_bm128_bn128_bk32_wm64_wn32_itn1_tm4_tn8_t256,k10,128,128,32,64,32,1,4,8,256,32768,64,candidate,
+k10_bm128_bn128_bk32_wm64_wn32_itn1_tm8_tn4_t256,k10,128,128,32,64,32,1,8,4,256,32768,64,candidate,
+k10_bm128_bn128_bk32_wm64_wn32_itn1_tm8_tn8_t256,k10,128,128,32,64,32,1,8,8,256,32768,64,candidate,
+k10_bm128_bn128_bk32_wm64_wn32_itn2_tm4_tn4_t256,k10,128,128,32,64,32,2,4,4,256,32768,64,candidate,
+k10_bm128_bn128_bk32_wm64_wn32_itn2_tm4_tn8_t256,k10,128,128,32,64,32,2,4,8,256,32768,64,candidate,
+k10_bm128_bn128_bk32_wm64_wn32_itn2_tm8_tn4_t256,k10,128,128,32,64,32,2,8,4,256,32768,64,candidate,
+k10_bm128_bn128_bk32_wm64_wn32_itn2_tm8_tn8_t256,k10,128,128,32,64,32,2,8,8,256,32768,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm128_bn128_bk32_wm64_wn32_itn4_tm4_tn4_t256,k10,128,128,32,64,32,4,4,4,256,32768,64,candidate,
+k10_bm128_bn128_bk32_wm64_wn32_itn4_tm4_tn8_t256,k10,128,128,32,64,32,4,4,8,256,32768,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm128_bn128_bk32_wm64_wn32_itn4_tm8_tn4_t256,k10,128,128,32,64,32,4,8,4,256,32768,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=4096 的倍数
+k10_bm128_bn128_bk32_wm64_wn32_itn4_tm8_tn8_t256,k10,128,128,32,64,32,4,8,8,256,32768,64,rejected_static,WM*WN=2048 不是 32*TM*TN*ITN=8192 的倍数
+k10_bm128_bn128_bk32_wm64_wn64_itn1_tm4_tn4_t128,k10,128,128,32,64,64,1,4,4,128,32768,128,candidate,
+k10_bm128_bn128_bk32_wm64_wn64_itn1_tm4_tn8_t128,k10,128,128,32,64,64,1,4,8,128,32768,128,candidate,
+k10_bm128_bn128_bk32_wm64_wn64_itn1_tm8_tn4_t128,k10,128,128,32,64,64,1,8,4,128,32768,128,candidate,
+k10_bm128_bn128_bk32_wm64_wn64_itn1_tm8_tn8_t128,k10,128,128,32,64,64,1,8,8,128,32768,128,candidate,
+k10_bm128_bn128_bk32_wm64_wn64_itn2_tm4_tn4_t128,k10,128,128,32,64,64,2,4,4,128,32768,128,candidate,
+k10_bm128_bn128_bk32_wm64_wn64_itn2_tm4_tn8_t128,k10,128,128,32,64,64,2,4,8,128,32768,128,candidate,
+k10_bm128_bn128_bk32_wm64_wn64_itn2_tm8_tn4_t128,k10,128,128,32,64,64,2,8,4,128,32768,128,candidate,
+k10_bm128_bn128_bk32_wm64_wn64_itn2_tm8_tn8_t128,k10,128,128,32,64,64,2,8,8,128,32768,128,candidate,
+k10_bm128_bn128_bk32_wm64_wn64_itn4_tm4_tn4_t128,k10,128,128,32,64,64,4,4,4,128,32768,128,candidate,
+k10_bm128_bn128_bk32_wm64_wn64_itn4_tm4_tn8_t128,k10,128,128,32,64,64,4,4,8,128,32768,128,candidate,
+k10_bm128_bn128_bk32_wm64_wn64_itn4_tm8_tn4_t128,k10,128,128,32,64,64,4,8,4,128,32768,128,candidate,
+k10_bm128_bn128_bk32_wm64_wn64_itn4_tm8_tn8_t128,k10,128,128,32,64,64,4,8,8,128,32768,128,rejected_static,WM*WN=4096 不是 32*TM*TN*ITN=8192 的倍数
+k10_bm128_bn256_bk16_wm64_wn64_itn1_tm4_tn4_t256,k10,128,256,16,64,64,1,4,4,256,24576,128,candidate,
+k10_bm128_bn256_bk16_wm64_wn64_itn1_tm4_tn8_t256,k10,128,256,16,64,64,1,4,8,256,24576,128,candidate,
+k10_bm128_bn256_bk16_wm64_wn64_itn1_tm8_tn4_t256,k10,128,256,16,64,64,1,8,4,256,24576,128,candidate,
+k10_bm128_bn256_bk16_wm64_wn64_itn1_tm8_tn8_t256,k10,128,256,16,64,64,1,8,8,256,24576,128,candidate,
+k10_bm128_bn256_bk16_wm64_wn64_itn2_tm4_tn4_t256,k10,128,256,16,64,64,2,4,4,256,24576,128,candidate,
+k10_bm128_bn256_bk16_wm64_wn64_itn2_tm4_tn8_t256,k10,128,256,16,64,64,2,4,8,256,24576,128,candidate,
+k10_bm128_bn256_bk16_wm64_wn64_itn2_tm8_tn4_t256,k10,128,256,16,64,64,2,8,4,256,24576,128,candidate,
+k10_bm128_bn256_bk16_wm64_wn64_itn2_tm8_tn8_t256,k10,128,256,16,64,64,2,8,8,256,24576,128,candidate,
+k10_bm128_bn256_bk16_wm64_wn64_itn4_tm4_tn4_t256,k10,128,256,16,64,64,4,4,4,256,24576,128,candidate,
+k10_bm128_bn256_bk16_wm64_wn64_itn4_tm4_tn8_t256,k10,128,256,16,64,64,4,4,8,256,24576,128,candidate,
+k10_bm128_bn256_bk16_wm64_wn64_itn4_tm8_tn4_t256,k10,128,256,16,64,64,4,8,4,256,24576,128,candidate,
+k10_bm128_bn256_bk16_wm64_wn64_itn4_tm8_tn8_t256,k10,128,256,16,64,64,4,8,8,256,24576,128,rejected_static,WM*WN=4096 不是 32*TM*TN*ITN=8192 的倍数
+k10_bm128_bn256_bk32_wm64_wn64_itn1_tm4_tn4_t256,k10,128,256,32,64,64,1,4,4,256,49152,128,candidate,
+k10_bm128_bn256_bk32_wm64_wn64_itn1_tm4_tn8_t256,k10,128,256,32,64,64,1,4,8,256,49152,128,candidate,
+k10_bm128_bn256_bk32_wm64_wn64_itn1_tm8_tn4_t256,k10,128,256,32,64,64,1,8,4,256,49152,128,candidate,
+k10_bm128_bn256_bk32_wm64_wn64_itn1_tm8_tn8_t256,k10,128,256,32,64,64,1,8,8,256,49152,128,candidate,
+k10_bm128_bn256_bk32_wm64_wn64_itn2_tm4_tn4_t256,k10,128,256,32,64,64,2,4,4,256,49152,128,candidate,
+k10_bm128_bn256_bk32_wm64_wn64_itn2_tm4_tn8_t256,k10,128,256,32,64,64,2,4,8,256,49152,128,candidate,
+k10_bm128_bn256_bk32_wm64_wn64_itn2_tm8_tn4_t256,k10,128,256,32,64,64,2,8,4,256,49152,128,candidate,
+k10_bm128_bn256_bk32_wm64_wn64_itn2_tm8_tn8_t256,k10,128,256,32,64,64,2,8,8,256,49152,128,candidate,
+k10_bm128_bn256_bk32_wm64_wn64_itn4_tm4_tn4_t256,k10,128,256,32,64,64,4,4,4,256,49152,128,candidate,
+k10_bm128_bn256_bk32_wm64_wn64_itn4_tm4_tn8_t256,k10,128,256,32,64,64,4,4,8,256,49152,128,candidate,
+k10_bm128_bn256_bk32_wm64_wn64_itn4_tm8_tn4_t256,k10,128,256,32,64,64,4,8,4,256,49152,128,candidate,
+k10_bm128_bn256_bk32_wm64_wn64_itn4_tm8_tn8_t256,k10,128,256,32,64,64,4,8,8,256,49152,128,rejected_static,WM*WN=4096 不是 32*TM*TN*ITN=8192 的倍数
