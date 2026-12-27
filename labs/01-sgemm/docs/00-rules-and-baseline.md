@@ -11,14 +11,17 @@ $$ C = AB \iff C^{T} = B^{T}A^{T} $$
 所以只要交换两个输入，并交换 M 和 N，就不需要搬动任何数据：
 
 ```cpp
+cublasSetMathMode(h, CUBLAS_DEFAULT_MATH);
 // 行主序 C(M×N) = alpha*A(M×K)*B(K×N) + beta*C
 cublasGemmEx(h, CUBLAS_OP_N, CUBLAS_OP_N,
              N, M, K, &alpha,
              B, CUDA_R_32F, N,      // 第一个输入是 B，ld = N
              A, CUDA_R_32F, K,      // 第二个输入是 A，ld = K
              &beta, C, CUDA_R_32F, N,
-             CUBLAS_COMPUTE_32F, CUBLAS_GEMM_DEFAULT_TENSOR_OP);
+             CUBLAS_COMPUTE_32F, CUBLAS_GEMM_DEFAULT);
 ```
+
+这与 `src/host/cublas_ref.hpp` 的写法一致。
 
 只用方阵测试发现不了参数写反。M、N、K 必须取三个不同的数。
 
@@ -29,7 +32,7 @@ cuBLAS 可以把 FP32 输入降到 TF32 后交给 Tensor Core 计算，那样会
 1. 计算类型用 `CUBLAS_COMPUTE_32F`，不用带 `FAST` 的类型。
 2. 在进程启动前设置 `NVIDIA_TF32_OVERRIDE=0`。不要在程序中途设置，因为库可能已经读过它。
 
-编译时也不开 fast math，避免编译器改变非规格化数和除法等行为。
+编译时也不开 fast math，避免编译器改变非规格化数和除法等行为。`CMakeLists.txt` 在编译参数里发现 fast math 时会直接报错。
 
 ## 先对，再快
 
@@ -50,11 +53,11 @@ $$ |c - \hat c| \le \gamma \cdot K \cdot \varepsilon_{32} \cdot \left(|\alpha|\,
 
 分块内核按 BM×BN 铺满 C，再按 BK 切 K。只要有一个维度除不尽，不做处理的内核就会越界。正确做法有三种：补零、单独的尾块路径、直接拒绝。任何一种都可以，但是输出里必须写明走了哪条路。否则测到的可能是回退路径，图上却标着优化内核的名字。
 
-本仓库的做法是两条显式路径。`fast` 要求尺寸能被分块整除，否则拒绝并写出原因。`edge` 是同一算法加逐元素边界判断，越界的读取当作 0，越界的写入丢弃。实际走了哪条，写在结果的 `path` 列。K1、K2 天然支持任意尺寸，始终记为 `fast`；K12 没有 `edge`。
+本仓库的做法是两条显式路径。`fast` 要求尺寸能被分块整除，否则拒绝并写出原因。`edge` 是同一算法加逐元素边界判断，越界的读取当作 0，越界的写入丢弃。实际走了哪条，写在结果的 `path` 列，K0 记为 `cublas`。K1、K2 天然支持任意尺寸，只有 `fast`；K12 也没有 `edge`。对没有 `edge` 的内核指定 `--path edge`，会得到 `REJECTED`，不会悄悄改走 `fast`。
 
 ## 怎么计时
 
-同一条 stream 里，在内核前后各记录一个 `cudaEvent_t`，同步后取差值。先预热，再保留每一次样本，报告 p10、中位数和 p90。不要只报最快值，也不要把数据拷贝、调参搜索和 profiler 运行算进来。
+同一条 stream 里，在内核前后各记录一个 `cudaEvent_t`，同步后取差值。先预热，再保留每一次样本，报告 p10、中位数和 p90。`cublasSetStream` 只在计时前调用一次，不放进计时循环。不要只报最快值，也不要把数据拷贝、调参搜索和 profiler 运行算进来。
 
 $$ \text{GFLOP/s} = \frac{2MNK}{t \times 10^{9}},\qquad \text{相对值} = \frac{\text{本内核中位数}}{\text{同尺寸 K0 中位数}} $$
 

@@ -11,9 +11,16 @@
 ```cpp
 const int row = blockIdx.x * blockDim.x + threadIdx.x;
 const int col = blockIdx.y * blockDim.y + threadIdx.y;
+if (row >= M || col >= N) return;          // 边界：最后一块可能超出 C
+
 float acc = 0.0f;
 for (int k = 0; k < K; ++k) acc += A[row * K + k] * B[k * N + col];
+
+float &c = C[row * N + col];               // 写回：beta == 0 时不读旧的 C
+c = beta == 0.0f ? alpha * acc : alpha * acc + beta * c;
 ```
+
+这是完整的函数体。边界判断不能省：M、N 不是 32 的倍数时，网格向上取整，多出来的线程会越界。源文件把写回放在 `common.cuh` 的 `update1` 里，算式相同。
 
 线程不写同一个元素，所以没有竞争，也不需要同步。它是对的。
 
@@ -29,6 +36,8 @@ for (int k = 0; k < K; ++k) acc += A[row * K + k] * B[k * N + col];
 ![K1 与 K2 的访问地址](figures/coalescing.svg)
 
 ## K2：只换编号
+
+下面只列出改动的两行，边界判断、累加和写回与 K1 相同。
 
 ```diff
 -const int row = blockIdx.x * blockDim.x + threadIdx.x;
@@ -68,3 +77,5 @@ for (int k = 0; k < K; ++k) acc += A[row * K + k] * B[k * N + col];
 K2 每算 1 次乘加仍要从全局内存拿 2 个 float，即每字节 0.25 次运算。即使访问完美合并，这个比值也远低于平衡点。下一步要减少的是搬运次数。
 
 练习见 [第 1 组](../exercises/README.md#第-1-组合并访问)。
+
+> 本章片段改写自 [SGEMM_CUDA](https://github.com/siboehm/SGEMM_CUDA/tree/5a7dcc513d951ba764d51bc9d587b3163f3a894d) 的 K1、K2，Copyright (c) 2023 Simon Boehm，MIT 许可，[全文](LICENSE-SGEMM_CUDA.txt)。改动见 [sources.md](sources.md#教材片段的改动)。

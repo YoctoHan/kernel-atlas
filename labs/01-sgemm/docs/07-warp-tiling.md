@@ -42,7 +42,7 @@ const int tc = lane % (SN / TN);
 
 为什么可以用除以 32 得到 warp？【来源】CUDA 文档说明一个线程块按连续递增的线程号划分 warp，第一个 warp 包含 0 号线程（[高级内核编程](https://docs.nvidia.com/cuda//cuda-programming-guide/03-advanced/advanced-kernel-programming.html)）。这里还依赖线程块是一维的。若使用二维线程块，要先算线性编号。
 
-正确性不应只靠这条推理。GPU 测试会直接读取硬件的 `%warpid` 和 `%laneid`，与上面的算法逐个核对。索引本身再用一个覆盖检查：枚举全部线程，C 块内每个元素必须恰好被写 1 次。
+正确性不应只靠这条推理。GPU 测试会直接读取硬件的 `%warpid` 和 `%laneid`，与上面的算法逐个核对。索引本身再用一个覆盖检查：枚举全部线程，写到的**坐标集合**必须等于合法矩形 `[0,BM)×[0,BN)`，并且每个坐标恰好写 1 次。只数元素个数不够：整块平移一行，总数和次数都不变，却已经越界。
 
 ```bash
 cd labs/01-sgemm/exercises/check
@@ -62,6 +62,8 @@ python3 -m unittest test_index_model.py
 第三行是上游为 A100 留的参数。【推导】它的比值反而比 K5 高。若它在计算能力 8.0 上更快，原因就不会是"共享内存读取更少"，而可能是寄存器压力更低、占用率更高。这是很好的提醒：机制要逐个参数验证。
 
 代价同样看得见。第二行要保留 128 个累加值和 24 个输入，每线程至少要 152 个寄存器，接近单线程 255 个的上限。
+
+指令变少也不等于一定变快。若读取指令减少而时间不变，不能反推"共享内存读取原来不是瓶颈"：寄存器、占用率和调度也同时变了，收益可能被抵消，也可能小于测量波动。
 
 ## 与 K9 的区别
 
@@ -84,3 +86,5 @@ A100 起点参数（目前的 `k10`）、A6000 参数（`k10_a6000`）和本机�
 【实测】待回填，见 [09](09-results.md)。
 
 练习见 [第 7 组](../exercises/README.md#第-7-组warp-分块)。
+
+> 本章片段改写自 [SGEMM_CUDA](https://github.com/siboehm/SGEMM_CUDA/tree/5a7dcc513d951ba764d51bc9d587b3163f3a894d) 的 K10，Copyright (c) 2023 Simon Boehm，MIT 许可，[全文](LICENSE-SGEMM_CUDA.txt)。改动见 [sources.md](sources.md#教材片段的改动)。

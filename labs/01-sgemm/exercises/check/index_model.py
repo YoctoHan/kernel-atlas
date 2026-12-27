@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """SGEMM 索引模型：不需要 GPU，用纯 Python 枚举一个 warp 的访问地址。
 
+下标公式依照 siboehm/SGEMM_CUDA（MIT，Copyright (c) 2023 Simon Boehm）的内核重写，
+许可全文见 ../../docs/LICENSE-SGEMM_CUDA.txt。
+
 用途是检查练习答案，以及复算教材里的表格。模型只描述"源码写了哪些地址"，
 不描述编译器会不会合并指令，也不预测耗时。生成了哪些指令，以反汇编为准。
 
@@ -93,11 +96,57 @@ def k10_output_cells(BM, BN, WM, WN, ITN, TM, TN, threads):
     return cells
 
 
+def covers_exactly(cells, BM, BN):
+    """坐标集合等于合法矩形，且每个坐标恰好写一次。只数个数会放过整体偏移。"""
+    legal = {(r, c) for r in range(BM) for c in range(BN)}
+    return set(cells) == legal and all(n == 1 for n in cells.values())
+
+
+def k10_as_staggered(BM, WM, WN, ITN, TM, TN, k=0, i=0):
+    """练习 8.1：后一半行的 lane 错开 TM/2 个读取位置。"""
+    out = []
+    for lane in range(WARP):
+        r, _ = warp_tile_positions(lane, TM, TN, WN, ITN)
+        rows = WARP // ((WN // ITN) // TN)
+        shift = TM // 2 if r >= rows // 2 else 0
+        out.append(k * BM + r * TM + (i + shift) % TM)
+    return out
+
+
 def swizzle_tile(idx, rows, cols, sw):
     """线程块编号到输出块坐标：按 sw 列一条带，先走完一条再走下一条。"""
     strip, in_strip = divmod(idx, rows * sw)
     width = min(cols - strip * sw, sw)
     return in_strip // width, strip * sw + in_strip % width
+
+
+# ---- 搬运循环 ----------------------------------------------------------
+def rows_loaded(form, BM, BK, threads):
+    """三种搬运写法各访问哪些行，返回 {行: 每列被搬的次数}，取第 0 列统计。"""
+    step = threads // BK
+    rows = defaultdict(int)
+    for t in range(0, threads, BK):
+        inner = t // BK
+        if form == "offset < BM":
+            hit = [inner + o for o in range(0, BM, step)]
+        elif form == "offset + step <= BM":
+            hit = [inner + o for o in range(0, BM - step + 1, step)]
+        elif form == "r < BM":
+            hit = list(range(inner, BM, step))
+        else:
+            raise ValueError(form)
+        for r in hit:
+            rows[r] += 1
+    return rows
+
+
+def elements_loaded(size, threads):
+    """练习 3.4 的装载：for (e = tid; e < size; e += threads)。"""
+    count = defaultdict(int)
+    for t in range(threads):
+        for e in range(t, size, threads):
+            count[e] += 1
+    return count
 
 
 # ---- 资源估算 ----------------------------------------------------------
@@ -110,16 +159,24 @@ def intensity(BM, BN):
     return BM * BN / (2 * (BM + BN))
 
 
-def occupancy(threads, smem, regs_per_thread, sm_smem=163 * 1024, sm_regs=65536,
-              sm_warps=64, sm_blocks=32, reg_unit=8):
-    """每个 SM 可同时驻留的 block 数，以及各项限制。默认值按计算能力 8.0。
+# Ampere 调优指南 1.4.2.3：每个 SM 的共享内存、单个线程块的上限，以及每块预留的 1 KB。
+CC80 = dict(sm_smem=164 * 1024, block_smem=163 * 1024, sm_warps=64, sm_blocks=32)
+CC86 = dict(sm_smem=100 * 1024, block_smem=99 * 1024, sm_warps=48, sm_blocks=16)
+SMEM_RESERVED = 1024
+
+
+def occupancy(threads, smem, regs_per_thread, sm_smem, block_smem, sm_warps, sm_blocks,
+              sm_regs=65536, reg_unit=8):
+    """每个 SM 可同时驻留的 block 数，以及各项限制。用 **CC80 或 **CC86 传入硬件参数。
+
+    smem 是内核申请的字节数，不含预留。超过单块上限时一块也放不下，返回 0。
 
     寄存器按每线程 8 个为单位向上取整，这是常见的估算办法，最终以工具报告为准。
     """
     regs = ceil(regs_per_thread / reg_unit) * reg_unit * threads
     limits = {
         "warp": sm_warps // ceil(threads / WARP),
-        "smem": sm_smem // smem if smem else sm_blocks,
+        "smem": sm_smem // (smem + SMEM_RESERVED) if smem <= block_smem else 0,
         "reg": sm_regs // regs,
         "block": sm_blocks,
     }
@@ -170,11 +227,11 @@ def main():
             a = k10_reads(w, **p)
             print(f"  {name} {w} 不同地址 {len(set(a)):2d}  冲突度 {conflict_degree(a)}")
     print("分块与强度")
-    for bm, bn, bk, t in ((32, 32, 32, 1024), (64, 64, 8, 512), (128, 128, 8, 256),
+    for bm, bn, bk, t in ((32, 32, 32, 1024), (256, 64, 16, 256), (64, 64, 8, 512), (128, 128, 8, 256),
                           (128, 128, 16, 256), (128, 128, 16, 128), (64, 128, 16, 128)):
         s = smem_bytes(bm, bn, bk)
         print(f"  {bm}x{bn}x{bk} 线程 {t}: 共享内存 {s} B, 强度 {intensity(bm, bn):.2f}, "
-              f"占用（假设 40 寄存器）{occupancy(t, s, 40)}")
+              f"占用（8.0，假设 40 寄存器）{occupancy(t, s, 40, **CC80)}")
     print("网格里的 block 数（128x128 分块）")
     print(" ", {n: blocks_in_grid(n, n, 128, 128) for n in (128, 256, 512, 1024, 2048, 4096)})
 

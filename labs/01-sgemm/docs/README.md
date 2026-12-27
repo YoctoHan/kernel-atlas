@@ -29,7 +29,7 @@
 - **【推导】** 可以由代码和公开参数算出来，读者能自己复算。
 - **【假设】** 可能的机制，还没有证据。每条都写明用什么测量能推翻它。
 - **【静态】** 编译后读出的指令和寄存器数，附编译器版本。它说明编译器生成了什么，不说明跑得多快。
-- **【实测】** 本仓库在 A800 上得到的结果，附代码 SHA 和原始 CSV。目前全部待回填。
+- **【实测】** 本仓库在 A800 上得到的结果，附代码 SHA 和原始 CSV。目前只有 `b0ce338` 的正确性与 Sanitizer 观察，CSV 待入库；性能全部待回填。
 
 没有标【实测】的性能说法，都不是本仓库的结论。
 
@@ -61,13 +61,14 @@ git archive HEAD labs/01-sgemm | bash env/run.sh 1 \
 |---|---|
 | `build` | 编译，并输出每个内核的寄存器数、线程块上限与静态指令条数 |
 | `test`、`test-full` | 正确性检查，含 warpId 与 laneId 核对 |
-| `sanitize` | memcheck 与 racecheck |
+| `sanitize` | memcheck、racecheck 与 synccheck，默认排除 K12，并在日志里写 `EXCLUDED` |
+| `sanitize-k12` | 单独对 K12 跑同样三种检查 |
 | `tune` | K9、K10 候选的初筛与独立复测 |
 | `bench`、`bench-extra` | 方阵主榜；长方、非对齐、小矩阵与 split-K |
 
 容器断网，结束后自动删除。`git archive` 只包含已提交的文件。
 
-> 教材、代码（[PR #10](https://github.com/YoctoHan/CUDA-Lab/pull/10)）和环境（[PR #8](https://github.com/YoctoHan/CUDA-Lab/pull/8)）目前在三个分支上。合并之前，要把后两者取到同一个工作区，命令才能运行。本页命令按 PR #10 的 `ab5fee1` 核对，尚未在 GPU 上跑过。
+> 教材、代码（[PR #10](https://github.com/YoctoHan/CUDA-Lab/pull/10)）和环境（[PR #8](https://github.com/YoctoHan/CUDA-Lab/pull/8)）目前在三个分支上。合并之前，要把后两者取到同一个工作区，命令才能运行。本页阶段名按 PR #10 的 `bb8123c` 核对。已在 A800 上跑过的阶段见 [09](09-results.md)。
 
 ## 内核与代码的对应
 
@@ -81,9 +82,9 @@ git archive HEAD labs/01-sgemm | bash env/run.sh 1 \
 | K7、K8 | `k07_k08_banks` | `k07`、`k08` |
 | K9 | `k09_tuned` | `k09`、`k09_a6000` |
 | K10 | `k10_warptile` | `k10`、`k10_a6000`、`k10_sw*`、`k10_split*` |
-| K11、K12 | `k11_k12_double_buffer` | `k11`、`k12` |
+| K11、K12 | `k11_k12_double_buffer` | `k11`、`k12`（K12 未通过 synccheck，目前被隔离，见[第 08 章](08-open-questions.md)） |
 
-教材里的代码片段是删去边界处理后的示意，变量名与源码一致，完整写法以源文件为准。
+除第 01 章的 K1 外，教材里的代码片段都是节选，省略了边界和写回，完整写法以源文件为准。片段改写自上游 MIT 代码，许可全文见 [LICENSE-SGEMM_CUDA.txt](LICENSE-SGEMM_CUDA.txt)。
 
 ## 符号
 

@@ -22,7 +22,7 @@ $$ \frac{\text{共享内存读取}}{\text{乘加}} = \frac{TM + TN}{TM \cdot TN}
 
 ## K4：一维
 
-把点积循环放到外层，B 的值读一次、用 TM 次：
+把点积循环放到外层，B 的值读一次、用 TM 次。本章片段都是节选，省略了坐标计算、边界和写回：
 
 ```cpp
 float acc[TM] = {};
@@ -58,7 +58,15 @@ for (int r = loadRowA; r < BM; r += stepA)
     As[r * BK + loadColA] = A[(row0 + r) * K + k0 + loadColA];
 ```
 
-这里默认 kThreads 能被 BK 整除、BM 能被 stepA 整除。除不尽时会漏搬一部分，而且不报错，所以要用 `static_assert` 挡住。
+这里默认 kThreads 能被 BK 整除、BM 能被 stepA 整除。除不尽时会出什么错，取决于循环怎么写。【推导】以 BM=128、BK=8、192 个线程为例，每轮搬 24 行：
+
+| 写法 | 结果 |
+|---|---|
+| `offset < BM`，下标用 `innerRow + offset`（上游 K5） | 最后一轮访问第 120 到 143 行，**A 和 As 都越界** 16 行 |
+| `offset + step <= BM`（上游 K9 到 K12） | 只搬到第 119 行，**漏掉**最后 8 行 |
+| `r = loadRowA; r < BM`（本仓库） | 不漏也不越界，但最后一轮有线程空转 |
+
+漏搬不会报错，只会算错。越界也不一定报错，可能悄悄改坏相邻数据。所以不论用哪种写法，都要用 `static_assert` 挡住。
 
 ## 代价
 
@@ -74,10 +82,12 @@ for (int r = loadRowA; r < BM; r += stepA)
 
 ## 该测什么
 
-- K3、K4、K5 的中位数，以及 K4 只改 TM（1、2、4、8）时的曲线。
+- K3、K4、K5 的中位数，以及[练习 3.4](../exercises/README.md#第-3-组寄存器分块) 在 32×32 块上取 TM=1、2、4、8 的曲线。
 - 编译报告里的寄存器数、local memory 字节数。
 - 反汇编中循环体内的共享内存读取指令数（`cuobjdump -sass`），检验 2、1.125、0.25 是否出现在指令里。编译器若合并了读取，指令数会更低，这正是下一章的主题。
 
 【实测】待回填，见 [09](09-results.md)。
 
 练习见 [第 3 组](../exercises/README.md#第-3-组寄存器分块)。
+
+> 本章片段改写自 [SGEMM_CUDA](https://github.com/siboehm/SGEMM_CUDA/tree/5a7dcc513d951ba764d51bc9d587b3163f3a894d) 的 K4、K5，Copyright (c) 2023 Simon Boehm，MIT 许可，[全文](LICENSE-SGEMM_CUDA.txt)。改动见 [sources.md](sources.md#教材片段的改动)。

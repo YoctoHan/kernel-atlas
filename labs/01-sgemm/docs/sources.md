@@ -14,11 +14,25 @@
 ## 哪些内容来自上游
 
 - K1 到 K12 的编号、优化顺序和分块参数记号沿用上游。
-- 教材中的短代码片段按上游算法改写，用于说明差异，受上游 MIT 许可约束。
+- 教材和练习中的短代码片段按上游算法改写，用于说明差异，受上游 MIT 许可约束。版权声明和许可全文随教材保留在 [LICENSE-SGEMM_CUDA.txt](LICENSE-SGEMM_CUDA.txt)，与上游 `LICENSE` 逐字相同。
 - 标【来源】的 A6000 数字来自上游 README，本仓库没有复现。
 - K11、K12 是文章发表后加入代码仓库的内容，时间依据是提交历史（2023 年 2 月至 3 月）。
 
 讲解文字、推导、图、消融设计、索引模型和练习为本仓库原创。
+
+## 教材片段的改动
+
+| 位置 | 上游文件（`src/kernels/`） | 改动 |
+|---|---|---|
+| 第 01 章 | `1_naive.cuh`、`2_kernel_global_mem_coalesce.cuh` | 重命名变量，补上边界判断，β=0 时不读 C |
+| 第 02 章 | `3_kernel_shared_mem_blocking.cuh` | 重命名变量，省略坐标、边界和写回 |
+| 第 03 章、练习 3.4 | `4_kernel_1D_blocktiling.cuh`、`5_kernel_2D_blocktiling.cuh` | 重命名变量，改写搬运循环，省略边界和写回 |
+| 第 04 章 | `6_kernel_vectorize.cuh` | 只摘下标表达式，拆成可单独开关的消融 |
+| 第 05 章 | `7_kernel_resolve_bank_conflicts.cuh`、`8_kernel_bank_extra_col.cuh` | 只摘下标表达式，常数改用符号推导 |
+| 第 07 章 | `10_kernel_warptiling.cuh` | 重命名变量，合并坐标计算 |
+| `exercises/check/index_model.py` | 上列文件与 `9_kernel_autotuned.cuh` | 用 Python 重写下标公式，不含内核代码 |
+
+第 00 章的 cuBLAS 调用和第 08 章的 swizzle 映射由本项目编写。代码目录的逐项改动见 [PR #10](https://github.com/YoctoHan/CUDA-Lab/pull/10) 的 `THIRD_PARTY_NOTICES.md`。
 
 ## 与上游的主要差别
 
