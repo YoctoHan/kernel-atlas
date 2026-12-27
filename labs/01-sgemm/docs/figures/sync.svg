@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" role="img" font-family="system-ui, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif"><title>共享内存一轮中的两次同步</title><rect width="760" height="290" fill="#ffffff"/>
+<text x="40" y="30" font-size="16" fill="#1f2933" text-anchor="start" font-weight="600">一轮循环，快线程和慢线程</text>
+<text x="40" y="96" font-size="14" fill="#1f2933" text-anchor="start">快线程</text>
+<rect x="110" y="70" width="90" height="40" fill="#d6e6f5" stroke="#2f6fb0" stroke-width="1"/>
+<text x="155.0" y="96" font-size="14" fill="#1f2933" text-anchor="middle">搬入</text>
+<rect x="270" y="70" width="150" height="40" fill="#fbe3d2" stroke="#c8641b" stroke-width="1"/>
+<text x="345.0" y="96" font-size="14" fill="#1f2933" text-anchor="middle">计算</text>
+<rect x="490" y="70" width="100" height="40" fill="#d6e6f5" stroke="#2f6fb0" stroke-width="1"/>
+<text x="540" y="96" font-size="14" fill="#1f2933" text-anchor="middle">搬下一片</text>
+<text x="40" y="166" font-size="14" fill="#1f2933" text-anchor="start">慢线程</text>
+<rect x="110" y="140" width="150" height="40" fill="#d6e6f5" stroke="#2f6fb0" stroke-width="1"/>
+<text x="185.0" y="166" font-size="14" fill="#1f2933" text-anchor="middle">搬入</text>
+<rect x="270" y="140" width="210" height="40" fill="#fbe3d2" stroke="#c8641b" stroke-width="1"/>
+<text x="375.0" y="166" font-size="14" fill="#1f2933" text-anchor="middle">计算</text>
+<rect x="490" y="140" width="100" height="40" fill="#d6e6f5" stroke="#2f6fb0" stroke-width="1"/>
+<text x="540" y="166" font-size="14" fill="#1f2933" text-anchor="middle">搬下一片</text>
+<line x1="265" y1="50" x2="265" y2="200" stroke="#1f2933" stroke-width="3"/>
+<text x="265" y="222" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="600">①</text>
+<line x1="485" y1="50" x2="485" y2="200" stroke="#1f2933" stroke-width="3"/>
+<text x="485" y="222" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="600">②</text>
+<text x="40" y="250" font-size="13" fill="#52606d" text-anchor="start">① 等所有人搬完再读。少了它，会读到还没写入的位置。</text>
+<text x="40" y="272" font-size="13" fill="#52606d" text-anchor="start">② 等所有人算完再写。少了它，快线程会覆盖慢线程还要用的数据。</text>
+</svg>
