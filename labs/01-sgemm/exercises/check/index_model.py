@@ -222,7 +222,8 @@ def main():
         print(f"  {k:9s} 不同地址 {len(set(a)):2d}  冲突度 {conflict_degree(a)}")
     big = dict(BM=128, BN=128, WM=64, WN=64, ITN=4, TM=8, TN=4)
     small = dict(BM=64, BN=128, WM=32, WN=64, ITN=1, TM=4, TN=4)
-    for name, p in (("K10 大块", big), ("K10 小块", small)):
+    chosen = dict(BM=64, BN=64, WM=32, WN=32, ITN=1, TM=4, TN=4)  # src/selected_params.hpp
+    for name, p in (("K10 大块", big), ("K10 小块", small), ("K10 默认", chosen)):
         for w in ("As", "Bs"):
             a = k10_reads(w, **p)
             print(f"  {name} {w} 不同地址 {len(set(a)):2d}  冲突度 {conflict_degree(a)}")

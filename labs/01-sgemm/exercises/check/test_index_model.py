@@ -31,7 +31,8 @@ class IndexModel(unittest.TestCase):
 
     def test_k10_covers_every_cell_once(self):
         for p, t in ((dict(BM=128, BN=128, WM=64, WN=64, ITN=4, TM=8, TN=4), 128),
-                     (dict(BM=64, BN=128, WM=32, WN=64, ITN=1, TM=4, TN=4), 128)):
+                     (dict(BM=64, BN=128, WM=32, WN=64, ITN=1, TM=4, TN=4), 128),
+                     (dict(BM=64, BN=64, WM=32, WN=32, ITN=1, TM=4, TN=4), 128)):
             cells = m.k10_output_cells(threads=t, **p)
             legal = {(r, c) for r in range(p["BM"]) for c in range(p["BN"])}
             self.assertEqual(set(cells), legal)

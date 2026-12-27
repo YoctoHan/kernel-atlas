@@ -68,7 +68,7 @@ git archive HEAD labs/01-sgemm | bash env/run.sh 1 \
 
 容器断网，结束后自动删除。`git archive` 只包含已提交的文件。
 
-> 教材、代码（[PR #10](https://github.com/YoctoHan/CUDA-Lab/pull/10)）和环境（[PR #8](https://github.com/YoctoHan/CUDA-Lab/pull/8)）目前在三个分支上。合并之前，要把后两者取到同一个工作区，命令才能运行。本页阶段名按 PR #10 的 `bb8123c` 核对。已在 A800 上跑过的阶段见 [09](09-results.md)。
+> 教材、代码（[PR #10](https://github.com/YoctoHan/CUDA-Lab/pull/10)）和环境（[PR #8](https://github.com/YoctoHan/CUDA-Lab/pull/8)）目前在三个分支上。合并之前，要把后两者取到同一个工作区，命令才能运行。本页阶段名按 PR #10 的 `2fa8029` 核对。已在 A800 上跑过的阶段见 [09](09-results.md)。
 
 ## 内核与代码的对应
 
