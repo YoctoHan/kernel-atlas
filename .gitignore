@@ -1,0 +1,28 @@
+# 构建产物
+build/
+build-*/
+*.o
+*.ptx
+*.cubin
+*.fatbin
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# 编辑器与系统文件
+.DS_Store
+.idea/
+.vscode/
+
+# 本机私有配置，不得提交
+.env
+.env.*
+*.local
+*.local.*
+private/
+
+# 性能分析器的原始报告可能包含主机信息，脱敏导出后再提交
+*.nsys-rep
+*.ncu-rep
