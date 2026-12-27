@@ -1,0 +1,7 @@
+========= COMPUTE-SANITIZER
+PASS warp_ids threads=128 不符=0/8192
+PASS warp_ids threads=256 不符=0/16384
+完成 128x128x128
+完成 130x100x34
+PASS 通过=292 失败=0 Fast 被显式拒绝=92
+========= ERROR SUMMARY: 0 errors

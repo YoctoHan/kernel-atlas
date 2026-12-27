@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "git_sha": "ec7c6f4a8fee057e8b5be80aafc743c0ff7ecf0c",
+  "git_dirty": "false",
+  "build_type": "Release",
+  "cuda_flags": "-O3 -DNDEBUG -std=c++17 sm_80",
+  "nvcc": "12.9.86",
+  "image": "vllm/vllm-openai@sha256:2c908d5a84ed251b6a17d179f42d06df1aff353007779ac5eecd8a0ea3fe9331",
+  "gpu": "NVIDIA A800 80GB PCIe",
+  "compute_capability": "8.0",
+  "sm_count": 108,
+  "driver_api": 13000,
+  "cuda_runtime": 12090,
+  "cublas": 120901,
+  "tf32_override": "0",
+  "seed": 90210,
+  "rounds": 5,
+  "samples_per_round": 20,
+  "warmup": 5,
+  "min_sample_us": 200,
+  "alpha": 1,
+  "beta": 0
+}
