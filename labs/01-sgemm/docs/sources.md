@@ -34,6 +34,10 @@
 
 第 00 章的 cuBLAS 调用和第 08 章的 swizzle 映射由本项目编写。代码目录的逐项改动见 [PR #10](https://github.com/YoctoHan/CUDA-Lab/pull/10) 的 `THIRD_PARTY_NOTICES.md`。
 
+## 实测数据来自哪里
+
+标【实测】的数字来自代码提交 `2fa8029`、数据提交 [`e6eff64`](https://github.com/YoctoHan/CUDA-Lab/blob/e6eff6446fa486eb0f941ef7109825a61fceb735/labs/01-sgemm/results/a800-20261227/README.md)，由项目所有者一方在 A800 上运行。教材线程没有 GPU，只读取归档并重算表格。标【静态】的指令条数来自同一归档的 `sass_count.csv`；K8 补 8 列的例子是另外用 nvcc 12.9.86 编译得到的，没有运行。
+
 ## 与上游的主要差别
 
 - 上游评测使用 α=0.5、β=3，并在重复计时中不重置 C。本卷主榜用 α=1、β=0，β 另行验证。

@@ -71,6 +71,10 @@ $$ \text{SM 数} \times \text{每 SM 每周期 FMA 数} \times 2 \times \text{�
 
 SM 数和频率请从自己的设备上读。带宽上限同理。两者相除得到"平衡点"：每搬 1 字节至少要做多少次运算，才不会被带宽卡住。后面每一章都会回到这个数。
 
+代入本卷的卡：运行记录里是 108 个 SM。按每个 SM 每周期 64 次 FMA、1410 MHz 算（【来源】[Ampere 架构说明](https://developer.nvidia.com/blog/nvidia-ampere-architecture-in-depth/) 中 A100 的数值），峰值约 19.5 TFLOP/s，单个 SM 约 180 GFLOP/s。带宽借用 [A100 80GB PCIe 的 1935 GB/s](https://www.nvidia.com/en-us/data-center/a100/)，平衡点约 10 FLOP/byte。这两个数来自 A100 的公开规格，不是在 A800 上测的；测试也没有锁频，所以只用来估数量级。
+
+【实测】4096 方阵上 K0 的中位数是 17,803.0 GFLOP/s，约为这个峰值的 91%。后面各章的"相对 K0"，分母就是同尺寸的 K0。
+
 ## 本章要带走的判断
 
 如果一个优化让相对值上升，先问三句：K0 的样本稳定吗？走的是快路径吗？误差检查是同一个二进制做的吗？

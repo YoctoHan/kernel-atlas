@@ -17,9 +17,18 @@
 | [06 调参](06-tuning.md) | 候选、拒绝、独立复测 | K9 |
 | [07 warp 分块](07-warp-tiling.md) | warpId、laneId 与子块 | K10 |
 | [08 还没解决的问题](08-open-questions.md) | swizzle、小矩阵、split-K、双缓冲 | K11、K12 |
-| [09 实测记录](09-results.md) | A800 结果与结论，待回填 | 全部 |
+| [09 实测记录](09-results.md) | A800 结果、统计口径与逐章结论 | 全部 |
 
-练习在 [exercises/](../exercises/README.md)，来源与许可在 [sources.md](sources.md)。
+K0 到 K10 是主线。swizzle、split-K、K11 和 K12 是扩展，数据单独列出，不进主榜。
+
+### 按时间选一条路
+
+- **半小时**：读 [09](09-results.md) 的一句话结论和逐章结论，再读[第 05 章](05-bank-conflicts.md)。那一章的预测错了，看它错在哪里。
+- **一个下午，不需要 GPU**：按顺序读 00 到 05，做标 🖥 的练习，用索引模型核对。每章读到"实测"之前先停下来，写下你的预测。
+- **完整一遍，需要 GPU**：再读 06 到 08，用下面的命令重测，最后做标 ⚡ 的练习。
+- **只想查一个数**：直接看 [09](09-results.md)，每张表都能追到 CSV。
+
+练习在 [exercises/](../exercises/README.md)，来源与许可在 [sources.md](sources.md)，合并或公开之前看[发布前检查](release-checklist.md)。
 
 ## 五种陈述，五个标记
 
@@ -29,7 +38,7 @@
 - **【推导】** 可以由代码和公开参数算出来，读者能自己复算。
 - **【假设】** 可能的机制，还没有证据。每条都写明用什么测量能推翻它。
 - **【静态】** 编译后读出的指令和寄存器数，附编译器版本。它说明编译器生成了什么，不说明跑得多快。
-- **【实测】** 本仓库在 A800 上得到的结果，附代码 SHA 和原始 CSV。目前只有 `b0ce338` 的正确性与 Sanitizer 观察，CSV 待入库；性能全部待回填。
+- **【实测】** 本仓库在 A800 上得到的结果，附代码 SHA 和原始 CSV。除特别注明外，都来自代码 `2fa8029` 和数据 `e6eff64`。
 
 没有标【实测】的性能说法，都不是本仓库的结论。
 
@@ -45,17 +54,58 @@
 
 【实测】只用于第一类，【静态】只用于第二类。关于第三类的解释，不论与时间多么吻合，都仍标【假设】。
 
-## 怎么在测试机上运行
+## 怎么复现
 
-所有命令都从仓库根目录执行，源码经标准输入送进固定镜像。第一个参数是空闲的物理卡号：
+教材、代码、环境和数据分在四个 PR 里：[#9](https://github.com/YoctoHan/CUDA-Lab/pull/9)、[#10](https://github.com/YoctoHan/CUDA-Lab/pull/10)、[#8](https://github.com/YoctoHan/CUDA-Lab/pull/8)、[#11](https://github.com/YoctoHan/CUDA-Lab/pull/11)。下面的命令按提交取文件，合并前后都能用，前提是这些提交没有丢失（见[发布前检查](release-checklist.md)）。都从完整克隆的仓库根目录运行。先取一次：
+
+```bash
+git fetch origin feat/sgemm-kernels env/a800-smoke results/a800-20261227
+```
+
+### 一、只验算教材（不需要 GPU）
+
+```bash
+cd labs/01-sgemm/exercises/check
+python3 index_model.py
+python3 -m unittest test_index_model.py
+```
+
+### 二、只核对数据（不需要 GPU）
+
+取出归档，核对校验和，再从原始样本重算核验表。`diff` 没有输出就是一致。最后一条核对教材里的表。Python 3.8 以上，不需要第三方库。
+
+```bash
+tmp=$(mktemp -d)
+git archive e6eff64 labs/01-sgemm/results | tar -x -C "$tmp"
+res=$tmp/labs/01-sgemm/results/a800-20261227
+(cd "$res" && sha256sum -c SHA256SUMS && python3 verify.py | diff - 核验.md)
+python3 labs/01-sgemm/docs/fill_tables.py "$res" --check
+```
+
+macOS 把 `sha256sum -c` 换成 `shasum -a 256 -c`。
+
+### 三、在 A800 上重做
+
+需要 Linux、Python 3.8 以上、NVIDIA Container Toolkit、固定镜像和一张空闲的卡。`1` 换成物理卡号，输出目录必须还不存在。脚本依次调参、检查、计时和复跑：
+
+```bash
+tmp=$(mktemp -d)
+git archive e6eff64 labs/01-sgemm/results | tar -x -C "$tmp"
+bash "$tmp/labs/01-sgemm/results/a800-20261227/run-all.sh" 1 "$HOME/a800-reproduction"
+```
+
+`run-all.sh` 依赖同目录的 `verify.py` 和首卷数据，不要单独取出它。跑完后，`$HOME/a800-reproduction/核验.md` 会列出你的结果与首卷的差异。
+
+只想跑一个阶段时：
 
 ```bash
 set -o pipefail
-git archive HEAD labs/01-sgemm | bash env/run.sh 1 \
+git show f384e5e:env/run.sh > /tmp/run.sh
+git archive 2fa8029 labs/01-sgemm | bash /tmp/run.sh 1 \
   'bash labs/01-sgemm/scripts/a800.sh test' > out.tar
 ```
 
-把 `test` 换成下面的阶段名即可。日志显示在终端，结果文件打包在 `out.tar` 里：
+日志显示在终端，结果打包在 `out.tar` 里。把 `test` 换成下面的阶段名即可：
 
 | 阶段 | 做什么 |
 |---|---|
@@ -66,9 +116,7 @@ git archive HEAD labs/01-sgemm | bash env/run.sh 1 \
 | `tune` | K9、K10 候选的初筛与独立复测 |
 | `bench`、`bench-extra` | 方阵主榜；长方、非对齐、小矩阵与 split-K |
 
-容器断网，结束后自动删除。`git archive` 只包含已提交的文件。
-
-> 教材、代码（[PR #10](https://github.com/YoctoHan/CUDA-Lab/pull/10)）和环境（[PR #8](https://github.com/YoctoHan/CUDA-Lab/pull/8)）目前在三个分支上。合并之前，要把后两者取到同一个工作区，命令才能运行。本页阶段名按 PR #10 的 `2fa8029` 核对。已在 A800 上跑过的阶段见 [09](09-results.md)。
+容器断网，结束后自动删除。`git archive` 只包含已提交的文件。你的数字不会与本书逐位相同，应当比较的是次序、比例和区间是否重叠。
 
 ## 内核与代码的对应
 
@@ -82,7 +130,7 @@ git archive HEAD labs/01-sgemm | bash env/run.sh 1 \
 | K7、K8 | `k07_k08_banks` | `k07`、`k08` |
 | K9 | `k09_tuned` | `k09`、`k09_a6000` |
 | K10 | `k10_warptile` | `k10`、`k10_a6000`、`k10_sw*`、`k10_split*` |
-| K11、K12 | `k11_k12_double_buffer` | `k11`、`k12`（K12 未通过 synccheck，目前被隔离，见[第 08 章](08-open-questions.md)） |
+| K11、K12 | `k11_k12_double_buffer` | `k11`、`k12`（K12 三项检查已通过，但未计时，仍被隔离，见[第 08 章](08-open-questions.md)） |
 
 除第 01 章的 K1 外，教材里的代码片段都是节选，省略了边界和写回，完整写法以源文件为准。片段改写自上游 MIT 代码，许可全文见 [LICENSE-SGEMM_CUDA.txt](LICENSE-SGEMM_CUDA.txt)。
 
