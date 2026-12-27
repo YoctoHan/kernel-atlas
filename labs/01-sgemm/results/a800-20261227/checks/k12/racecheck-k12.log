@@ -1,0 +1,9 @@
+========= COMPUTE-SANITIZER
+WARNING 显式运行被隔离的 k12：b0ce338 的 K12 在 A800 上被 synccheck 报 Missing wait；同步方式已改写，尚未在 GPU 上复测
+PASS warp_ids threads=128 不符=0/8192
+PASS warp_ids threads=256 不符=0/16384
+完成 128x128x128
+完成 256x128x64
+完成 64x128x16
+PASS 通过=12 失败=0 Fast 被显式拒绝=0 未测试（隔离）=无
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)

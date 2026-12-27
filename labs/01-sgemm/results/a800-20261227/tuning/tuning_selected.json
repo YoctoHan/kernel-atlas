@@ -1,0 +1,28 @@
+{
+  "k09": {
+    "id": "k09_bm64_bn64_bk16_tm4_tn4",
+    "retest_score": 0.7654,
+    "params": {
+      "BM": 64,
+      "BN": 64,
+      "BK": 16,
+      "TM": 4,
+      "TN": 4
+    }
+  },
+  "k10": {
+    "id": "k10_bm64_bn64_bk16_wm32_wn32_itn1_tm4_tn4_t128",
+    "retest_score": 0.7535,
+    "params": {
+      "BM": 64,
+      "BN": 64,
+      "BK": 16,
+      "WM": 32,
+      "WN": 32,
+      "ITN": 1,
+      "TM": 4,
+      "TN": 4,
+      "threads": 128
+    }
+  }
+}

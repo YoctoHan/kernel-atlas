@@ -1,0 +1,3 @@
+memcheck,k12,PASS
+racecheck,k12,PASS
+synccheck,k12,PASS

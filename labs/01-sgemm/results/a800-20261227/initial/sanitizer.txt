@@ -1,0 +1,18 @@
+PASS 通过=292 失败=0 Fast 被显式拒绝=92
+========= ERROR SUMMARY: 0 errors
+PASS 通过=292 失败=0 Fast 被显式拒绝=92
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+阶段 sanitize 返回 0
+========= ERROR SUMMARY: 224 errors
+========= ERROR SUMMARY: 124 errors were not printed. Use --print-limit option to adjust the number of printed errors
+========= Barrier error detected. Missing wait.
+=========     at void k12_double_buffer_async<WarpTile<(int)64, (int)128, (int)16, (int)32, (int)64, (int)1, (int)4, (int)4, (int)128>>(int, int, int, float, const float *, const float *, float, float *)+0xb70
+=========     by thread (0,0,0) in block (0,0,0)
+=========     Barrier is located at shared address 0x0
+========= COMPUTE-SANITIZER
+PASS warp_ids threads=128 不符=0/8192
+PASS warp_ids threads=256 不符=0/16384
+完成 128x128x128
+完成 130x100x34
+PASS 通过=288 失败=0 Fast 被显式拒绝=88
+========= ERROR SUMMARY: 0 errors
