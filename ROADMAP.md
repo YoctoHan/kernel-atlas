@@ -10,8 +10,8 @@
 
 | Issue | 内容 | 路径 | 依赖 | 状态 |
 |---|---|---|---|---|
-| [#1](https://github.com/YoctoHan/CUDA-Lab/issues/1) 翻译授权 | 核查原文与图片授权，完成私有译稿 | 不进仓库 | 无 | 进行中 |
-| [#2](https://github.com/YoctoHan/CUDA-Lab/issues/2) 环境 | 可复用镜像与 A800 自检 | `env/smoke/` | 无 | 镜像自检已跑通，待提交 |
+| [#1](https://github.com/YoctoHan/CUDA-Lab/issues/1) 翻译授权 | 完成私有完整译稿与校订；另行核查公开转载授权 | 不进仓库 | 无 | 进行中 |
+| [#2](https://github.com/YoctoHan/CUDA-Lab/issues/2) 环境 | 可复用镜像与 A800 自检 | `env/smoke/` | 无 | 小例子自检已通过，[PR #8](https://github.com/YoctoHan/CUDA-Lab/pull/8) 待 review；性能计数器权限待验证 |
 | [#3](https://github.com/YoctoHan/CUDA-Lab/issues/3) 代码 | K0 到 K10、测试、评测、调参与出图 | `labs/01-sgemm/` | GPU 验收依赖 #2 | 进行中 |
 | [#4](https://github.com/YoctoHan/CUDA-Lab/issues/4) 实验 | A800 实测与原始数据 | `labs/01-sgemm/` | #2、#3 | 未开始 |
 | [#5](https://github.com/YoctoHan/CUDA-Lab/issues/5) 教学 | 原创教程、图解、练习与答案 | `labs/01-sgemm/docs/`、`labs/01-sgemm/exercises/` | 实测结论依赖 #4 | 进行中 |
@@ -19,14 +19,29 @@
 
 ```mermaid
 flowchart LR
-    I1["#1 翻译授权"] --> I6["#6 冻结"]
+    I1["#1 私有译稿与授权核查"] --> I6["#6 冻结"]
     I2["#2 环境"] --> I4["#4 实验"]
     I3["#3 代码"] --> I4
     I4 --> I5["#5 教学"]
     I5 --> I6
 ```
 
-#1 只需要有明确结论。未取得翻译许可时，译稿继续保持私有，不影响首卷冻结。
+代码、环境和教材各自在独立分支上开 PR，互不等待，也不依赖路线图 PR 先合并。
+
+## 译稿：交付与公开是两件事
+
+- **私有交付，首版必须完成。** 完整中文译稿（含旁注、图注、公式、术语表和逐节校订记录）是首版的学习目标，放在项目私有文件区，由 YoctoHan 审阅。它没有完成，首卷就不冻结。
+- **公开转载，单独决定。** 原文和图片的授权另行核查。授权未核实之前，译稿和原文图片不进入仓库的任何分支。公开范围由 YoctoHan review 后决定，不影响私有交付。
+
+## 环境自检
+
+[PR #8](https://github.com/YoctoHan/CUDA-Lab/pull/8) 提供了固定镜像的自检。在 GPU 主机上切到该分支后，从仓库根目录运行，参数是物理 GPU 序号：
+
+```bash
+bash env/smoke/smoke.sh 1
+```
+
+提交 `43139dd` 的记录来自一张 A800 80GB PCIe：7×5×3（M×N×K）、β=3 的用例 35/35 与 CPU FP64 一致，memcheck 报告 0 个错误。这只说明环境和小例子可用，不包含优化内核、性能数据或 Nsight Compute 性能计数器权限的验证。
 
 ## 推进顺序
 

@@ -53,7 +53,7 @@ cublasGemmEx(OP_N, OP_N, n, m, k, α, B, ld=n, A, ld=k, β, C, ld=n)
 
 ## 运行
 
-编译与测试命令随代码分支提交，合入后补在这里。环境使用仓库的 `env/`。
+编译与测试命令随代码分支提交，合入后补在这里。先用 [PR #8](https://github.com/YoctoHan/CUDA-Lab/pull/8) 的 `bash env/smoke/smoke.sh 1` 确认环境可用，参数是物理 GPU 序号。
 
 ## 参考与归属
 
