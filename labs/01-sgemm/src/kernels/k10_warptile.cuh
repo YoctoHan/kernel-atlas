@@ -43,7 +43,7 @@ __device__ __forceinline__ void load_tile(const float *A, const float *B, int M,
 }
 
 // 线程在 warp 块中的位置。warp 编号取 threadIdx.x/32，lane 取 threadIdx.x%32；
-// 这个对应关系由 GPU 测试 tests/warp_ids 直接读 %warpid、%laneid 核对。
+// 这个对应关系由 sgemm_test 里的 read_warp_ids 直接读 %warpid、%laneid 核对。
 template <class T> struct WarpPos {
   int warpRow, warpCol, tr, tc;
   __device__ __forceinline__ explicit WarpPos(int tid) {

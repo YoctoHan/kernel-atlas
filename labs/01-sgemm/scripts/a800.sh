@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 在 GPU 容器里执行一个阶段。日志走 stderr，结果打成 tar 从 stdout 送回宿主机。
-# 用法: bash labs/01-sgemm/scripts/a800.sh <build|test|test-full|sanitize|bench|bench-extra|tune>
+# 用法: bash labs/01-sgemm/scripts/a800.sh <build|test|test-full|sanitize|tune|bench|bench-extra>
 # 失败时仍会送回已有结果，但返回非零状态。
 set -uo pipefail
 stage=${1:?缺少阶段名}
@@ -19,7 +19,9 @@ run() {
   cmake --build build -j "$jobs"
   gpu_state before
   case $stage in
-    build) ./build/sgemm_bench --kernel-info "$out/kernel_info.csv" ;;
+    build)
+      ./build/sgemm_bench --kernel-info "$out/kernel_info.csv"
+      python3 tools/sass_count.py build/sgemm_bench --out "$out/sass_count.csv" ;;
     test) ./build/sgemm_test --suite quick --csv "$out/correctness_quick.csv" ;;
     test-full) ./build/sgemm_test --suite full --csv "$out/correctness_full.csv" ;;
     sanitize)
@@ -30,7 +32,8 @@ run() {
       done ;;
     bench)
       ./build/sgemm_bench --kernel-info "$out/kernel_info.csv"
-      ./build/sgemm_bench --out "$out/samples.csv" --meta "$out/meta.json" ;;
+      ./build/sgemm_bench --out "$out/samples.csv" --meta "$out/meta.json"
+      python3 tools/summarize.py "$out/samples.csv" --csv "$out/summary.csv" --md "$out/summary.md" ;;
     bench-extra)
       # 长方、非对齐、小矩阵与 split-K：输出小而 K 大时并行度不足。
       ./build/sgemm_bench --out "$out/samples_rect.csv" --meta "$out/meta_rect.json" \
