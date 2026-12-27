@@ -6,7 +6,7 @@ $$C \leftarrow \alpha A B + \beta C$$
 
 并在每一步与 cuBLAS 比较。目标不是超过 cuBLAS，而是能说清楚每次改动影响了哪一项开销，以及用什么数据证明。
 
-> 当前状态：代码和教材已开 PR，A800 全量数值检查已通过，Sanitizer 正在运行，性能尚未实测。进度见 [路线图](../../ROADMAP.md)。
+> 当前状态：代码和教材已开 PR，A800 全量数值检查已通过，但扩展内核 K12 没有通过 synccheck，正在排查。性能尚未实测。进度见 [路线图](../../ROADMAP.md)。
 
 ## 学完之后能做什么
 
@@ -103,7 +103,9 @@ ctest --test-dir build-host -j4
 | CPU 模拟测试（K1 到 K11） | 通过 |
 | nvcc 12.9.86、sm_80 编译 | 通过，包括 K12 |
 | A800 全量数值检查（`test-full`） | 通过：21 种形状、2556 项检查，零失败；快路径显式拒绝 828 次 |
-| A800 Sanitizer | 进行中 |
+| A800 memcheck、racecheck | 通过 |
+| A800 synccheck，K12 | **未通过：`k12_double_buffer_async` 报 `Barrier error detected. Missing wait.`，224 errors，正在排查** |
+| A800 synccheck，K0 到 K11 | 排除 K12 后单独验证，进行中 |
 | A800 上的性能 | **尚未实测** |
 | K9、K10 在 A800 上调参 | 未开始，目前沿用上游注释中的 A100 参数 |
 
