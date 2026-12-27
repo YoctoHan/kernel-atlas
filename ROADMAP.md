@@ -12,8 +12,8 @@
 |---|---|---|---|---|
 | [#1](https://github.com/YoctoHan/CUDA-Lab/issues/1) 翻译授权 | 完成私有完整译稿与校订；另行核查公开转载授权 | 不进仓库 | 无 | 译稿与校订初稿已完成，待 YoctoHan 审阅；文章和图片未找到许可声明，暂不公开 |
 | [#2](https://github.com/YoctoHan/CUDA-Lab/issues/2) 环境 | 可复用镜像、通用启动脚本与 A800 自检 | `env/` | 无 | 自检已通过，[PR #8](https://github.com/YoctoHan/CUDA-Lab/pull/8) 待 review；硬件计数器不可用，列为已知限制 |
-| [#3](https://github.com/YoctoHan/CUDA-Lab/issues/3) 代码 | K0 到 K10、测试、评测、调参与出图 | `labs/01-sgemm/` | GPU 验收依赖 #2 | [PR #10](https://github.com/YoctoHan/CUDA-Lab/pull/10) 已开；`b0ce338` 在 A800 上通过全量数值检查（2556 项，零失败），memcheck、racecheck 通过；**K12 的 synccheck 未通过（224 errors），正在排查**，当前验证范围为 K0 到 K11；性能尚未实测；评审修正、调参与出图待补 |
-| [#4](https://github.com/YoctoHan/CUDA-Lab/issues/4) 实验 | A800 实测与原始数据 | `labs/01-sgemm/` | #2、#3 | 正确性验收进行中，性能尚未实测 |
+| [#3](https://github.com/YoctoHan/CUDA-Lab/issues/3) 代码 | K0 到 K10、测试、评测、调参与出图 | `labs/01-sgemm/` | GPU 验收依赖 #2 | [PR #10](https://github.com/YoctoHan/CUDA-Lab/pull/10) 已开；`b0ce338` 在 A800 上通过全量数值检查（2556 项，零失败），memcheck、racecheck 通过；K0 到 K11 的 synccheck 通过；**K12 在该提交上未通过（224 errors）**；后续提交需重新验证 |
+| [#4](https://github.com/YoctoHan/CUDA-Lab/issues/4) 实验 | A800 实测与原始数据 | `labs/01-sgemm/` | #2、#3 | [PR #11](https://github.com/YoctoHan/CUDA-Lab/pull/11) 已开；预跑、调参与独立复测已完成，正式主榜待运行 |
 | [#5](https://github.com/YoctoHan/CUDA-Lab/issues/5) 教学 | 原创教程、图解、练习与答案 | `labs/01-sgemm/docs/`、`labs/01-sgemm/exercises/` | 实测结论依赖 #4 | [PR #9](https://github.com/YoctoHan/CUDA-Lab/pull/9) 已开，实测结果待回填 |
 | [#6](https://github.com/YoctoHan/CUDA-Lab/issues/6) 冻结 | 干净复现、最终 review 与冻结 | 全仓库 | #1 至 #5 | 未开始 |
 
@@ -59,6 +59,18 @@ git archive HEAD labs/01-sgemm | bash env/run.sh 1 '在容器中执行的命令'
 **自检结果。** 一张 A800 80GB PCIe 上，7×5×3（M×N×K）、β=3 的用例 35/35 与 CPU FP64 一致，memcheck 报告 0 个错误。换用通用脚本后复验再次通过。这不包含优化内核和正式性能数据。
 
 **已知限制：没有硬件计数器。** 默认容器权限下，ncu 返回 `ERR_NVGPUCTRPERM`，采集不到计数器。本项目不为此提高权限，首卷验收也不依赖计数器。CUDA Events 计时不受影响。bank conflict 次数、缓存命中率和实际占用率都没有直接观测，教材只能把它们写成推断。
+
+## 实测阶段
+
+原始记录在 [PR #11](https://github.com/YoctoHan/CUDA-Lab/pull/11)。三个阶段的数据用途不同，不能混用：
+
+| 阶段 | 代码版本 | 状态 | 用途 |
+|---|---|---|---|
+| 预跑 | `b0ce338` | 已完成 | 验证正确性与评测流程。K9、K10 使用 A100 参数，K5 到 K8 的对齐方式后来有改动，计时只作历史对照 |
+| 调参与独立复测 | `ec7c6f4` | 已完成：444 组，静态淘汰 172，实测 272，其中 11 组独立复测 | 选定 K9、K10 参数，不作主榜 |
+| 正式主榜 | #10 应用选定参数后的提交 | **待运行** | 本卷性能结论的唯一来源 |
+
+正式主榜完成并经 YoctoHan 确认后，才把性能数字写进 README 和教程。
 
 ## 推进顺序
 
