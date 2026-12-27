@@ -76,7 +76,7 @@ def register_tiles():
         for c in range(tn):
             s.rect(x0 + 24 + c * 20, 44, 20, 16, "#d6e6f5", BLUE)
         s.text(x0, 250, note, 14)
-    s.text(40, 282, "蓝色：对一个 d 从共享内存读取的 A（左）和 B（上）。橙色：用这些值更新的 C 元素。", 13, MUTED)
+    s.text(40, 282, "蓝色：对一个 k 从共享内存读取的 A（左）和 B（上）。橙色：用这些值更新的 C 元素。", 13, MUTED)
     s.save("register-tiles.svg")
 
 
@@ -84,7 +84,7 @@ def banks():
     s = Svg(760, 330, "K6、K7、K8 读取 Bs 时的 bank 占用")
     s.text(40, 30, "一个 warp 读一次 Bs：每个 bank 上有几个不同地址", 16, bold=True)
     layouts = (("K6", lambda c: c * 8, "冲突度 4"), ("K7", lambda c: c, "冲突度 1"),
-               ("K8，d=1", lambda c: 133 + c * 8, "冲突度 4"))
+               ("K8，k=1", lambda c: 133 + c * 8, "冲突度 4"))
     for k, (name, f, note) in enumerate(layouts):
         base = 120 + k * 75
         count = [0] * 32

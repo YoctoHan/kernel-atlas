@@ -6,7 +6,7 @@
 
 ## 数一数读了多少
 
-一个线程负责 TM×TN 个 C 元素。对固定的 d，它读 TM 个 A 值和 TN 个 B 值，做 TM·TN 次乘加：
+一个线程负责 TM×TN 个 C 元素。对固定的 k，它读 TM 个 A 值和 TN 个 B 值，做 TM·TN 次乘加：
 
 $$ \frac{\text{共享内存读取}}{\text{乘加}} = \frac{TM + TN}{TM \cdot TN} = \frac{1}{TN} + \frac{1}{TM} $$
 
@@ -26,39 +26,39 @@ $$ \frac{\text{共享内存读取}}{\text{乘加}} = \frac{TM + TN}{TM \cdot TN}
 
 ```cpp
 float acc[TM] = {};
-for (int d = 0; d < BK; ++d) {
-    const float b = Bs[d * BN + tc];
+for (int k = 0; k < BK; ++k) {
+    const float b = Bs[k * BN + tc];
     for (int i = 0; i < TM; ++i)
-        acc[i] += As[(tr * TM + i) * BK + d] * b;
+        acc[i] += As[(tr * TM + i) * BK + k] * b;
 }
 ```
 
-循环次序很要紧。如果 i 在外、d 在内，算式一样，但 `b` 要读 TM 遍。编译器也许能帮忙改写，不过源码先写成容易优化的样子更稳妥。
+如果把次序换成 i 在外、k 在内，源码里的 `b` 就要读 TM 遍。这不一定更慢：【来源】原文作者对照汇编，发现编译器展开两个循环后消掉了重复读取，性能没有差别。所以源码里的读取次数只是上界，要看反汇编才知道真正发出了几条。
 
 K4 同时改了分块：64×64 的 C 块、BK=8、512 个线程。于是相对 K3，强度从 8 升到 16，共享内存从 8192 降到 4096 字节，线程数减半。**这是四处变化，不是一处。** 只看 K3 到 K4 的总提升，不能把功劳全归给寄存器分块。
 
 ## K5：二维
 
 ```cpp
-float acc[TM][TN] = {};
-for (int d = 0; d < BK; ++d) {
+float acc[TM * TN] = {};
+for (int k = 0; k < BK; ++k) {
     float a[TM], b[TN];
-    for (int i = 0; i < TM; ++i) a[i] = As[(tr * TM + i) * BK + d];
-    for (int j = 0; j < TN; ++j) b[j] = Bs[d * BN + tc * TN + j];
+    for (int i = 0; i < TM; ++i) a[i] = As[(tr * TM + i) * BK + k];
+    for (int j = 0; j < TN; ++j) b[j] = Bs[k * BN + tc * TN + j];
     for (int i = 0; i < TM; ++i)
-        for (int j = 0; j < TN; ++j) acc[i][j] += a[i] * b[j];
+        for (int j = 0; j < TN; ++j) acc[i * TN + j] += a[i] * b[j];
 }
 ```
 
 128×128 的块用 8×8 的线程子块，只要 256 个线程。但是 As 有 128×8 = 1024 个元素，256 个线程每人搬一个不够，所以搬运也要循环四次：
 
 ```cpp
-constexpr int stepA = T / BK;                 // 每轮搬 32 行
-for (int o = 0; o < BM; o += stepA)
-    As[(ra + o) * BK + ca] = A[(ra + o) * K + ca];
+constexpr int stepA = kThreads / BK;                 // 每轮搬 32 行
+for (int r = loadRowA; r < BM; r += stepA)
+    As[r * BK + loadColA] = A[(row0 + r) * K + k0 + loadColA];
 ```
 
-这里默认 T 能被 BK 整除、BM 能被 stepA 整除。除不尽时会漏搬一部分，而且不报错，所以要用 `static_assert` 挡住。
+这里默认 kThreads 能被 BK 整除、BM 能被 stepA 整除。除不尽时会漏搬一部分，而且不报错，所以要用 `static_assert` 挡住。
 
 ## 代价
 

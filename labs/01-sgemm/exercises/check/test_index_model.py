@@ -14,9 +14,9 @@ class IndexModel(unittest.TestCase):
     def test_bank_conflicts(self):
         want = {"K5 As": 2, "K6 As": 1, "K5/K6 Bs": 4, "K7 Bs": 1, "K8 Bs": 4}
         for kind, degree in want.items():
-            for dot in range(8):
+            for k in range(8):
                 for i in range(8):
-                    self.assertEqual(m.conflict_degree(m.reads(kind, dot=dot, i=i)), degree, kind)
+                    self.assertEqual(m.conflict_degree(m.reads(kind, k=k, i=i)), degree, kind)
 
     def test_k7_layout_is_a_permutation(self):
         """K7 的装载公式与读取公式必须描述同一种布局。"""
@@ -30,11 +30,16 @@ class IndexModel(unittest.TestCase):
                     self.assertEqual(store, load)
 
     def test_k10_covers_every_cell_once(self):
-        for p, t in ((dict(BM=128, BN=128, WM=64, WN=64, WNITER=4, TM=8, TN=4), 128),
-                     (dict(BM=64, BN=128, WM=32, WN=64, WNITER=1, TM=4, TN=4), 128)):
+        for p, t in ((dict(BM=128, BN=128, WM=64, WN=64, ITN=4, TM=8, TN=4), 128),
+                     (dict(BM=64, BN=128, WM=32, WN=64, ITN=1, TM=4, TN=4), 128)):
             cells = m.k10_output_cells(threads=t, **p)
             self.assertEqual(len(cells), p["BM"] * p["BN"])
             self.assertEqual(set(cells.values()), {1})
+
+    def test_swizzle_is_a_bijection(self):
+        for rows, cols, sw in ((3, 5, 2), (32, 32, 4), (7, 9, 8), (4, 3, 8)):
+            got = {m.swizzle_tile(i, rows, cols, sw) for i in range(rows * cols)}
+            self.assertEqual(got, {(r, c) for r in range(rows) for c in range(cols)})
 
     def test_resources(self):
         self.assertEqual(m.smem_bytes(32, 32, 32), 8192)

@@ -224,5 +224,5 @@
 <rect x="664" y="44" width="20" height="16" fill="#d6e6f5" stroke="#2f6fb0" stroke-width="1"/>
 <rect x="684" y="44" width="20" height="16" fill="#d6e6f5" stroke="#2f6fb0" stroke-width="1"/>
 <text x="520" y="250" font-size="14" fill="#1f2933" text-anchor="start">读 16，乘加 64</text>
-<text x="40" y="282" font-size="13" fill="#52606d" text-anchor="start">蓝色：对一个 d 从共享内存读取的 A（左）和 B（上）。橙色：用这些值更新的 C 元素。</text>
+<text x="40" y="282" font-size="13" fill="#52606d" text-anchor="start">蓝色：对一个 k 从共享内存读取的 A（左）和 B（上）。橙色：用这些值更新的 C 元素。</text>
 </svg>

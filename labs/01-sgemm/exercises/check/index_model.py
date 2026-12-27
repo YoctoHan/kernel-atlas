@@ -46,51 +46,58 @@ def tile_coords(BN, TN, warp=0):
     return [((warp * WARP + l) // cols, (warp * WARP + l) % cols) for l in range(WARP)]
 
 
-def reads(kind, BM=128, BN=128, BK=8, TM=8, TN=8, dot=0, i=0, extra=5):
+def reads(kind, BM=128, BN=128, BK=8, TM=8, TN=8, k=0, i=0, extra=5):
     pos = tile_coords(BN, TN)
     return {
-        "K5 As": [(r * TM + i) * BK + dot for r, _ in pos],
-        "K6 As": [dot * BM + r * TM + i for r, _ in pos],
-        "K5/K6 Bs": [dot * BN + c * TN + i for _, c in pos],
-        "K7 Bs": [(dot * TN + i) * (BN // TN) + c for _, c in pos],
-        "K8 Bs": [dot * (BN + extra) + c * TN + i for _, c in pos],
+        "K5 As": [(r * TM + i) * BK + k for r, _ in pos],
+        "K6 As": [k * BM + r * TM + i for r, _ in pos],
+        "K5/K6 Bs": [k * BN + c * TN + i for _, c in pos],
+        "K7 Bs": [(k * TN + i) * (BN // TN) + c for _, c in pos],
+        "K8 Bs": [k * (BN + extra) + c * TN + i for _, c in pos],
     }[kind]
 
 
-def warp_tile_positions(lane, TM, TN, WN, WNITER):
+def warp_tile_positions(lane, TM, TN, WN, ITN):
     """K10：lane 在 warp 子块里的（行，列）。"""
-    cols = (WN // WNITER) // TN
+    cols = (WN // ITN) // TN
     return lane // cols, lane % cols
 
 
-def k10_reads(which, BM, BN, WM, WN, WNITER, TM, TN, dot=0, i=0, sub=0, warp_row=0, warp_col=0):
-    wmiter = (WM * WN) // (WARP * TM * TN * WNITER)
+def k10_reads(which, BM, BN, WM, WN, ITN, TM, TN, k=0, i=0, sub=0, warp_row=0, warp_col=0):
+    itm = (WM * WN) // (WARP * TM * TN * ITN)
     out = []
     for lane in range(WARP):
-        r, c = warp_tile_positions(lane, TM, TN, WN, WNITER)
+        r, c = warp_tile_positions(lane, TM, TN, WN, ITN)
         if which == "As":
-            out.append(dot * BM + warp_row * WM + sub * (WM // wmiter) + r * TM + i)
+            out.append(k * BM + warp_row * WM + sub * (WM // itm) + r * TM + i)
         else:
-            out.append(dot * BN + warp_col * WN + sub * (WN // WNITER) + c * TN + i)
+            out.append(k * BN + warp_col * WN + sub * (WN // ITN) + c * TN + i)
     return out
 
 
-def k10_output_cells(BM, BN, WM, WN, WNITER, TM, TN, threads):
+def k10_output_cells(BM, BN, WM, WN, ITN, TM, TN, threads):
     """枚举 K10 每个线程写哪些 C 元素，返回 {(行, 列): 次数}。"""
-    wmiter = (WM * WN) // (WARP * TM * TN * WNITER)
-    wsubm, wsubn = WM // wmiter, WN // WNITER
+    itm = (WM * WN) // (WARP * TM * TN * ITN)
+    wsubm, wsubn = WM // itm, WN // ITN
     cells = defaultdict(int)
     for t in range(threads):
         warp, lane = divmod(t, WARP)
         wr, wc = divmod(warp, BN // WN)
-        r, c = warp_tile_positions(lane, TM, TN, WN, WNITER)
-        for sr in range(wmiter):
-            for sc in range(WNITER):
+        r, c = warp_tile_positions(lane, TM, TN, WN, ITN)
+        for sr in range(itm):
+            for sc in range(ITN):
                 for m in range(TM):
                     for n in range(TN):
                         cells[(wr * WM + sr * wsubm + r * TM + m,
                                wc * WN + sc * wsubn + c * TN + n)] += 1
     return cells
+
+
+def swizzle_tile(idx, rows, cols, sw):
+    """线程块编号到输出块坐标：按 sw 列一条带，先走完一条再走下一条。"""
+    strip, in_strip = divmod(idx, rows * sw)
+    width = min(cols - strip * sw, sw)
+    return in_strip // width, strip * sw + in_strip % width
 
 
 # ---- 资源估算 ----------------------------------------------------------
@@ -156,8 +163,8 @@ def main():
     for k in ("K5 As", "K6 As", "K5/K6 Bs", "K7 Bs", "K8 Bs"):
         a = reads(k)
         print(f"  {k:9s} 不同地址 {len(set(a)):2d}  冲突度 {conflict_degree(a)}")
-    big = dict(BM=128, BN=128, WM=64, WN=64, WNITER=4, TM=8, TN=4)
-    small = dict(BM=64, BN=128, WM=32, WN=64, WNITER=1, TM=4, TN=4)
+    big = dict(BM=128, BN=128, WM=64, WN=64, ITN=4, TM=8, TN=4)
+    small = dict(BM=64, BN=128, WM=32, WN=64, ITN=1, TM=4, TN=4)
     for name, p in (("K10 大块", big), ("K10 小块", small)):
         for w in ("As", "Bs"):
             a = k10_reads(w, **p)

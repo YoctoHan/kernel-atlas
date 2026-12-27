@@ -9,13 +9,13 @@
 算 C 的一个 32×32 块，每个线程都要用到 A 的一整行和 B 的一整列。同一行的 32 个线程需要相同的 A 元素，同一列的 32 个线程需要相同的 B 元素。K3 把 K 方向切成厚度为 BLOCK 的片，每片只搬一次：
 
 ```cpp
-for (int kk = 0; kk < K; kk += BLOCK) {
-    As[r * BLOCK + c] = A[r * K + c];   // 1024 个线程，每人搬 A、B 各 1 个
-    Bs[r * BLOCK + c] = B[r * N + c];
+for (int k0 = 0; k0 < K; k0 += BLOCK) {
+    // 1024 个线程，每人搬 A、B 各 1 个
+    As[tr * BLOCK + tc] = A[(row0 + tr) * K + k0 + tc];
+    Bs[tr * BLOCK + tc] = B[(k0 + tr) * N + col0 + tc];
     __syncthreads();                    // ①
-    A += BLOCK;  B += BLOCK * N;
-    for (int d = 0; d < BLOCK; ++d)
-        acc += As[r * BLOCK + d] * Bs[d * BLOCK + c];
+    for (int k = 0; k < BLOCK; ++k)
+        acc += As[tr * BLOCK + k] * Bs[k * BLOCK + tc];
     __syncthreads();                    // ②
 }
 ```

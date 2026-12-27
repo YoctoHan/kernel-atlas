@@ -50,10 +50,38 @@
 
 ```bash
 set -o pipefail
-git archive HEAD labs/01-sgemm | bash env/run.sh 1 '在容器中执行的命令'
+git archive HEAD labs/01-sgemm | bash env/run.sh 1 \
+  'bash labs/01-sgemm/scripts/a800.sh test' > out.tar
 ```
 
-容器断网，结束后自动删除，因此编译和运行要写在同一条命令里，结果从标准输出带回。`git archive` 只包含已提交的文件。各内核的具体编译和运行命令以代码目录的说明为准。
+把 `test` 换成下面的阶段名即可。日志显示在终端，结果文件打包在 `out.tar` 里：
+
+| 阶段 | 做什么 |
+|---|---|
+| `build` | 编译，并输出每个内核的寄存器数与线程块上限 |
+| `test`、`test-full` | 正确性检查，含 warpId 与 laneId 核对 |
+| `sanitize` | memcheck 与 racecheck |
+| `bench`、`bench-extra` | 方阵主榜；长方、非对齐、小矩阵与 split-K |
+
+容器断网，结束后自动删除。`git archive` 只包含已提交的文件。
+
+> 教材、代码（[PR #10](https://github.com/YoctoHan/CUDA-Lab/pull/10)）和环境（[PR #8](https://github.com/YoctoHan/CUDA-Lab/pull/8)）目前在三个分支上。合并之前，要把后两者取到同一个工作区，命令才能运行。本页命令按 PR #10 的 `b0ce338` 核对，尚未在 GPU 上跑过。
+
+## 内核与代码的对应
+
+源码在 `src/kernels/`。命令行用变体名选择内核，例如 `--variants k05,k06`。
+
+| 本教材 | 源文件 | 变体名 |
+|---|---|---|
+| K0 | `src/host/cublas_ref.hpp` | `k00` |
+| K1 到 K5 | `k01_naive` 到 `k05_tile2d` | `k01` 到 `k05` |
+| K6 及消融 | `k06_vectorize` | `k06_none`、`k06_t`、`k06_v`、`k06_tv`、`k06` |
+| K7、K8 | `k07_k08_banks` | `k07`、`k08` |
+| K9 | `k09_tuned` | `k09`、`k09_a6000` |
+| K10 | `k10_warptile` | `k10`、`k10_a6000`、`k10_sw*`、`k10_split*` |
+| K11、K12 | `k11_k12_double_buffer` | `k11`、`k12` |
+
+教材里的代码片段是删去边界处理后的示意，变量名与源码一致，完整写法以源文件为准。
 
 ## 符号
 

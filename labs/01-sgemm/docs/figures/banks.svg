@@ -260,7 +260,7 @@
 <rect x="616" y="159" width="16" height="12" fill="#eef2f6" stroke="#9aa5b1" stroke-width="1"/>
 <rect x="616" y="147" width="16" height="12" fill="#eef2f6" stroke="#9aa5b1" stroke-width="1"/>
 <text x="645" y="187" font-size="14" fill="#1f2933" text-anchor="start">冲突度 1</text>
-<text x="40" y="262" font-size="14" fill="#1f2933" text-anchor="start" font-weight="600">K8，d=1</text>
+<text x="40" y="262" font-size="14" fill="#1f2933" text-anchor="start" font-weight="600">K8，k=1</text>
 <rect x="120" y="258" width="16" height="12" fill="#eef2f6" stroke="#9aa5b1" stroke-width="1"/>
 <rect x="120" y="246" width="16" height="12" fill="#eef2f6" stroke="#9aa5b1" stroke-width="1"/>
 <rect x="120" y="234" width="16" height="12" fill="#eef2f6" stroke="#9aa5b1" stroke-width="1"/>
