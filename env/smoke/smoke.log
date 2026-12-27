@@ -1,0 +1,14 @@
+Image ID=sha256:190565f62089a42f23fd76632a0fb4874ec29f3196ddfb726604cad2a6ce2da4
+name, driver_version, memory.total [MiB]
+NVIDIA A800 80GB PCIe, 580.159.04, 81920 MiB
+Cuda compilation tools, release 12.9, V12.9.86
+Build cuda_12.9.r12.9/compiler.36037853_0
+cmake version 4.1.3
+Version 2025.2.1.0 (build 35987062) (public-release)
+Version 2025.2.1.0 (build 35969825) (public-release)
+GPU=NVIDIA A800 80GB PCIe, sm_80, visible=1, CUDA driver API=13000, runtime=12090, cuBLAS=120901
+PASS M=7 N=5 K=3 alpha=0.5 beta=3: FP32 kernel = cuBLAS = CPU FP64 (35/35)
+========= COMPUTE-SANITIZER
+GPU=NVIDIA A800 80GB PCIe, sm_80, visible=1, CUDA driver API=13000, runtime=12090, cuBLAS=120901
+PASS M=7 N=5 K=3 alpha=0.5 beta=3: FP32 kernel = cuBLAS = CPU FP64 (35/35)
+========= ERROR SUMMARY: 0 errors
