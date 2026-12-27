@@ -28,10 +28,16 @@ python3 verify.py | diff - 核验.md
 python3 render.py
 ```
 
-在有 NVIDIA Container Toolkit、空闲 GPU 和对应镜像的 Linux 主机上，从包含下述历史提交的完整 Git 仓库根目录运行。将 1 换成确认空闲的物理卡号，输出目录须尚不存在。脚本按历史提交依次调参、验证、计时和复跑，输出每个阶段的日志和数据包。新搜索的结果不会覆盖固定参数。仅下载源码压缩包无法取出历史提交。
+在有 Python 3.8 或更高版本、NVIDIA Container Toolkit、空闲 GPU 和对应镜像的 Linux 主机上，从包含下述历史提交的完整 Git 仓库根目录运行。将 1 换成确认空闲的物理卡号，输出目录须尚不存在。脚本按历史提交依次调参、验证、计时和复跑，输出每个阶段的日志和数据包。新搜索的结果不会覆盖固定参数。仅下载源码压缩包无法取出历史提交。
 
 ```bash
 bash labs/01-sgemm/results/a800-20261227/run-all.sh 1 "$HOME/a800-reproduction"
+```
+
+最后一步自动生成 `$HOME/a800-reproduction/核验.md`，同时列出新搜索的胜出参数和固定参数，以及相对首卷的吞吐变化。若只想重新核对已完成的输出，可从仓库根目录单独执行下列命令。请保持首卷原始数据完整以供比较。
+
+```bash
+python3 labs/01-sgemm/results/a800-20261227/verify.py "$HOME/a800-reproduction"
 ```
 
 ## 实验沿革

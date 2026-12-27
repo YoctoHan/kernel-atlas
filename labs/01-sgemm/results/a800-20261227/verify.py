@@ -8,7 +8,22 @@ from itertools import product
 from pathlib import Path
 from statistics import geometric_mean, quantiles
 
-root = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent
+book = Path(__file__).resolve().parent
+root = Path(sys.argv[1]) if len(sys.argv) > 1 else book
+rerun = (root / "validated").is_dir()
+
+def source(file):
+    # run-all.sh 保留了阶段原名。已出版的数据按读者的阅读顺序排列。
+    if rerun:
+        for prefix, directory in [
+            ("main/correctness_full.csv", "validated/test-full/correctness_full.csv"),
+            ("main/", "validated/bench/"), ("checks/k12/", "validated/sanitize-k12/"),
+            ("checks/", "validated/sanitize/"), ("extra/", "validated/bench-extra/"),
+        ]:
+            if file.startswith(prefix):
+                return root / (directory + file[len(prefix):])
+    return root / file
+
 sizes = (128, 256, 512, 1024, 2048, 4096)
 core = [f"k{i:02d}" for i in range(11)]
 extra = "k06_none k06_t k06_v k06_tv k09_a6000 k10_a6000 k10_sw1 k10_sw2 k10_sw4 k10_sw8 k10_split2 k10_split4 k10_split8".split()
@@ -18,7 +33,7 @@ def check(ok, detail):
         raise SystemExit(f"核对失败，{detail}")
 
 def rows(file):
-    with (root / file).open(encoding="utf-8", newline="") as f:
+    with source(file).open(encoding="utf-8", newline="") as f:
         yield from csv.DictReader(f)
 
 def measurements(file, dims, rounds, count):
@@ -27,8 +42,10 @@ def measurements(file, dims, rounds, count):
     for line, r in enumerate(rows(file), 2):
         where = f"{file} 第 {line} 行"
         v, n = r["variant"], int(r["n"])
-        key = v, n
-        check(int(r["m"]) == n == int(r["k"]) and n in dims and r["path"] in (("fast", "cublas") if v=="k00" else ("fast", "edge")), where)
+        shape = int(r["m"]), n, int(r["k"])
+        dimension = shape if isinstance(dims[0], tuple) else n
+        key = v, dimension
+        check(dimension in dims and (isinstance(dimension, tuple) or shape == (n,n,n)) and r["path"] in (("fast", "cublas") if v=="k00" else ("fast", "edge")), where)
         if r["status"] == "VERIFIED":
             check(key not in values and 0 <= float(r["max_err_ratio"]) <= 128, where)
             paths[key], values[key] = r["path"], {}
@@ -39,7 +56,7 @@ def measurements(file, dims, rounds, count):
         ms, g = float(r["ms_per_launch"]), float(r["gflops"])
         check(0 < ms < math.inf and 0 < g < math.inf, where)
         # 时间保留六位、吞吐三位。按两者最后一位的半单位核对 2MNK。
-        check(abs(ms * g - 2 * n**3 / 1e6) <= 5e-7 * g + 5e-4 * ms + 3e-10, where)
+        check(abs(ms * g - 2 * math.prod(shape) / 1e6) <= 5e-7 * g + 5e-4 * ms + 3e-10, where)
         values[key][idx] = g
     variants = {v for v, _ in values}
     check("k00" in variants and set(values) == set(product(variants, dims)), file + " 缺少尺寸或基线")
@@ -49,10 +66,11 @@ def measurements(file, dims, rounds, count):
     ratios = {(v, n): q[4] / stats["k00", n][4] for (v, n), q in stats.items()}
     return variants, stats, ratios, paths
 
-meta = json.loads((root / "main/meta.json").read_text())
+meta = json.loads(source("main/meta.json").read_text())
 check((meta["alpha"], meta["beta"], str(meta["tf32_override"]), meta["rounds"], meta["samples_per_round"]) == (1, 0, "0", 3, 20), "主榜设置")
 variants, stats, ratios, paths = measurements("main/samples.csv", sizes, 3, 20)
-check(set(core + extra) <= variants, "缺少主榜变体")
+check(set(core + extra + ["k11"]) == variants, "主榜变体不符")
+check(meta["git_sha"] == "2fa80297152faceda453bb72edb4e829d3183da3" and meta["git_dirty"] == "false", "代码版本")
 tested, rejected = set(), set()
 shapes = {(n, n, n) for n in sizes} | {(1, 1, 1), (256, 128, 64), (128, 256, 192), (33, 65, 17),
     (129, 127, 131), (100, 200, 300), (130, 126, 250), (5, 300, 7), (384, 128, 512), (255, 257, 259),
@@ -89,7 +107,9 @@ for v in variants | {k[0] for k in tested | rejected}:
 
 chosen = json.loads((root / "tuning/tuning_selected.json").read_text())
 actual = {r["variant"]: r for r in rows("main/kernel_info.csv") if r["path"]=="fast"}
-for family, selection in chosen.items():
+pinned = json.loads((book / "tuning/tuning_selected.json").read_text()) if rerun else chosen
+check(set(chosen) == set(pinned) == {"k09","k10"}, "调参结果不全")
+for family, selection in pinned.items():
     params = dict(p.split("=", 1) for p in actual[family]["params"].split())
     check(all(int(params.get(k,-1)) == v for k,v in selection["params"].items()), family + " 计时参数与调参记录不一致")
 scores = []
@@ -110,6 +130,9 @@ for family, total in [("k09", 54), ("k10", 218)]:
     check(winner in ranked and retest[winner] == max(retest[v] for v in ranked if v in retest), winner)
     check(round(retest[winner], 4) == chosen[family]["retest_score"], winner + " 得分")
     selection.append(f"- `{winner}` 的复测得分为 {retest[winner]:.2%}。")
+    if rerun:
+        agreement = "一致" if winner == pinned[family]["id"] else "不同"
+        selection.append(f"  本次优胜参数与首卷{agreement}。主榜仍使用首卷参数 `{pinned[family]['id']}`。")
 
 print(f"# A800 首卷数据核对\n\n{meta['gpu']}，代码 `{meta['git_sha']}`。FP32，α=1，β=0，关闭 TF32。")
 print(f"\n正确性通过 {len(tested)} 项，快速路径显式拒绝 {len(rejected)} 项，失败 0 项。主榜共 {len(variants)} 个变体，每个尺寸各 60 个样本。")
@@ -123,7 +146,7 @@ for n in sizes:
 print(f"\n初筛 {len(screen)} 个候选，独立复测 {len(retest)} 个。按 1024、2048、4096 三档相对吞吐的几何平均值，各组最高分如下。\n")
 print(*selection, sep="\n")
 
-check((root/"main/correctness_full.csv").read_bytes() == (root/"replay/correctness_full.csv").read_bytes(), "复跑正确性明细不同")
+check(source("main/correctness_full.csv").read_bytes() == (root/"replay/correctness_full.csv").read_bytes(), "复跑正确性明细不同")
 check(json.loads((root/"replay/meta.json").read_text()) == meta, "复跑配置不同")
 variants2, stats2, ratios2, paths2 = measurements("replay/samples.csv", sizes, 3, 20)
 check(variants2 == variants and paths2 == paths, "复跑路由不同")
@@ -148,7 +171,7 @@ for r in rows("replay/correctness_k12.csv"):
         check(r["status"] == "REJECTED" and r["note"], r)
 check(len(isolated) == 84 and list(isolated.values()).count("PASS") == 48, "K12 覆盖")
 for directory, group in [("checks", "all"), ("checks/k12", "k12")]:
-    check((root/directory/"sanitizer.csv").read_text().splitlines() == [f"{tool},{group},PASS" for tool in ("memcheck","racecheck","synccheck")], group)
+    check(source(directory+"/sanitizer.csv").read_text().splitlines() == [f"{tool},{group},PASS" for tool in ("memcheck","racecheck","synccheck")], group)
 print("\n## 新容器复跑\n\n编译配置和全量正确性明细一致。两次主榜各 9,000 个样本，均已从原始记录重算并核对汇总。下表只取 4096 方阵，吞吐单位为 GFLOP/s。\n")
 print("| 变体 | 首次中位数 | 复跑中位数 | 吞吐变化 | 首次相对 K0 | 复跑相对 K0 |\n|---|---:|---:|---:|---:|---:|")
 for v in ("k00", "k06", "k09", "k10", "k10_a6000", "k11"):
@@ -156,3 +179,19 @@ for v in ("k00", "k06", "k09", "k10", "k10_a6000", "k11"):
     a, b = stats[key][4], stats2[key][4]
     print(f"| {v} | {a:.1f} | {b:.1f} | {b/a-1:+.2%} | {ratios[key]:.2%} | {ratios2[key]:.2%} |")
 print("\nK12 单独测试通过 48 项，显式拒绝 36 项。常规组与 K12 独立组的 memcheck、racecheck、synccheck 均报告通过。K12 未计时。")
+
+rect = ((256,2048,1024), (2048,256,1024), (1023,1025,1021), (2047,2049,2045))
+small = ((64,128,64), (64,128,1024), (64,128,4096), (128,128,1024), (128,128,8192), (256,256,4096), (512,512,4096))
+for group,dims,expected in [("rect", rect, variants), ("small", small, {"k00","k05","k09","k10","k10_split2","k10_split4","k10_split8"})]:
+    check(json.loads(source(f"extra/meta_{group}.json").read_text()) == meta, group+" 配置")
+    ids, _, _, _ = measurements(f"extra/samples_{group}.csv", dims, 3, 20)
+    check(ids == expected, group+" 变体")
+print("\n补充实验已核对 4 种长方形与尾块的 6,000 个样本，以及 7 种小矩阵的 2,940 个样本。")
+if rerun:
+    with (book/"main/summary.csv").open(encoding="utf-8", newline="") as f:
+        original = {(r["variant"],int(r["n"])):float(r["median_gflops"]) for r in csv.DictReader(f)}
+    print("\n## 与首卷首次实测的差异\n\n比较本次主榜和首卷主榜，正值表示本次吞吐更高。\n")
+    print("| 边长 | cuBLAS | K9 | K10 |\n|---:|---:|---:|---:|")
+    for n in sizes:
+        delta = [round(stats[v,n][4], 4)/original[v,n]-1 for v in ("k00","k09","k10")]
+        print(f"| {n} | {delta[0]:+.2%} | {delta[1]:+.2%} | {delta[2]:+.2%} |")

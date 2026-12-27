@@ -3,6 +3,7 @@
 set -euo pipefail
 gpu=${1:?请指定已确认空闲的物理 GPU 序号}
 dest=${2:?请指定尚不存在的结果目录}
+here=$(cd "$(dirname "$0")" && pwd)
 mkdir "$dest"
 env_sha=f384e5e66a2d29f8a69b8b32534ad574182b19ba
 tune_sha=ec7c6f4a8fee057e8b5be80aafc743c0ff7ecf0c
@@ -40,3 +41,7 @@ python3 tools/summarize.py replay/samples.csv --csv replay/summary.csv --md repl
 tar -cf - -C replay .
 CMD
 )" replay
+# 核对各阶段的原始结果，保留本次排名与首卷的差异。
+python3 "$here/verify.py" "$dest" > "$dest/核验.md.tmp"
+mv "$dest/核验.md.tmp" "$dest/核验.md"
+echo "核验通过，报告位于 $dest/核验.md"
