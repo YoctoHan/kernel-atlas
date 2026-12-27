@@ -12,8 +12,8 @@
 |---|---|---|---|---|
 | [#1](https://github.com/YoctoHan/CUDA-Lab/issues/1) 翻译授权 | 完成私有完整译稿与校订；另行核查公开转载授权 | 不进仓库 | 无 | 译稿进行中；初步核查未找到文章和图片的许可声明，暂不公开 |
 | [#2](https://github.com/YoctoHan/CUDA-Lab/issues/2) 环境 | 可复用镜像、通用启动脚本与 A800 自检 | `env/` | 无 | 自检已通过，[PR #8](https://github.com/YoctoHan/CUDA-Lab/pull/8) 待 review；硬件计数器不可用，列为已知限制 |
-| [#3](https://github.com/YoctoHan/CUDA-Lab/issues/3) 代码 | K0 到 K10、测试、评测、调参与出图 | `labs/01-sgemm/` | GPU 验收依赖 #2 | 进行中 |
-| [#4](https://github.com/YoctoHan/CUDA-Lab/issues/4) 实验 | A800 实测与原始数据 | `labs/01-sgemm/` | #2、#3 | 未开始 |
+| [#3](https://github.com/YoctoHan/CUDA-Lab/issues/3) 代码 | K0 到 K10、测试、评测、调参与出图 | `labs/01-sgemm/` | GPU 验收依赖 #2 | [PR #10](https://github.com/YoctoHan/CUDA-Lab/pull/10) 已开；CPU 模拟和 sm_80 编译通过，GPU 正确性和性能尚未验证；调参与出图待补 |
+| [#4](https://github.com/YoctoHan/CUDA-Lab/issues/4) 实验 | A800 实测与原始数据 | `labs/01-sgemm/` | #2、#3 | 等 Codex 用 PR #10 实测 |
 | [#5](https://github.com/YoctoHan/CUDA-Lab/issues/5) 教学 | 原创教程、图解、练习与答案 | `labs/01-sgemm/docs/`、`labs/01-sgemm/exercises/` | 实测结论依赖 #4 | [PR #9](https://github.com/YoctoHan/CUDA-Lab/pull/9) 已开，实测结果待回填 |
 | [#6](https://github.com/YoctoHan/CUDA-Lab/issues/6) 冻结 | 干净复现、最终 review 与冻结 | 全仓库 | #1 至 #5 | 未开始 |
 
@@ -43,7 +43,7 @@ flowchart LR
 bash env/smoke/smoke.sh 1
 ```
 
-再运行首卷代码：
+再运行首卷代码，各阶段命令见[首卷 README](labs/01-sgemm/README.md#运行)：
 
 ```bash
 set -o pipefail

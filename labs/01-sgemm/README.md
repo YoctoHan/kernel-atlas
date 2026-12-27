@@ -6,7 +6,7 @@ $$C \leftarrow \alpha A B + \beta C$$
 
 并在每一步与 cuBLAS 比较。目标不是超过 cuBLAS，而是能说清楚每次改动影响了哪一项开销，以及用什么数据证明。
 
-> 当前状态：开发中，本卷还没有实测数据。进度见 [路线图](../../ROADMAP.md)。
+> 当前状态：代码和教材已开 PR，GPU 上的正确性和性能尚未验证，本卷还没有实测数据。进度见 [路线图](../../ROADMAP.md)。
 
 ## 学完之后能做什么
 
@@ -53,14 +53,58 @@ cublasGemmEx(OP_N, OP_N, n, m, k, α, B, ld=n, A, ld=k, β, C, ld=n)
 
 ## 运行
 
-环境脚本来自 [PR #8](https://github.com/YoctoHan/CUDA-Lab/pull/8)。先用 `bash env/smoke/smoke.sh 1` 确认环境可用，再从仓库根目录运行本卷代码，`1` 是物理 GPU 序号：
+代码在 [PR #10](https://github.com/YoctoHan/CUDA-Lab/pull/10)，环境脚本在 [PR #8](https://github.com/YoctoHan/CUDA-Lab/pull/8)。两者都还没有合入 `main`，所以先切到代码分支，再单独取出启动脚本：
+
+```bash
+git fetch origin
+git switch feat/sgemm-kernels
+git show origin/env/a800-smoke:env/run.sh > /tmp/run.sh
+```
+
+### 在 A800 上
+
+在 GPU 主机的仓库根目录运行，`1` 是物理 GPU 序号。首次使用请先按 PR #8 的说明确认镜像可用。
 
 ```bash
 set -o pipefail
-git archive HEAD labs/01-sgemm | bash env/run.sh 1 '在容器中执行的命令'
+git archive HEAD labs/01-sgemm | bash /tmp/run.sh 1 'bash labs/01-sgemm/scripts/a800.sh test' > test.tar
 ```
 
-具体的编译与测试命令随代码分支提交，确定后补在这里。对命令的要求见[路线图](../../ROADMAP.md#环境与运行方式)。
+把 `test` 换成下面的阶段名，并相应改掉输出文件名：
+
+| 阶段 | 作用 |
+|---|---|
+| `build` | 编译，并导出各内核的编译信息 |
+| `test` | 编译并运行快速正确性测试 |
+| `test-full` | 到 4096 的六档方阵、长方矩阵和非对齐尾块 |
+| `sanitize` | memcheck 与 racecheck |
+| `bench` | 主榜计时 |
+| `bench-extra` | 长方、小矩阵与 split-K 计时 |
+
+先让 `test`、`test-full` 和 `sanitize` 全部通过，再运行后两个计时阶段。日志写到标准错误，CSV 在输出的 tar 里。任一阶段失败都返回非零状态，已有结果仍会送回。
+
+### 没有 GPU 时
+
+在 CPU 上模拟线程执行，检查 K1 到 K11 的索引、边界和同步。需要 CMake 和 C++ 编译器，不需要 CUDA：
+
+```bash
+cd labs/01-sgemm
+cmake -S . -B build-host -DSGEMM_HOST_ONLY=ON
+cmake --build build-host -j
+ctest --test-dir build-host -j4
+```
+
+### 验证状态
+
+截至 PR #10 的提交 `b0ce338`：
+
+| 检查 | 状态 |
+|---|---|
+| CPU 模拟测试（K1 到 K11） | 通过 |
+| nvcc 12.9.86、sm_80 编译 | 通过，包括 K12 |
+| A800 上的正确性与 Sanitizer | **尚未验证，等 Codex 实测** |
+| A800 上的性能 | **尚未验证，等 Codex 实测** |
+| K9、K10 在 A800 上调参 | 未开始，目前沿用上游注释中的 A100 参数 |
 
 ## 哪些是观察，哪些是推断
 
