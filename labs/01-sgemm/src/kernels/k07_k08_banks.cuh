@@ -32,7 +32,7 @@ __global__ void __launch_bounds__(BM *BN / (TM * TN))
   constexpr int stepB = kThreads * 4 / BN;
   static_assert(BM % stepA == 0 && BK % stepB == 0, "搬运轮数必须是整数");
   __shared__ float As[BM * BK];
-  __shared__ float Bs[Layout::template size<BN, BK, TN>];
+  __shared__ __align__(16) float Bs[Layout::template size<BN, BK, TN>];
 
   const int row0 = blockIdx.y * BM;
   const int col0 = blockIdx.x * BN;

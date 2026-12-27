@@ -11,7 +11,7 @@ __global__ void __launch_bounds__(BM *BN / (TM * TN))
   static_assert(kThreads % BK == 0 && kThreads % BN == 0, "每轮搬运必须是整行");
   static_assert(BM % (kThreads / BK) == 0 && BK % (kThreads / BN) == 0, "搬运轮数必须是整数");
   __shared__ float As[BM * BK];
-  __shared__ float Bs[BK * BN];
+  __shared__ __align__(16) float Bs[BK * BN];
 
   const int row0 = blockIdx.y * BM;
   const int col0 = blockIdx.x * BN;
