@@ -53,7 +53,22 @@ cublasGemmEx(OP_N, OP_N, n, m, k, α, B, ld=n, A, ld=k, β, C, ld=n)
 
 ## 运行
 
-编译与测试命令随代码分支提交，合入后补在这里。先用 [PR #8](https://github.com/YoctoHan/CUDA-Lab/pull/8) 的 `bash env/smoke/smoke.sh 1` 确认环境可用，参数是物理 GPU 序号。
+环境脚本来自 [PR #8](https://github.com/YoctoHan/CUDA-Lab/pull/8)。先用 `bash env/smoke/smoke.sh 1` 确认环境可用，再从仓库根目录运行本卷代码，`1` 是物理 GPU 序号：
+
+```bash
+set -o pipefail
+git archive HEAD labs/01-sgemm | bash env/run.sh 1 '在容器中执行的命令'
+```
+
+具体的编译与测试命令随代码分支提交，确定后补在这里。对命令的要求见[路线图](../../ROADMAP.md#环境与运行方式)。
+
+## 哪些是观察，哪些是推断
+
+测试机的默认权限不允许 ncu 采集硬件计数器，因此本卷的证据分三类：
+
+- **实测：** CUDA Events 的耗时、由耗时算出的吞吐，以及误差检查结果。
+- **静态信息：** 编译器报告的寄存器和共享内存用量，以及由此算出的理论占用率上限。
+- **推断：** bank conflict 次数、缓存命中率和实际占用率。耗时变化可以支持或削弱某个解释，但不能当作这些指标的测量值。
 
 ## 参考与归属
 

@@ -11,7 +11,7 @@
 | Issue | 内容 | 路径 | 依赖 | 状态 |
 |---|---|---|---|---|
 | [#1](https://github.com/YoctoHan/CUDA-Lab/issues/1) 翻译授权 | 完成私有完整译稿与校订；另行核查公开转载授权 | 不进仓库 | 无 | 进行中 |
-| [#2](https://github.com/YoctoHan/CUDA-Lab/issues/2) 环境 | 可复用镜像与 A800 自检 | `env/smoke/` | 无 | 小例子自检已通过，[PR #8](https://github.com/YoctoHan/CUDA-Lab/pull/8) 待 review；性能计数器权限待验证 |
+| [#2](https://github.com/YoctoHan/CUDA-Lab/issues/2) 环境 | 可复用镜像、通用启动脚本与 A800 自检 | `env/` | 无 | 自检已通过，[PR #8](https://github.com/YoctoHan/CUDA-Lab/pull/8) 待 review；硬件计数器不可用，列为已知限制 |
 | [#3](https://github.com/YoctoHan/CUDA-Lab/issues/3) 代码 | K0 到 K10、测试、评测、调参与出图 | `labs/01-sgemm/` | GPU 验收依赖 #2 | 进行中 |
 | [#4](https://github.com/YoctoHan/CUDA-Lab/issues/4) 实验 | A800 实测与原始数据 | `labs/01-sgemm/` | #2、#3 | 未开始 |
 | [#5](https://github.com/YoctoHan/CUDA-Lab/issues/5) 教学 | 原创教程、图解、练习与答案 | `labs/01-sgemm/docs/`、`labs/01-sgemm/exercises/` | 实测结论依赖 #4 | 进行中 |
@@ -33,15 +33,32 @@ flowchart LR
 - **私有交付，首版必须完成。** 完整中文译稿（含旁注、图注、公式、术语表和逐节校订记录）是首版的学习目标，放在项目私有文件区，由 YoctoHan 审阅。它没有完成，首卷就不冻结。
 - **公开转载，单独决定。** 原文和图片的授权另行核查。授权未核实之前，译稿和原文图片不进入仓库的任何分支。公开范围由 YoctoHan review 后决定，不影响私有交付。
 
-## 环境自检
+## 环境与运行方式
 
-[PR #8](https://github.com/YoctoHan/CUDA-Lab/pull/8) 提供了固定镜像的自检。在 GPU 主机上切到该分支后，从仓库根目录运行，参数是物理 GPU 序号：
+[PR #8](https://github.com/YoctoHan/CUDA-Lab/pull/8) 提供固定镜像的自检和通用启动脚本，当前提交为 `f384e5e`。合入之前需先取得该分支上的 `env/`。以下命令在 GPU 主机的仓库根目录运行，`1` 是物理 GPU 序号。
+
+先确认环境可用：
 
 ```bash
 bash env/smoke/smoke.sh 1
 ```
 
-提交 `43139dd` 的记录来自一张 A800 80GB PCIe：7×5×3（M×N×K）、β=3 的用例 35/35 与 CPU FP64 一致，memcheck 报告 0 个错误。这只说明环境和小例子可用，不包含优化内核、性能数据或 Nsight Compute 性能计数器权限的验证。
+再运行首卷代码：
+
+```bash
+set -o pipefail
+git archive HEAD labs/01-sgemm | bash env/run.sh 1 '在容器中执行的命令'
+```
+
+各卷的编译、测试和评测命令都要能这样运行，因此需要满足：
+
+- 只使用已提交的文件。`git archive` 不带未提交的改动和 Git 历史，代码 SHA 要用 `git rev-parse HEAD` 单独记录。
+- 不依赖网络。容器断网，编译时不能下载依赖。
+- 编译和运行放在同一条命令里，结果经标准输出带回。容器结束后自动删除，编译日志应写到标准错误。
+
+**自检结果。** 一张 A800 80GB PCIe 上，7×5×3（M×N×K）、β=3 的用例 35/35 与 CPU FP64 一致，memcheck 报告 0 个错误。换用通用脚本后复验再次通过。这不包含优化内核和正式性能数据。
+
+**已知限制：没有硬件计数器。** 默认容器权限下，ncu 返回 `ERR_NVGPUCTRPERM`，采集不到计数器。本项目不为此提高权限，首卷验收也不依赖计数器。CUDA Events 计时不受影响。bank conflict 次数、缓存命中率和实际占用率都没有直接观测，教材只能把它们写成推断。
 
 ## 推进顺序
 
