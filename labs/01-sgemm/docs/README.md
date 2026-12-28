@@ -44,7 +44,7 @@ K0 到 K10 是主线。swizzle、split-K、K11 和 K12 是扩展，数据单独�
 
 ## 本卷能观察到什么
 
-测试机上的 ncu 因默认权限返回 `ERR_NVGPUCTRPERM`，采集不到硬件计数器，本卷也不为此提高权限（见 [PR #8](https://github.com/YoctoHan/CUDA-Lab/pull/8) 中的 `env/README.md`）。所以证据只有三类：
+测试机上的 ncu 因默认权限返回 `ERR_NVGPUCTRPERM`，采集不到硬件计数器，本卷也不为此提高权限（见 [PR #8](https://github.com/YoctoHan/kernel-atlas/pull/8) 中的 `env/README.md`）。所以证据只有三类：
 
 | 类别 | 例子 | 能说什么 |
 |---|---|---|
@@ -56,10 +56,10 @@ K0 到 K10 是主线。swizzle、split-K、K11 和 K12 是扩展，数据单独�
 
 ## 怎么复现
 
-教材、代码、环境和数据分在四个 PR 里：[#9](https://github.com/YoctoHan/CUDA-Lab/pull/9)、[#10](https://github.com/YoctoHan/CUDA-Lab/pull/10)、[#8](https://github.com/YoctoHan/CUDA-Lab/pull/8)、[#11](https://github.com/YoctoHan/CUDA-Lab/pull/11)。下面的命令按提交取文件，合并前后都能用，前提是这些提交没有丢失（见[发布前检查](release-checklist.md)）。都从完整克隆的仓库根目录运行。先取一次：
+教材、代码、环境和数据已分别合入，见 [#9](https://github.com/YoctoHan/kernel-atlas/pull/9)、[#10](https://github.com/YoctoHan/kernel-atlas/pull/10)、[#8](https://github.com/YoctoHan/kernel-atlas/pull/8)、[#11](https://github.com/YoctoHan/kernel-atlas/pull/11)。以下命令从完整克隆的仓库根目录运行，历史提交核对见[发布前检查](release-checklist.md)。
 
 ```bash
-git fetch origin feat/sgemm-kernels env/a800-smoke results/a800-20261227
+git fetch origin main
 ```
 
 ### 一、只验算教材（不需要 GPU）

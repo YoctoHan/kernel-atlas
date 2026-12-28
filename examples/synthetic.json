@@ -1,0 +1,19 @@
+{
+  "synthetic": true,
+  "targets": {"8x2048": 4, "128x2048": 1},
+  "baseline_us": {"8x2048": 4, "128x2048": 12, "7x2048": 4},
+  "candidates": {
+    "specialized": {
+      "8x2048": {"us": 2, "correct": true},
+      "128x2048": {"us": 13, "correct": true},
+      "7x2048": {"us": 8, "correct": true}
+    },
+    "partial": {
+      "8x2048": {"us": 1, "correct": true}
+    },
+    "unchanged": {
+      "8x2048": {"us": 4, "correct": true},
+      "128x2048": {"us": 12, "correct": true}
+    }
+  }
+}
