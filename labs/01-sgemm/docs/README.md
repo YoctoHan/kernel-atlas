@@ -56,18 +56,15 @@ K0 到 K10 是主线。swizzle、split-K、K11 和 K12 是扩展，数据单独�
 
 ## 怎么复现
 
-教材、代码、环境和数据已分别合入，见 [#9](https://github.com/YoctoHan/kernel-atlas/pull/9)、[#10](https://github.com/YoctoHan/kernel-atlas/pull/10)、[#8](https://github.com/YoctoHan/kernel-atlas/pull/8)、[#11](https://github.com/YoctoHan/kernel-atlas/pull/11)。以下命令从完整克隆的仓库根目录运行，历史提交核对见[发布前检查](release-checklist.md)。
-
-```bash
-git fetch origin main
-```
+以下各段从仓库根目录独立运行。只需克隆 `main` 并保留完整历史，见[获取仓库](../README.md#运行与复现)和[固定提交清单](release-checklist.md#核对首卷的固定提交)。教材、环境、内核和实测数据都可以按提交号取出，无需其他分支。
 
 ### 一、只验算教材（不需要 GPU）
 
 ```bash
-cd labs/01-sgemm/exercises/check
-python3 index_model.py
-python3 -m unittest test_index_model.py
+(
+  cd labs/01-sgemm/exercises/check || exit 1
+  python3 index_model.py && python3 -m unittest test_index_model.py
+)
 ```
 
 ### 二、只核对数据（不需要 GPU）
@@ -76,7 +73,7 @@ python3 -m unittest test_index_model.py
 
 ```bash
 tmp=$(mktemp -d)
-git archive e6eff64 labs/01-sgemm/results | tar -x -C "$tmp"
+git archive e6eff6446fa486eb0f941ef7109825a61fceb735 labs/01-sgemm/results | tar -x -C "$tmp"
 res=$tmp/labs/01-sgemm/results/a800-20261227
 (cd "$res" && sha256sum -c SHA256SUMS && python3 verify.py | diff - 核验.md)
 python3 labs/01-sgemm/docs/fill_tables.py "$res" --check
@@ -90,22 +87,13 @@ macOS 把 `sha256sum -c` 换成 `shasum -a 256 -c`。
 
 ```bash
 tmp=$(mktemp -d)
-git archive e6eff64 labs/01-sgemm/results | tar -x -C "$tmp"
+git archive e6eff6446fa486eb0f941ef7109825a61fceb735 labs/01-sgemm/results | tar -x -C "$tmp"
 bash "$tmp/labs/01-sgemm/results/a800-20261227/run-all.sh" 1 "$HOME/a800-reproduction"
 ```
 
 `run-all.sh` 依赖同目录的 `verify.py` 和首卷数据，不要单独取出它。跑完后，`$HOME/a800-reproduction/核验.md` 会列出你的结果与首卷的差异。
 
-只想跑一个阶段时：
-
-```bash
-set -o pipefail
-git show f384e5e:env/run.sh > /tmp/run.sh
-git archive 2fa8029 labs/01-sgemm | bash /tmp/run.sh 1 \
-  'bash labs/01-sgemm/scripts/a800.sh test' > out.tar
-```
-
-日志显示在终端，结果打包在 `out.tar` 里。把 `test` 换成下面的阶段名即可：
+只跑一个阶段时，按[单阶段命令](../README.md#在-a800-上运行一个阶段)取出固定版本的环境脚本和内核代码。把 `test` 换成下面的阶段名，并相应改掉输出文件名。
 
 | 阶段 | 做什么 |
 |---|---|

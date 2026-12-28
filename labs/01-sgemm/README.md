@@ -127,39 +127,48 @@ cublasGemmEx(OP_N, OP_N, n, m, k, α, B, ld=n, A, ld=k, β, C, ld=n)
 
 ## 运行与复现
 
-以下每段命令都从完整克隆的仓库根目录开始。命令使用固定提交，无需切换分支。
+只需 `main` 的完整历史。首次获取时可用 `git clone --single-branch --branch main https://github.com/YoctoHan/kernel-atlas.git`。已有浅克隆可用 `git fetch --unshallow origin main` 补全历史。源码压缩包不含 Git 历史。
+
+教材、环境、代码和数据均可按[固定提交清单](docs/release-checklist.md#核对首卷的固定提交)离线取出。旧版教材和 PR 中按分支名执行的 `git fetch`、`git switch` 和 `git show origin/…` 命令已停用。请在仓库根目录设置以下变量，再在同一个终端选择下面的步骤。
 
 ```bash
-git fetch origin
 code=2fa80297152faceda453bb72edb4e829d3183da3
 data=e6eff6446fa486eb0f941ef7109825a61fceb735
 ```
 
 ### 不需要 GPU：核对原始数据
 
-需要 Python 3.8 或更高版本，只用标准库。Linux 上运行：
+需要 Python 3.8 或更高版本，只用标准库。macOS 可将 `sha256sum -c` 换为 `shasum -a 256 -c`。
 
 ```bash
-mkdir /tmp/sgemm-data
-git archive "$data" labs/01-sgemm/results/a800-20261227 | tar -xf - -C /tmp/sgemm-data
-cd /tmp/sgemm-data/labs/01-sgemm/results/a800-20261227
-sha256sum -c SHA256SUMS
-python3 verify.py | diff - 核验.md
+tmp=$(mktemp -d)
+git archive "$data" labs/01-sgemm/results/a800-20261227 | tar -xf - -C "$tmp"
+(
+  set -eo pipefail
+  cd "$tmp/labs/01-sgemm/results/a800-20261227"
+  sha256sum -c SHA256SUMS
+  python3 verify.py | diff - 核验.md
+)
 ```
 
 `diff` 没有输出就表示从原始样本重算的结果与核验表一致。重画图表的方法见[实测记录](https://github.com/YoctoHan/kernel-atlas/blob/e6eff6446fa486eb0f941ef7109825a61fceb735/labs/01-sgemm/results/a800-20261227/README.md)。请先校验再重画：不同机器的字体排版略有差异，重画的 SVG 可能与校验和不符。
 
 ### 不需要 GPU：在 CPU 上模拟
 
-检查 K1 到 K11 的索引、边界和同步。需要 CMake、C++ 编译器和 Python：
+检查 K1 到 K11 的索引、边界和同步。需要 CMake 3.20 或更新版本、C++17 编译器和 Python。macOS 上用 `_XOPEN_SOURCE=700` 启用模拟器所需的 `ucontext` 函数声明。
 
 ```bash
-mkdir /tmp/sgemm-code
-git archive "$code" labs/01-sgemm | tar -xf - -C /tmp/sgemm-code
-cd /tmp/sgemm-code/labs/01-sgemm
-cmake -S . -B build-host -DSGEMM_HOST_ONLY=ON
-cmake --build build-host -j
-ctest --test-dir build-host -j4
+(
+  set -eo pipefail
+  tmp=$(mktemp -d)
+  git archive "$code" labs/01-sgemm | tar -xf - -C "$tmp"
+  if [ "$(uname -s)" = Darwin ]; then
+    export CXXFLAGS="${CXXFLAGS:-} -D_XOPEN_SOURCE=700"
+  fi
+  cmake -S "$tmp/labs/01-sgemm" -B "$tmp/build-host" -DSGEMM_HOST_ONLY=ON
+  cmake --build "$tmp/build-host" -j
+  ctest --test-dir "$tmp/build-host" -j4 --output-on-failure
+)
 ```
 
 ### 在 A800 上运行一个阶段
@@ -167,10 +176,11 @@ ctest --test-dir build-host -j4
 需要 Linux 主机、NVIDIA Container Toolkit 和固定镜像，准备方法见[环境说明](https://github.com/YoctoHan/kernel-atlas/blob/f384e5e66a2d29f8a69b8b32534ad574182b19ba/env/README.md)。`1` 是已确认空闲的物理 GPU 序号。
 
 ```bash
-git show f384e5e66a2d29f8a69b8b32534ad574182b19ba:env/run.sh > /tmp/run.sh
-image=$(sed -n 's/^image=//p' /tmp/run.sh)
+tmp=$(mktemp -d)
+git show f384e5e66a2d29f8a69b8b32534ad574182b19ba:env/run.sh > "$tmp/run.sh"
+image=$(sed -n 's/^image=//p' "$tmp/run.sh")
 set -o pipefail
-git archive "$code" labs/01-sgemm | bash /tmp/run.sh 1 "CUDALAB_IMAGE_DIGEST=$image bash labs/01-sgemm/scripts/a800.sh test" > test.tar
+git archive "$code" labs/01-sgemm | bash "$tmp/run.sh" 1 "CUDALAB_IMAGE_DIGEST=$image bash labs/01-sgemm/scripts/a800.sh test" > test.tar
 ```
 
 把 `test` 换成下面的阶段名，并相应改掉输出文件名：
@@ -190,9 +200,9 @@ git archive "$code" labs/01-sgemm | bash /tmp/run.sh 1 "CUDALAB_IMAGE_DIGEST=$im
 `run-all.sh` 按历史提交依次调参、验证、计时和复跑，最后生成与首卷数据的对比报告。它要用到同目录的核验脚本和首卷原始数据，所以先完整取出该目录。输出目录必须尚不存在。主机需要 Python 3.8 或更高版本。
 
 ```bash
-mkdir -p /tmp/sgemm-data
-git archive "$data" labs/01-sgemm/results/a800-20261227 | tar -xf - -C /tmp/sgemm-data
-bash /tmp/sgemm-data/labs/01-sgemm/results/a800-20261227/run-all.sh 1 "$HOME/a800-reproduction"
+tmp=$(mktemp -d)
+git archive "$data" labs/01-sgemm/results/a800-20261227 | tar -xf - -C "$tmp"
+bash "$tmp/labs/01-sgemm/results/a800-20261227/run-all.sh" 1 "$HOME/a800-reproduction"
 ```
 
 报告位于 `$HOME/a800-reproduction/核验.md`。它需要读取提交 `ec7c6f4`、`2fa8029` 和 `f384e5e`，因此不能用源码压缩包或浅克隆代替完整仓库。

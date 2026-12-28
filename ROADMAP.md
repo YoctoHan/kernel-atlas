@@ -6,9 +6,11 @@
 
 ## 本轮交付
 
-- [x] 保留 [SGEMM](labs/01-sgemm/README.md) 的代码、[教材](labs/01-sgemm/docs/README.md)、旧调参目标与 [A800 复现材料](labs/01-sgemm/results/a800-20261227/README.md)。[首卷原计划](https://github.com/YoctoHan/kernel-atlas/blob/c8b589d6440600f804bd741851f2ff0af85ea090/ROADMAP.md) 可按提交回看。五个 PR 已合并，未发布版本。
+- [x] 保留 [SGEMM](labs/01-sgemm/README.md) 的代码、[教材](labs/01-sgemm/docs/README.md)、旧调参目标与 [A800 复现材料](labs/01-sgemm/results/a800-20261227/README.md)。五个 PR 已合并，未发布版本。
 - [x] 将 [目标选择](tools/rank_candidates.py) 从 SGEMM 调参流程分离。可在 CPU 上用合成输入核对排序、拒绝原因、无收益和目标外退化。
 - [x] 每项结论区分独立算子加速和模型收益。模型级结论由调用方给出。
+
+复现首卷请用[固定提交和运行命令](labs/01-sgemm/README.md#运行与复现)。[首卷原计划](https://github.com/YoctoHan/kernel-atlas/blob/c8b589d6440600f804bd741851f2ff0af85ea090/ROADMAP.md)和[初版教材快照](https://github.com/YoctoHan/kernel-atlas/tree/96422a06750ecd538c66795ee19436fec2867669/labs/01-sgemm/docs)仅供查阅，其中的旧分支链接和按分支获取代码的命令已过时。
 
 为什么要换目标？[旧 K10 的对照](labs/01-sgemm/README.md#四个反例)中，一组参数在 4096 方阵上达到 cuBLAS 的 89.22%，优于原选定参数的 86.36%。同一组参数在 1024 方阵上仅有 44.14%，原选定参数为 60.14%。若只服务其中一个尺寸，最优选择就可能反过来。
 
