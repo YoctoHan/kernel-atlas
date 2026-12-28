@@ -82,6 +82,6 @@ K9 用 256 个线程，在 16×16 的线程排布上重复若干次铺满 BM×BN
 
 选定的参数在三档的平均意义上最好，**不是每个尺寸上都最好**。4096 上 `k10_a6000` 达到 cuBLAS 的 89.22%，高于选定的 K10 的 86.36%；但它在 1024 上只有 44.14%，初筛就落选了。128 到 512 没有参与调参，K9 在那里只有 45% 到 55%。
 
-完整名单和拒绝原因见 [tuning.csv](https://github.com/YoctoHan/CUDA-Lab/blob/e6eff6446fa486eb0f941ef7109825a61fceb735/labs/01-sgemm/results/a800-20261227/tuning/tuning.csv)，图见 [候选排名](https://github.com/YoctoHan/CUDA-Lab/blob/e6eff6446fa486eb0f941ef7109825a61fceb735/labs/01-sgemm/results/a800-20261227/figures/tuning.svg)。
+完整名单和拒绝原因见 [tuning.csv](https://github.com/YoctoHan/kernel-atlas/blob/e6eff6446fa486eb0f941ef7109825a61fceb735/labs/01-sgemm/results/a800-20261227/tuning/tuning.csv)，图见 [候选排名](https://github.com/YoctoHan/kernel-atlas/blob/e6eff6446fa486eb0f941ef7109825a61fceb735/labs/01-sgemm/results/a800-20261227/figures/tuning.svg)。
 
 练习见 [第 6 组](../exercises/README.md#第-6-组调参)。

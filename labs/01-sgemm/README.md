@@ -6,7 +6,7 @@ $$C \leftarrow \alpha A B + \beta C$$
 
 并在每一步与 cuBLAS 比较。目标不是超过 cuBLAS，而是能说清楚每次改动影响了哪一项开销，以及用什么数据证明。
 
-> 当前状态：审阅稿。代码、教材和 A800 实测都在各自的 PR 中，尚未合入 `main`。进度见[路线图](../../ROADMAP.md)。
+> 代码、教材与 A800 实测均已合入 `main`。首卷尚未发布。新研究方向见[路线图](../../ROADMAP.md)。
 
 ## 学完之后能做什么
 
@@ -19,25 +19,25 @@ $$C \leftarrow \alpha A B + \beta C$$
 
 | 你想做什么 | 从这里开始 |
 |---|---|
-| 从头学 | [教材目录](https://github.com/YoctoHan/CUDA-Lab/blob/docs/sgemm-course/labs/01-sgemm/docs/README.md)，先读[第 00 章](https://github.com/YoctoHan/CUDA-Lab/blob/docs/sgemm-course/labs/01-sgemm/docs/00-rules-and-baseline.md) |
-| 只看结论和反例 | 下面的[实测结果](#实测结果)，再看[两轮核验表](https://github.com/YoctoHan/CUDA-Lab/blob/e6eff6446fa486eb0f941ef7109825a61fceb735/labs/01-sgemm/results/a800-20261227/核验.md) |
-| 动手练习 | [练习](https://github.com/YoctoHan/CUDA-Lab/blob/docs/sgemm-course/labs/01-sgemm/exercises/README.md)，做完再看[答案](https://github.com/YoctoHan/CUDA-Lab/blob/docs/sgemm-course/labs/01-sgemm/exercises/solutions.md) |
+| 从头学 | [教材目录](docs/README.md)，先读[第 00 章](docs/00-rules-and-baseline.md) |
+| 只看结论和反例 | 下面的[实测结果](#实测结果)，再看[两轮核验表](https://github.com/YoctoHan/kernel-atlas/blob/e6eff6446fa486eb0f941ef7109825a61fceb735/labs/01-sgemm/results/a800-20261227/核验.md) |
+| 动手练习 | [练习](exercises/README.md)，做完再看[答案](exercises/solutions.md) |
 | 核对或重做实验 | [运行与复现](#运行与复现) |
 
-教材链接指向 [PR #9](https://github.com/YoctoHan/CUDA-Lab/pull/9) 的分支，合入后改为仓库内的相对链接。实测链接固定在提交 `e6eff64`，内容不会随分支变化。
+教材和练习已随 [PR #9](https://github.com/YoctoHan/kernel-atlas/pull/9) 合入，可直接在本地阅读。实测链接固定在提交 `e6eff64`，内容不会随分支变化。
 
 ## 主线：K0 到 K10
 
 | 步骤 | 主题 | 要回答的问题 | 章节 |
 |---|---|---|---|
-| K0 | cuBLAS 基线 | 同精度、同布局下的参照是多少？ | [00](https://github.com/YoctoHan/CUDA-Lab/blob/docs/sgemm-course/labs/01-sgemm/docs/00-rules-and-baseline.md) |
-| K1、K2 | 朴素实现与合并访问 | 只改变线程与元素的对应关系，耗时会怎样变化？ | [01](https://github.com/YoctoHan/CUDA-Lab/blob/docs/sgemm-course/labs/01-sgemm/docs/01-naive-to-coalesced.md) |
-| K3 | 共享内存与同步 | 数据复用能省多少？占用率又受什么限制？ | [02](https://github.com/YoctoHan/CUDA-Lab/blob/docs/sgemm-course/labs/01-sgemm/docs/02-shared-memory.md) |
-| K4、K5 | 寄存器分块 | 每个线程多算几个元素，代价是什么？ | [03](https://github.com/YoctoHan/CUDA-Lab/blob/docs/sgemm-course/labs/01-sgemm/docs/03-register-tiling.md) |
-| K6 | 转置与 float4 | 分开测试，几项改动各自贡献多少？ | [04](https://github.com/YoctoHan/CUDA-Lab/blob/docs/sgemm-course/labs/01-sgemm/docs/04-transpose-and-float4.md) |
-| K7、K8 | bank conflict 反例 | 针对冲突的改动一定更快吗？ | [05](https://github.com/YoctoHan/CUDA-Lab/blob/docs/sgemm-course/labs/01-sgemm/docs/05-bank-conflicts.md) |
-| K9 | 调参 | 哪些参数组合有效？被拒绝的组合败在哪里？ | [06](https://github.com/YoctoHan/CUDA-Lab/blob/docs/sgemm-course/labs/01-sgemm/docs/06-tuning.md) |
-| K10 | warp 分块 | 增加一层分块，什么尺寸下才划算？ | [07](https://github.com/YoctoHan/CUDA-Lab/blob/docs/sgemm-course/labs/01-sgemm/docs/07-warp-tiling.md) |
+| K0 | cuBLAS 基线 | 同精度、同布局下的参照是多少？ | [00](docs/00-rules-and-baseline.md) |
+| K1、K2 | 朴素实现与合并访问 | 只改变线程与元素的对应关系，耗时会怎样变化？ | [01](docs/01-naive-to-coalesced.md) |
+| K3 | 共享内存与同步 | 数据复用能省多少？占用率又受什么限制？ | [02](docs/02-shared-memory.md) |
+| K4、K5 | 寄存器分块 | 每个线程多算几个元素，代价是什么？ | [03](docs/03-register-tiling.md) |
+| K6 | 转置与 float4 | 分开测试，几项改动各自贡献多少？ | [04](docs/04-transpose-and-float4.md) |
+| K7、K8 | bank conflict 反例 | 针对冲突的改动一定更快吗？ | [05](docs/05-bank-conflicts.md) |
+| K9 | 调参 | 哪些参数组合有效？被拒绝的组合败在哪里？ | [06](docs/06-tuning.md) |
+| K10 | warp 分块 | 增加一层分块，什么尺寸下才划算？ | [07](docs/07-warp-tiling.md) |
 
 补充分析包括 swizzle、小矩阵和 split-K。K11、K12 双缓冲是[扩展内容](#扩展k11-与-k12)，不计入主线结论。
 
@@ -63,7 +63,7 @@ cublasGemmEx(OP_N, OP_N, n, m, k, α, B, ld=n, A, ld=k, β, C, ld=n)
 
 ## 实测结果
 
-一张 NVIDIA A800 80GB PCIe，代码固定在 [`2fa8029`](https://github.com/YoctoHan/CUDA-Lab/commit/2fa80297152faceda453bb72edb4e829d3183da3)。同一份源码在两个新容器里分别编译和测试，两轮结果都列出，没有挑选较快的一轮。
+一张 NVIDIA A800 80GB PCIe，代码固定在 [`2fa8029`](https://github.com/YoctoHan/kernel-atlas/commit/2fa80297152faceda453bb72edb4e829d3183da3)。同一份源码在两个新容器里分别编译和测试，两轮结果都列出，没有挑选较快的一轮。
 
 ### 4096 方阵
 
@@ -103,7 +103,7 @@ cublasGemmEx(OP_N, OP_N, n, m, k, α, B, ld=n, A, ld=k, β, C, ld=n)
 3. **小矩阵上，优化更多的内核可能更慢。** 128 方阵上，K3 达到 cuBLAS 的 91.30%，K6 只有 18.34%，K10 为 40.90%。
 4. **选定的参数不是每个尺寸的最优值。** 4096 上，沿用 A6000 参数的 K10 对照组两轮为 89.22% 和 88.29%，高于选定参数；但在 1024 上只有 44.14%，低于选定参数的 60.14%。调参目标是 1024、2048、4096 三档比例的几何平均值，搜索范围也有限。
 
-输出很小而 K 很大时，split-K 能明显提高吞吐。128×128×1024 上，K10 从 256.2 提高到 1,499.4 GFLOP/s（分成八份），相当于 cuBLAS 的 58.80%。完整数据见[小矩阵与 split-K](https://github.com/YoctoHan/CUDA-Lab/blob/e6eff6446fa486eb0f941ef7109825a61fceb735/labs/01-sgemm/results/a800-20261227/extra/summary_small.md)和[长方与尾块](https://github.com/YoctoHan/CUDA-Lab/blob/e6eff6446fa486eb0f941ef7109825a61fceb735/labs/01-sgemm/results/a800-20261227/extra/summary_rect.md)。
+输出很小而 K 很大时，split-K 能明显提高吞吐。128×128×1024 上，K10 从 256.2 提高到 1,499.4 GFLOP/s（分成八份），相当于 cuBLAS 的 58.80%。完整数据见[小矩阵与 split-K](https://github.com/YoctoHan/kernel-atlas/blob/e6eff6446fa486eb0f941ef7109825a61fceb735/labs/01-sgemm/results/a800-20261227/extra/summary_small.md)和[长方与尾块](https://github.com/YoctoHan/kernel-atlas/blob/e6eff6446fa486eb0f941ef7109825a61fceb735/labs/01-sgemm/results/a800-20261227/extra/summary_rect.md)。
 
 ### 正确性
 
@@ -123,11 +123,11 @@ cublasGemmEx(OP_N, OP_N, n, m, k, α, B, ld=n, A, ld=k, β, C, ld=n)
 | K11 | 双缓冲 | 15,976.3 | 15,964.9 至 16,619.6 | 89.74% | 88.75% |
 
 - **K11** 已计时，4096 方阵上高于 K10，作为拓展实验单独列出。
-- **K12** 没有计时。它在早期提交 `b0ce338` 上没有通过 synccheck（224 errors），原始告警[保留在记录中](https://github.com/YoctoHan/CUDA-Lab/blob/e6eff6446fa486eb0f941ef7109825a61fceb735/labs/01-sgemm/results/a800-20261227/initial/sanitizer.txt)。改写同步方式后，在 `2fa8029` 上单独复验：48 项通过，36 次快路径显式拒绝，memcheck、racecheck、synccheck 均通过。程序默认仍隔离 K12，需要显式指定才会运行。
+- **K12** 没有计时。它在早期提交 `b0ce338` 上没有通过 synccheck（224 errors），原始告警[保留在记录中](https://github.com/YoctoHan/kernel-atlas/blob/e6eff6446fa486eb0f941ef7109825a61fceb735/labs/01-sgemm/results/a800-20261227/initial/sanitizer.txt)。改写同步方式后，在 `2fa8029` 上单独复验：48 项通过，36 次快路径显式拒绝，memcheck、racecheck、synccheck 均通过。程序默认仍隔离 K12，需要显式指定才会运行。
 
 ## 运行与复现
 
-以下每段命令都从完整克隆的仓库根目录开始。命令使用固定提交，合入前后都可以用，也不需要切换分支：
+以下每段命令都从完整克隆的仓库根目录开始。命令使用固定提交，无需切换分支。
 
 ```bash
 git fetch origin
@@ -147,7 +147,7 @@ sha256sum -c SHA256SUMS
 python3 verify.py | diff - 核验.md
 ```
 
-`diff` 没有输出就表示从原始样本重算的结果与核验表一致。重画图表的方法见[实测记录](https://github.com/YoctoHan/CUDA-Lab/blob/e6eff6446fa486eb0f941ef7109825a61fceb735/labs/01-sgemm/results/a800-20261227/README.md)。请先校验再重画：不同机器的字体排版略有差异，重画的 SVG 可能与校验和不符。
+`diff` 没有输出就表示从原始样本重算的结果与核验表一致。重画图表的方法见[实测记录](https://github.com/YoctoHan/kernel-atlas/blob/e6eff6446fa486eb0f941ef7109825a61fceb735/labs/01-sgemm/results/a800-20261227/README.md)。请先校验再重画：不同机器的字体排版略有差异，重画的 SVG 可能与校验和不符。
 
 ### 不需要 GPU：在 CPU 上模拟
 
@@ -164,7 +164,7 @@ ctest --test-dir build-host -j4
 
 ### 在 A800 上运行一个阶段
 
-需要 Linux 主机、NVIDIA Container Toolkit 和固定镜像，准备方法见[环境说明](https://github.com/YoctoHan/CUDA-Lab/blob/f384e5e66a2d29f8a69b8b32534ad574182b19ba/env/README.md)。`1` 是已确认空闲的物理 GPU 序号。
+需要 Linux 主机、NVIDIA Container Toolkit 和固定镜像，准备方法见[环境说明](https://github.com/YoctoHan/kernel-atlas/blob/f384e5e66a2d29f8a69b8b32534ad574182b19ba/env/README.md)。`1` 是已确认空闲的物理 GPU 序号。
 
 ```bash
 git show f384e5e66a2d29f8a69b8b32534ad574182b19ba:env/run.sh > /tmp/run.sh

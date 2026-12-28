@@ -1,6 +1,6 @@
 # 09 实测记录
 
-一张 NVIDIA A800 80GB PCIe，FP32，α=1、β=0，关闭 TF32。代码固定在 [`2fa8029`](https://github.com/YoctoHan/CUDA-Lab/commit/2fa80297152faceda453bb72edb4e829d3183da3)，数据固定在 [PR #11](https://github.com/YoctoHan/CUDA-Lab/pull/11) 的 [`e6eff64`](https://github.com/YoctoHan/CUDA-Lab/blob/e6eff6446fa486eb0f941ef7109825a61fceb735/labs/01-sgemm/results/a800-20261227/README.md)。实验由项目所有者一方在 A800 上运行，教材只读取归档的 CSV。
+一张 NVIDIA A800 80GB PCIe，FP32，α=1、β=0，关闭 TF32。代码固定在 [`2fa8029`](https://github.com/YoctoHan/kernel-atlas/commit/2fa80297152faceda453bb72edb4e829d3183da3)，数据固定在 [PR #11](https://github.com/YoctoHan/kernel-atlas/pull/11) 的 [`e6eff64`](https://github.com/YoctoHan/kernel-atlas/blob/e6eff6446fa486eb0f941ef7109825a61fceb735/labs/01-sgemm/results/a800-20261227/README.md)。实验由项目所有者一方在 A800 上运行，教材只读取归档的 CSV。
 
 **一句话结论**：从 K1 到 K10，4096 方阵从 290.8 提高到 15,374.9 GFLOP/s，达到同尺寸 cuBLAS 的 86.36%，重新编译后复跑为 85.28%。同一个 K10 在 128 到 512 上只有 cuBLAS 的 34% 到 41%。
 
@@ -27,7 +27,7 @@
 | 编译 | nvcc 12.9.86，`-O3 -DNDEBUG -std=c++17`，sm_80 |
 | 随机种子 | 20221 |
 | `NVIDIA_TF32_OVERRIDE` | 0 |
-| 原始样本 | [首次](https://github.com/YoctoHan/CUDA-Lab/blob/e6eff6446fa486eb0f941ef7109825a61fceb735/labs/01-sgemm/results/a800-20261227/main/samples.csv)、[复跑](https://github.com/YoctoHan/CUDA-Lab/blob/e6eff6446fa486eb0f941ef7109825a61fceb735/labs/01-sgemm/results/a800-20261227/replay/samples.csv)、[长方与尾块](https://github.com/YoctoHan/CUDA-Lab/blob/e6eff6446fa486eb0f941ef7109825a61fceb735/labs/01-sgemm/results/a800-20261227/extra/samples_rect.csv)、[小矩阵](https://github.com/YoctoHan/CUDA-Lab/blob/e6eff6446fa486eb0f941ef7109825a61fceb735/labs/01-sgemm/results/a800-20261227/extra/samples_small.csv) |
+| 原始样本 | [首次](https://github.com/YoctoHan/kernel-atlas/blob/e6eff6446fa486eb0f941ef7109825a61fceb735/labs/01-sgemm/results/a800-20261227/main/samples.csv)、[复跑](https://github.com/YoctoHan/kernel-atlas/blob/e6eff6446fa486eb0f941ef7109825a61fceb735/labs/01-sgemm/results/a800-20261227/replay/samples.csv)、[长方与尾块](https://github.com/YoctoHan/kernel-atlas/blob/e6eff6446fa486eb0f941ef7109825a61fceb735/labs/01-sgemm/results/a800-20261227/extra/samples_rect.csv)、[小矩阵](https://github.com/YoctoHan/kernel-atlas/blob/e6eff6446fa486eb0f941ef7109825a61fceb735/labs/01-sgemm/results/a800-20261227/extra/samples_small.csv) |
 
 ## 正确性
 
@@ -62,7 +62,7 @@
 | K10 | 15,202.1 | 15,374.9 | 16,191.2 | 86.36% | 15,177.3 | 85.28% |
 <!-- 表尾 -->
 
-除 K0 外全部走 `fast` 路径。其余五档尺寸见[第 08 章](08-open-questions.md#小矩阵线程块不够分)，图见 [4096 主榜](https://github.com/YoctoHan/CUDA-Lab/blob/e6eff6446fa486eb0f941ef7109825a61fceb735/labs/01-sgemm/results/a800-20261227/figures/main_largest.svg)和[六档相对吞吐](https://github.com/YoctoHan/CUDA-Lab/blob/e6eff6446fa486eb0f941ef7109825a61fceb735/labs/01-sgemm/results/a800-20261227/figures/ratio_by_size.svg)。
+除 K0 外全部走 `fast` 路径。其余五档尺寸见[第 08 章](08-open-questions.md#小矩阵线程块不够分)，图见 [4096 主榜](https://github.com/YoctoHan/kernel-atlas/blob/e6eff6446fa486eb0f941ef7109825a61fceb735/labs/01-sgemm/results/a800-20261227/figures/main_largest.svg)和[六档相对吞吐](https://github.com/YoctoHan/kernel-atlas/blob/e6eff6446fa486eb0f941ef7109825a61fceb735/labs/01-sgemm/results/a800-20261227/figures/ratio_by_size.svg)。
 
 ## 对照与扩展，不属于主榜
 
